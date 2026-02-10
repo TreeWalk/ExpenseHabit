@@ -1,0 +1,117 @@
+import Foundation
+import SwiftData
+
+@Model
+final class Hobby {
+    var title: String
+    var valueIndex: Int // 1...10
+    var createdAt: Date
+    
+    @Relationship(deleteRule: .cascade, inverse: \HardAsset.hobby)
+    var hardAssets: [HardAsset] = []
+    
+    @Relationship(deleteRule: .cascade, inverse: \SoftAsset.hobby)
+    var softAssets: [SoftAsset] = []
+    
+    // Session tracking (moved here from previous flat model)
+    var isSessionActive: Bool
+    var sessionStartDate: Date?
+    
+    init(title: String, valueIndex: Int = 5) {
+        self.title = title
+        self.valueIndex = min(max(valueIndex, 1), 10)
+        self.createdAt = Date()
+        self.isSessionActive = false
+        self.sessionStartDate = nil
+    }
+    
+    // MARK: - Computed Properties
+    
+    var totalCost: Double {
+        hardAssets.reduce(0) { $0 + $1.cost }
+    }
+    
+    var totalSeconds: Double {
+        softAssets.reduce(0) { $0 + $1.duration }
+    }
+    
+    var totalHours: Double {
+        totalSeconds / 3600.0
+    }
+    
+    /// Cost Per Hour — the core metric
+    var cph: Double {
+        let cost = totalCost
+        let hours = totalHours
+        guard hours > 0 else { return cost > 0 ? .infinity : 0 }
+        return cost / hours
+    }
+    
+    /// Realtime CPH including current active session
+    func realtimeCPH(at now: Date = Date()) -> Double {
+        var seconds = totalSeconds
+        if isSessionActive, let start = sessionStartDate {
+            seconds += now.timeIntervalSince(start)
+        }
+        let hours = seconds / 3600.0
+        guard hours > 0 else { return totalCost > 0 ? .infinity : 0 }
+        return totalCost / hours
+    }
+    
+    /// Session elapsed time if active
+    func sessionElapsed(at now: Date = Date()) -> TimeInterval {
+        guard isSessionActive, let start = sessionStartDate else { return 0 }
+        return now.timeIntervalSince(start)
+    }
+    
+    /// Achievement tier based on total hours
+    var achievementTier: AchievementTier {
+        let hours = totalHours
+        if hours >= 500 { return .enthusiast }
+        if hours >= 10 { return .practitioner }
+        return .explorer
+    }
+    
+    // MARK: - Actions
+    
+    func startSession() {
+        guard !isSessionActive else { return }
+        isSessionActive = true
+        sessionStartDate = Date()
+    }
+    
+    func endSession(title: String = "计时练习") {
+        guard isSessionActive, let start = sessionStartDate else { return }
+        let duration = Date().timeIntervalSince(start)
+        let newSoftAsset = SoftAsset(title: title, duration: duration, date: Date())
+        newSoftAsset.hobby = self
+        softAssets.append(newSoftAsset)
+        
+        isSessionActive = false
+        sessionStartDate = nil
+    }
+}
+
+// MARK: - Achievement Tier
+
+enum AchievementTier: String, CaseIterable {
+    case explorer = "尝鲜者"
+    case practitioner = "实践者"
+    case enthusiast = "发烧友"
+    
+    var icon: String {
+        switch self {
+        case .explorer: return "🌱"
+        case .practitioner: return "⚡️"
+        case .enthusiast: return "🔥"
+        }
+    }
+    
+    var hours: String {
+        switch self {
+        case .explorer: return "< 10h"
+        case .practitioner: return "10 ~ 500h"
+        case .enthusiast: return "> 500h"
+        }
+    }
+}

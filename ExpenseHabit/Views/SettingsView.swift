@@ -1,0 +1,229 @@
+import SwiftUI
+import SwiftData
+
+/// Settings view for configuring monthly budget threshold
+struct SettingsView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query private var budgetList: [BudgetSettings]
+    
+    private var budget: BudgetSettings {
+        if let existing = budgetList.first {
+            return existing
+        }
+        let newBudget = BudgetSettings()
+        modelContext.insert(newBudget)
+        return newBudget
+    }
+    
+    @State private var budgetText: String = ""
+    @State private var isEditing = false
+    
+    var body: some View {
+        ZStack {
+            Design.Colors.background
+                .ignoresSafeArea()
+            
+            ScrollView {
+                VStack(spacing: Design.Spacing.lg) {
+                    // Budget Status Card
+                    budgetStatusCard
+                    
+                    // Budget Configuration
+                    budgetConfigCard
+                    
+                    // Monthly Stats
+                    monthlyStatsCard
+                    
+                    // About
+                    aboutCard
+                }
+                .padding(Design.Spacing.md)
+            }
+        }
+        .navigationTitle("设置")
+        .onAppear {
+            budgetText = String(format: "%.0f", budget.monthlyBudget)
+        }
+    }
+    
+    // MARK: - Budget Status Card
+    
+    private var budgetStatusCard: some View {
+        VStack(spacing: Design.Spacing.md) {
+            // Traffic Light
+            HStack(spacing: Design.Spacing.md) {
+                TrafficLightView(status: budget.trafficLight, size: 16)
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(budget.statusMessage)
+                        .font(Design.Fonts.cardTitle(size: 15))
+                        .foregroundStyle(trafficLightColor)
+                    
+                    Text("月度额度: ¥\(String(format: "%.0f", budget.monthlyBudget))")
+                        .font(Design.Fonts.label(size: 12))
+                        .foregroundStyle(Design.Colors.textSecondary)
+                }
+                
+                Spacer()
+            }
+            
+            // Progress Bar
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(Design.Colors.dotInactive)
+                        .frame(height: 6)
+                    
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(trafficLightColor)
+                        .frame(width: min(geo.size.width * budget.usageRatio, geo.size.width), height: 6)
+                        .animation(.easeInOut(duration: 0.5), value: budget.usageRatio)
+                }
+            }
+            .frame(height: 6)
+            
+            // Remaining
+            HStack {
+                Text("已消费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                Spacer()
+                Text("剩余 ¥\(String(format: "%.0f", budget.remaining))")
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
+            }
+        }
+        .bentoCard()
+    }
+    
+    // MARK: - Budget Config Card
+    
+    private var budgetConfigCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+            Text("月度溢价额度")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+            
+            HStack(spacing: Design.Spacing.sm) {
+                Text("¥")
+                    .font(Design.Fonts.delta(size: 20))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                
+                TextField("5000", text: $budgetText)
+                    .textFieldStyle(.plain)
+                    .keyboardType(.decimalPad)
+                    .font(Design.Fonts.delta(size: 24))
+                    .foregroundStyle(Design.Colors.textPrimary)
+                    .onChange(of: budgetText) { _, newValue in
+                        if let value = Double(newValue), value > 0 {
+                            budget.monthlyBudget = value
+                        }
+                    }
+            }
+            .padding(Design.Spacing.md)
+            .background(Design.Colors.background)
+            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+            
+            Text("超出额度后将显示红色警告，并在录入时提醒")
+                .font(Design.Fonts.label(size: 11))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .bentoCard()
+    }
+    
+    // MARK: - Monthly Stats
+    
+    private var monthlyStatsCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+            Text("本月统计")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+            
+            HStack(spacing: Design.Spacing.md) {
+                statItem(
+                    label: "消费额度",
+                    value: "\(Int(budget.usageRatio * 100))%",
+                    color: trafficLightColor
+                )
+                
+                Divider().frame(height: 40)
+                
+                statItem(
+                    label: "已消费",
+                    value: "¥\(String(format: "%.0f", budget.currentMonthSpent))",
+                    color: Design.Colors.textPrimary
+                )
+                
+                Divider().frame(height: 40)
+                
+                statItem(
+                    label: "剩余",
+                    value: "¥\(String(format: "%.0f", budget.remaining))",
+                    color: budget.isHealthy ? Design.Colors.positive : Design.Colors.accent
+                )
+            }
+        }
+        .bentoCard()
+    }
+    
+    private func statItem(label: String, value: String, color: Color) -> some View {
+        VStack(spacing: 4) {
+            Text(value)
+                .font(Design.Fonts.delta(size: 16))
+                .foregroundStyle(color)
+                .monospacedDigit()
+            Text(label)
+                .font(Design.Fonts.label(size: 11))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+    
+    // MARK: - About
+    
+    private var aboutCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+            Text("关于")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+            
+            Text("昂贵的爱好 v1.0")
+                .font(Design.Fonts.body())
+                .foregroundStyle(Design.Colors.textPrimary)
+            
+            Text("算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。")
+                .font(Design.Fonts.label(size: 12))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .bentoCard()
+    }
+    
+    private var trafficLightColor: Color {
+        switch budget.trafficLight {
+        case .green: return Design.Colors.positive
+        case .yellow: return Color(red: 230/255, green: 180/255, blue: 60/255)
+        case .red: return Design.Colors.accent
+        }
+    }
+}
+
+// MARK: - Traffic Light Component
+
+struct TrafficLightView: View {
+    let status: TrafficLight
+    let size: CGFloat
+    
+    var body: some View {
+        HStack(spacing: size * 0.3) {
+            Circle()
+                .fill(status == .green ? Design.Colors.positive : Design.Colors.dotInactive)
+                .frame(width: size, height: size)
+            Circle()
+                .fill(status == .yellow ? Color(red: 230/255, green: 180/255, blue: 60/255) : Design.Colors.dotInactive)
+                .frame(width: size, height: size)
+            Circle()
+                .fill(status == .red ? Design.Colors.accent : Design.Colors.dotInactive)
+                .frame(width: size, height: size)
+        }
+    }
+}
