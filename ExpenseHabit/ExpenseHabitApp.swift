@@ -7,13 +7,20 @@ struct ExpenseHabitApp: App {
         WindowGroup {
             MainTabView()
         }
-        .modelContainer(for: [Hobby.self, HardAsset.self, SoftAsset.self, BudgetSettings.self])
+        .modelContainer(for: [Hobby.self, HardAsset.self, SoftAsset.self, BudgetSettings.self, WidgetConfig.self])
     }
 }
 
 struct MainTabView: View {
     var body: some View {
         TabView {
+            NavigationStack {
+                WidgetHomeView()
+            }
+            .tabItem {
+                Label("首页", systemImage: "house.fill")
+            }
+            
             NavigationStack {
                 HobbyListView()
             }

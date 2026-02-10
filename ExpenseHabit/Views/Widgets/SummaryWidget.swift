@@ -1,0 +1,136 @@
+import SwiftUI
+import SwiftData
+
+/// 组合概览 Widget — 总投资 / 总时长 / 平均 CPH
+struct SummaryWidget: View {
+    let size: WidgetSize
+    @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
+    
+    private var totalInvested: Double {
+        hobbies.reduce(0) { $0 + $1.totalCost }
+    }
+    
+    private var totalHrs: Double {
+        hobbies.reduce(0) { $0 + $1.totalHours }
+    }
+    
+    private var avgCPH: Double {
+        totalHrs > 0 ? totalInvested / totalHrs : 0
+    }
+    
+    var body: some View {
+        switch size {
+        case .small:
+            smallView
+        case .medium:
+            mediumView
+        case .large:
+            largeView
+        }
+    }
+    
+    // MARK: - Small
+    
+    private var smallView: some View {
+        VStack(spacing: Design.Spacing.sm) {
+            Text("📊")
+                .font(.system(size: 20))
+            Text("¥\(String(format: "%.0f", totalInvested))")
+                .font(Design.Fonts.delta(size: 18))
+                .foregroundStyle(Design.Colors.textPrimary)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text("总投资")
+                .font(Design.Fonts.label(size: 10))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    
+    // MARK: - Medium
+    
+    private var mediumView: some View {
+        HStack(spacing: 0) {
+            summaryCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+            summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
+            summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
+            summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    
+    // MARK: - Large
+    
+    private var largeView: some View {
+        VStack(spacing: Design.Spacing.md) {
+            // Summary row
+            HStack(spacing: 0) {
+                summaryCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+                summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
+                summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
+                summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
+            }
+            
+            Divider()
+            
+            // Mini ranking
+            VStack(alignment: .leading, spacing: Design.Spacing.xs) {
+                Text("效率排行")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                
+                ForEach(Array(sortedHobbies.prefix(4).enumerated()), id: \.element.id) { index, hobby in
+                    HStack(spacing: Design.Spacing.sm) {
+                        Text(rankIcon(index))
+                            .font(.system(size: 12))
+                        Text(hobby.title)
+                            .font(Design.Fonts.body(size: 13))
+                            .foregroundStyle(Design.Colors.textPrimary)
+                            .lineLimit(1)
+                        Spacer()
+                        Text(hobby.cph.isInfinite ? "—" : "¥\(String(format: "%.0f", hobby.cph))/h")
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.textSecondary)
+                            .monospacedDigit()
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+    
+    // MARK: - Helpers
+    
+    private var sortedHobbies: [Hobby] {
+        hobbies.filter { !$0.cph.isInfinite && $0.cph > 0 }
+            .sorted { $0.cph < $1.cph }
+    }
+    
+    private func rankIcon(_ index: Int) -> String {
+        switch index {
+        case 0: return "🥇"
+        case 1: return "🥈"
+        case 2: return "🥉"
+        default: return "·"
+        }
+    }
+    
+    private func summaryCell(label: String, value: String, icon: String) -> some View {
+        VStack(spacing: 4) {
+            Text(icon)
+                .font(.system(size: 14))
+            Text(value)
+                .font(Design.Fonts.delta(size: 13))
+                .foregroundStyle(Design.Colors.textPrimary)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(label)
+                .font(Design.Fonts.label(size: 9))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+}

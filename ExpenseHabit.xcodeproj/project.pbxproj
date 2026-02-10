@@ -25,6 +25,17 @@
 		AA000016 /* PortfolioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000016; };
 		AA000020 /* AddHardAssetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020; };
 		AA000021 /* AddSoftAssetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000021; };
+		AA000022 /* WidgetConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000022; };
+		AA000023 /* WidgetHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023; };
+		AA000024 /* WidgetEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024; };
+		AA000025 /* ActiveSessionWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000025; };
+		AA000026 /* BudgetWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000026; };
+		AA000027 /* HobbyCPHWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000027; };
+		AA000028 /* HobbyListWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000028; };
+		AA000029 /* QuickActionWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000029; };
+		AA000030 /* SummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000030; };
+		AA000031 /* TopHobbyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000031; };
+		AA000032 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000032; };
 		AA000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000012; };
 		AA000013 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000013; };
 /* End PBXBuildFile section */
@@ -48,6 +59,17 @@
 		AB000016 /* PortfolioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioView.swift; sourceTree = "<group>"; };
 		AB000020 /* AddHardAssetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddHardAssetView.swift; sourceTree = "<group>"; };
 		AB000021 /* AddSoftAssetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSoftAssetView.swift; sourceTree = "<group>"; };
+		AB000022 /* WidgetConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetConfig.swift; sourceTree = "<group>"; };
+		AB000023 /* WidgetHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHomeView.swift; sourceTree = "<group>"; };
+		AB000024 /* WidgetEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetEditorView.swift; sourceTree = "<group>"; };
+		AB000025 /* ActiveSessionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionWidget.swift; sourceTree = "<group>"; };
+		AB000026 /* BudgetWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetWidget.swift; sourceTree = "<group>"; };
+		AB000027 /* HobbyCPHWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HobbyCPHWidget.swift; sourceTree = "<group>"; };
+		AB000028 /* HobbyListWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HobbyListWidget.swift; sourceTree = "<group>"; };
+		AB000029 /* QuickActionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionWidget.swift; sourceTree = "<group>"; };
+		AB000030 /* SummaryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryWidget.swift; sourceTree = "<group>"; };
+		AB000031 /* TopHobbyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopHobbyWidget.swift; sourceTree = "<group>"; };
+		AB000032 /* WidgetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCardView.swift; sourceTree = "<group>"; };
 		AB000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AB000013 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -93,6 +115,7 @@
 				AB000018 /* HardAsset.swift */,
 				AB000019 /* SoftAsset.swift */,
 				AB000014 /* BudgetSettings.swift */,
+				AB000022 /* WidgetConfig.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -115,6 +138,9 @@
 				AB000016 /* PortfolioView.swift */,
 				AB000020 /* AddHardAssetView.swift */,
 				AB000021 /* AddSoftAssetView.swift */,
+				AB000023 /* WidgetHomeView.swift */,
+				AB000024 /* WidgetEditorView.swift */,
+				AD000009 /* Widgets */,
 				AD000006 /* Components */,
 			);
 			path = Views;
@@ -145,6 +171,21 @@
 				AB000013 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		AD000009 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				AB000025 /* ActiveSessionWidget.swift */,
+				AB000026 /* BudgetWidget.swift */,
+				AB000027 /* HobbyCPHWidget.swift */,
+				AB000028 /* HobbyListWidget.swift */,
+				AB000029 /* QuickActionWidget.swift */,
+				AB000030 /* SummaryWidget.swift */,
+				AB000031 /* TopHobbyWidget.swift */,
+				AB000032 /* WidgetCardView.swift */,
+			);
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 		AD000099 /* Products */ = {
@@ -244,6 +285,17 @@
 				AA000016 /* PortfolioView.swift in Sources */,
 				AA000020 /* AddHardAssetView.swift in Sources */,
 				AA000021 /* AddSoftAssetView.swift in Sources */,
+				AA000022 /* WidgetConfig.swift in Sources */,
+				AA000023 /* WidgetHomeView.swift in Sources */,
+				AA000024 /* WidgetEditorView.swift in Sources */,
+				AA000025 /* ActiveSessionWidget.swift in Sources */,
+				AA000026 /* BudgetWidget.swift in Sources */,
+				AA000027 /* HobbyCPHWidget.swift in Sources */,
+				AA000028 /* HobbyListWidget.swift in Sources */,
+				AA000029 /* QuickActionWidget.swift in Sources */,
+				AA000030 /* SummaryWidget.swift in Sources */,
+				AA000031 /* TopHobbyWidget.swift in Sources */,
+				AA000032 /* WidgetCardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
