@@ -5,8 +5,10 @@ import SwiftData
 struct AddHobbyView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Query(sort: \WidgetConfig.position) private var widgets: [WidgetConfig]
     
     @State private var title: String = ""
+    @State private var emoji: String = ""
     @State private var valueIndex: Double = 5
     
     private var isValid: Bool {
@@ -21,6 +23,10 @@ struct AddHobbyView: View {
                 
                 ScrollView {
                     VStack(spacing: Design.Spacing.lg) {
+                        // 图标选择
+                        EmojiPickerButton(emoji: $emoji)
+                            .frame(maxWidth: .infinity)
+                        
                         // 名称
                         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
                             fieldLabel("爱好名称")
@@ -112,8 +118,17 @@ struct AddHobbyView: View {
     }
     
     private func save() {
-        let hobby = Hobby(title: title.trimmingCharacters(in: .whitespaces), valueIndex: Int(valueIndex))
+        let hobby = Hobby(title: title.trimmingCharacters(in: .whitespaces), emoji: emoji, valueIndex: Int(valueIndex))
         modelContext.insert(hobby)
+
+        // If the home is empty, bootstrap default widgets so users can see cards right away.
+        if widgets.isEmpty {
+            for widget in WidgetConfig.defaultWidgets() {
+                modelContext.insert(widget)
+            }
+        }
+
+        try? modelContext.save()
         HapticManager.sessionStart()
         dismiss()
     }

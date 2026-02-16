@@ -12,6 +12,8 @@ struct WidgetHomeView: View {
     @State private var showingWidgetGallery = false
     @State private var showingAddHobby = false
     @State private var wiggleAmounts: [String: Double] = [:]
+    @State private var wigglePhase = false
+    @State private var wiggleTask: Task<Void, Never>?
     
     private let columns = [
         GridItem(.flexible(), spacing: Design.Spacing.sm),
@@ -84,6 +86,16 @@ struct WidgetHomeView: View {
         .onAppear {
             ensureDefaultWidgets()
         }
+        .onChange(of: isEditing) { _, editing in
+            if editing {
+                startWiggleLoop()
+            } else {
+                stopWiggleLoop()
+            }
+        }
+        .onDisappear {
+            stopWiggleLoop()
+        }
     }
     
     // MARK: - Widget Grid
@@ -98,18 +110,18 @@ struct WidgetHomeView: View {
                 switch row {
                 case .full(let config):
                     widgetCard(for: config)
-                        .wiggle(isEditing)
+                        .wiggle(isEditing, phase: wigglePhase)
                 case .pair(let left, let right):
                     HStack(spacing: Design.Spacing.sm) {
                         widgetCard(for: left)
-                            .wiggle(isEditing)
+                            .wiggle(isEditing, phase: wigglePhase)
                         widgetCard(for: right)
-                            .wiggle(isEditing)
+                            .wiggle(isEditing, phase: wigglePhase)
                     }
                 case .singleSmall(let config):
                     HStack(spacing: Design.Spacing.sm) {
                         widgetCard(for: config)
-                            .wiggle(isEditing)
+                            .wiggle(isEditing, phase: wigglePhase)
                         Spacer()
                             .frame(maxWidth: .infinity)
                     }
@@ -266,37 +278,52 @@ struct WidgetHomeView: View {
             modelContext.insert(widget)
         }
     }
+
+    @MainActor
+    private func startWiggleLoop() {
+        wiggleTask?.cancel()
+        wigglePhase = false
+        wiggleTask = Task {
+            while !Task.isCancelled {
+                withAnimation(.easeInOut(duration: 0.15)) {
+                    wigglePhase.toggle()
+                }
+                try? await Task.sleep(for: .milliseconds(150))
+            }
+        }
+    }
+
+    @MainActor
+    private func stopWiggleLoop() {
+        wiggleTask?.cancel()
+        wiggleTask = nil
+        withAnimation(.spring(response: 0.3)) {
+            wigglePhase = false
+        }
+    }
 }
 
 // MARK: - Wiggle Modifier
 
 struct WiggleModifier: ViewModifier {
     let isWiggling: Bool
-    @State private var isAnimating = false
+    let phase: Bool
     
-    private let amplitude: Double = 1.2
+    private let amplitude: Double = 0.7
     
     func body(content: Content) -> some View {
         content
-            .rotationEffect(.degrees(isAnimating ? amplitude : -amplitude))
-            .animation(
-                isWiggling
-                    ? .easeInOut(duration: 0.15)
-                        .repeatForever(autoreverses: true)
-                    : .spring(response: 0.3),
-                value: isAnimating
-            )
-            .onChange(of: isWiggling) { _, wiggling in
-                isAnimating = wiggling
-            }
-            .onAppear {
-                isAnimating = isWiggling
-            }
+            .rotationEffect(.degrees(rotationAngle))
+    }
+
+    private var rotationAngle: Double {
+        guard isWiggling else { return 0 }
+        return phase ? amplitude : -amplitude
     }
 }
 
 extension View {
-    func wiggle(_ isWiggling: Bool) -> some View {
-        modifier(WiggleModifier(isWiggling: isWiggling))
+    func wiggle(_ isWiggling: Bool, phase: Bool) -> some View {
+        modifier(WiggleModifier(isWiggling: isWiggling, phase: phase))
     }
 }

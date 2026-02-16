@@ -11,6 +11,7 @@ enum WidgetType: String, CaseIterable, Codable {
     case hobbyList = "hobby_list"
     case quickAction = "quick_action"
     case topHobby = "top_hobby"
+    case hobbyDetail = "hobby_detail"
     
     var displayName: String {
         switch self {
@@ -21,6 +22,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .hobbyList: return "爱好列表"
         case .quickAction: return "快捷操作"
         case .topHobby: return "效率排行"
+        case .hobbyDetail: return "爱好详情"
         }
     }
     
@@ -33,6 +35,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .hobbyList: return "📋"
         case .quickAction: return "⚡️"
         case .topHobby: return "🏆"
+        case .hobbyDetail: return "🎯"
         }
     }
     
@@ -45,6 +48,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .hobbyList: return "爱好列表快速预览"
         case .quickAction: return "快速添加爱好或开始计时"
         case .topHobby: return "CPH 最优的爱好排名"
+        case .hobbyDetail: return "展示单个爱好的完整信息"
         }
     }
     
@@ -58,6 +62,15 @@ enum WidgetType: String, CaseIterable, Codable {
         case .hobbyList: return [.medium, .large]
         case .quickAction: return [.small, .medium]
         case .topHobby: return [.medium, .large]
+        case .hobbyDetail: return [.small, .medium, .large]
+        }
+    }
+    
+    /// Whether this widget type requires binding to a specific hobby
+    var needsHobbyBinding: Bool {
+        switch self {
+        case .hobbyDetail, .hobbyCPH: return true
+        default: return false
         }
     }
 }

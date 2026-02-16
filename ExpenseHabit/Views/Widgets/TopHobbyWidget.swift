@@ -77,6 +77,8 @@ struct TopHobbyWidget: View {
                     HStack(spacing: Design.Spacing.sm) {
                         Text(rankIcon(index))
                             .font(.system(size: 12))
+                        Text(hobby.displayEmoji)
+                            .font(.system(size: 12))
                         Text(hobby.title)
                             .font(Design.Fonts.body(size: 13))
                             .foregroundStyle(Design.Colors.textPrimary)
@@ -126,10 +128,14 @@ struct TopHobbyWidget: View {
                             .frame(width: 22)
                         
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(hobby.title)
-                                .font(Design.Fonts.body(size: 13))
-                                .foregroundStyle(Design.Colors.textPrimary)
-                                .lineLimit(1)
+                            HStack(spacing: 4) {
+                                Text(hobby.displayEmoji)
+                                    .font(.system(size: 12))
+                                Text(hobby.title)
+                                    .font(Design.Fonts.body(size: 13))
+                                    .foregroundStyle(Design.Colors.textPrimary)
+                                    .lineLimit(1)
+                            }
                             Text("\(String(format: "%.1f", hobby.totalHours))h · \(hobby.achievementTier.icon)\(hobby.achievementTier.rawValue)")
                                 .font(Design.Fonts.label(size: 10))
                                 .foregroundStyle(Design.Colors.textTertiary)

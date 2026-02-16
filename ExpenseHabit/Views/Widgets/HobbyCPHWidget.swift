@@ -36,6 +36,8 @@ struct HobbyCPHWidget: View {
     private func smallView(_ hobby: Hobby) -> some View {
         VStack(spacing: Design.Spacing.sm) {
             HStack(spacing: 4) {
+                Text(hobby.displayEmoji)
+                    .font(.system(size: 14))
                 Text(hobby.title)
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
@@ -73,6 +75,8 @@ struct HobbyCPHWidget: View {
         HStack(spacing: Design.Spacing.md) {
             VStack(alignment: .leading, spacing: Design.Spacing.sm) {
                 HStack(spacing: 4) {
+                    Text(hobby.displayEmoji)
+                        .font(.system(size: 18))
                     Text(hobby.title)
                         .font(Design.Fonts.cardTitle(size: 15))
                         .foregroundStyle(Design.Colors.textPrimary)

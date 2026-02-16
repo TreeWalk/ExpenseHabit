@@ -63,6 +63,8 @@ struct ActiveSessionWidget: View {
                             Circle()
                                 .fill(Design.Colors.positive)
                                 .frame(width: 8, height: 8)
+                            Text(hobby.displayEmoji)
+                                .font(.system(size: 14))
                             Text(hobby.title)
                                 .font(Design.Fonts.cardTitle(size: 14))
                                 .foregroundStyle(Design.Colors.textPrimary)

@@ -191,6 +191,8 @@ struct PortfolioView: View {
                                 .fill(Design.Colors.positive)
                                 .frame(width: 6, height: 6)
                         }
+                        Text(hobby.displayEmoji)
+                            .font(.system(size: 12))
                         Text(hobby.title)
                             .font(Design.Fonts.body(size: 13))
                             .foregroundStyle(Design.Colors.textPrimary)

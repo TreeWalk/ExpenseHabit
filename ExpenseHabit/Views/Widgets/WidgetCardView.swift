@@ -57,6 +57,8 @@ struct WidgetCardView: View {
             QuickActionWidget(size: config.size, onAddHobby: onAddHobby)
         case .topHobby:
             TopHobbyWidget(size: config.size)
+        case .hobbyDetail:
+            HobbyDetailWidget(size: config.size, boundHobbyTitle: config.boundHobbyTitle)
         }
     }
     

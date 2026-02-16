@@ -176,6 +176,8 @@ struct HobbyCard: View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             // 标题 + 在线状态
             HStack {
+                Text(hobby.displayEmoji)
+                    .font(.system(size: 20))
                 Text(hobby.title)
                     .font(Design.Fonts.cardTitle())
                     .foregroundStyle(Design.Colors.textPrimary)

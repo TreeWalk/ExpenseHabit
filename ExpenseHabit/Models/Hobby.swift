@@ -4,6 +4,7 @@ import SwiftData
 @Model
 final class Hobby {
     var title: String
+    var emoji: String = "" // User-selected emoji icon
     var valueIndex: Int // 1...10
     var createdAt: Date
     
@@ -17,8 +18,17 @@ final class Hobby {
     var isSessionActive: Bool
     var sessionStartDate: Date?
     
-    init(title: String, valueIndex: Int = 5) {
+    /// Default emoji shown when user hasn't picked one
+    static let defaultEmoji = "🎯"
+    
+    /// The emoji to display — falls back to default if empty
+    var displayEmoji: String {
+        emoji.isEmpty ? Self.defaultEmoji : emoji
+    }
+    
+    init(title: String, emoji: String = "", valueIndex: Int = 5) {
         self.title = title
+        self.emoji = emoji
         self.valueIndex = min(max(valueIndex, 1), 10)
         self.createdAt = Date()
         self.isSessionActive = false

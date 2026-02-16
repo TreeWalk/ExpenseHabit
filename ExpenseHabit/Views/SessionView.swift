@@ -110,7 +110,7 @@ struct HobbyDetailView: View {
                 }
             }
         }
-        .navigationTitle(hobby.title)
+        .navigationTitle("\(hobby.displayEmoji) \(hobby.title)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
