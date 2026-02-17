@@ -42,10 +42,10 @@ struct AddHobbyView: View {
                                 )
                         }
                         
-                        // 爽感评分
+                        // 初始期待值
                         VStack(alignment: .leading, spacing: Design.Spacing.md) {
                             HStack {
-                                fieldLabel("爽感评分")
+                                fieldLabel("初始期待值")
                                 Spacer()
                                 Text("\(Int(valueIndex))")
                                     .font(Design.Fonts.delta(size: 28))
@@ -119,6 +119,7 @@ struct AddHobbyView: View {
     
     private func save() {
         let hobby = Hobby(title: title.trimmingCharacters(in: .whitespaces), emoji: emoji, valueIndex: Int(valueIndex))
+        // Hobby init already logs the initial expectation
         modelContext.insert(hobby)
 
         // If the home is empty, bootstrap default widgets so users can see cards right away.

@@ -18,10 +18,16 @@ struct SettingsView: View {
     @State private var budgetText: String = ""
     @State private var isEditing = false
     
+    @FocusState private var isFocused: Bool
+    
     var body: some View {
         ZStack {
             Design.Colors.background
                 .ignoresSafeArea()
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isFocused = false
+                }
             
             ScrollView {
                 VStack(spacing: Design.Spacing.lg) {
@@ -39,8 +45,28 @@ struct SettingsView: View {
                 }
                 .padding(Design.Spacing.md)
             }
+            .scrollDismissesKeyboard(.interactively)
         }
         .navigationTitle("设置")
+        .toolbar {
+            if isFocused {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("完成") {
+                        isFocused = false
+                    }
+                    .fontWeight(.semibold)
+                }
+            }
+            
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("完成") {
+                    isFocused = false
+                }
+                .fontWeight(.semibold)
+                .foregroundStyle(Design.Colors.accent)
+            }
+        }
         .onAppear {
             budgetText = String(format: "%.0f", budget.monthlyBudget)
         }
@@ -112,6 +138,7 @@ struct SettingsView: View {
                 TextField("5000", text: $budgetText)
                     .textFieldStyle(.plain)
                     .keyboardType(.decimalPad)
+                    .focused($isFocused)
                     .font(Design.Fonts.delta(size: 24))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .onChange(of: budgetText) { _, newValue in
@@ -130,6 +157,7 @@ struct SettingsView: View {
         }
         .bentoCard()
     }
+
     
     // MARK: - Monthly Stats
     

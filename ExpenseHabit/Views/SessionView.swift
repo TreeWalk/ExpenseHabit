@@ -11,6 +11,8 @@ struct HobbyDetailView: View {
     @State private var timer: Timer?
     @State private var showAddHardAsset = false
     @State private var showAddSoftAsset = false
+    @State private var showUpdateEnjoyment = false
+    @State private var showEndSessionRating = false
     
     private var realtimeCPH: Double {
         hobby.realtimeCPH(at: currentTime)
@@ -53,14 +55,25 @@ struct HobbyDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.md)
                     
-                    // 爽感点位
-                    WeightIndicator(valueIndex: hobby.valueIndex)
-                    
-                    Spacer().frame(height: Design.Spacing.xs)
-                    
-                    Text("爽感 \(hobby.valueIndex)/10")
-                        .font(Design.Fonts.label(size: 11))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                    // 爽感点位 (可点击调整)
+                    Button(action: { showUpdateEnjoyment = true }) {
+                        VStack(spacing: Design.Spacing.xs) {
+                            WeightIndicator(valueIndex: hobby.valueIndex)
+                            
+                            HStack(spacing: 4) {
+                                Text("爽感 \(hobby.valueIndex)/10")
+                                    .font(Design.Fonts.label(size: 11))
+                                    .foregroundStyle(Design.Colors.textTertiary)
+                                Image(systemName: "pencil")
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
+                            }
+                        }
+                        .padding(.vertical, Design.Spacing.xs)
+                        .padding(.horizontal, Design.Spacing.md)
+                        .background(Design.Colors.card.opacity(0.01)) // Increase hit area
+                    }
+                    .buttonStyle(.plain)
                     
                     Spacer().frame(height: Design.Spacing.lg)
                     
@@ -132,6 +145,20 @@ struct HobbyDetailView: View {
         }
         .sheet(isPresented: $showAddSoftAsset) {
             AddSoftAssetView(hobby: hobby)
+        }
+        .sheet(isPresented: $showUpdateEnjoyment) {
+            UpdateEnjoymentSheet(hobby: hobby)
+        }
+        .sheet(isPresented: $showEndSessionRating) {
+            UpdateEnjoymentSheet(hobby: hobby)
+                .onDisappear {
+                    // When the sheet closes, actually end the session if it's still active
+                    if hobby.isSessionActive {
+                        hobby.endSession()
+                        HapticManager.sessionEnd(crossedThreshold: false)
+                        stopTimer()
+                    }
+                }
         }
         .onAppear {
             if hobby.isSessionActive { startTimer() }
@@ -235,9 +262,8 @@ struct HobbyDetailView: View {
     
     private func toggleSession() {
         if hobby.isSessionActive {
-            hobby.endSession()
-            HapticManager.sessionEnd(crossedThreshold: false)
-            stopTimer()
+            // Ask for rating before ending
+            showEndSessionRating = true
         } else {
             hobby.startSession()
             HapticManager.sessionStart()

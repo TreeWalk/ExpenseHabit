@@ -14,6 +14,9 @@ final class Hobby {
     @Relationship(deleteRule: .cascade, inverse: \SoftAsset.hobby)
     var softAssets: [SoftAsset] = []
     
+    @Relationship(deleteRule: .cascade)
+    var enjoymentHistory: [EnjoymentLog] = []
+    
     // Session tracking (moved here from previous flat model)
     var isSessionActive: Bool
     var sessionStartDate: Date?
@@ -33,6 +36,10 @@ final class Hobby {
         self.createdAt = Date()
         self.isSessionActive = false
         self.sessionStartDate = nil
+        
+        // Log the initial value
+        let initialLog = EnjoymentLog(date: Date(), score: self.valueIndex, note: "Initial Expectation")
+        self.enjoymentHistory = [initialLog]
     }
     
     // MARK: - Computed Properties
@@ -99,6 +106,15 @@ final class Hobby {
         
         isSessionActive = false
         sessionStartDate = nil
+    }
+    
+    /// Dynamic Enjoyment Update
+    func updateEnjoyment(score: Int, note: String? = nil) {
+        let validScore = min(max(score, 1), 10)
+        self.valueIndex = validScore
+        let log = EnjoymentLog(date: Date(), score: validScore, note: note)
+        log.hobby = self
+        enjoymentHistory.append(log)
     }
 }
 

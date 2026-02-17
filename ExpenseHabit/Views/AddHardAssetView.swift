@@ -10,6 +10,7 @@ struct AddHardAssetView: View {
     
     @State private var name: String = ""
     @State private var costText: String = ""
+    @FocusState private var isFocused: Bool
     
     private var budget: BudgetSettings? {
         budgetList.first
@@ -90,6 +91,7 @@ struct AddHardAssetView: View {
                             TextField("0", text: $costText)
                                 .textFieldStyle(.plain)
                                 .keyboardType(.decimalPad)
+                                .focused($isFocused)
                                 .font(Design.Fonts.delta(size: 24))
                                 .padding(Design.Spacing.md)
                                 .background(Design.Colors.card)
@@ -109,6 +111,7 @@ struct AddHardAssetView: View {
                     }
                     .padding(Design.Spacing.md)
                 }
+                .scrollDismissesKeyboard(.interactively)
             }
             .navigationTitle("添加器材")
             .navigationBarTitleDisplayMode(.inline)
@@ -122,6 +125,15 @@ struct AddHardAssetView: View {
                         .foregroundStyle(isValid ? Design.Colors.accent : Design.Colors.textTertiary)
                         .disabled(!isValid)
                         .fontWeight(.semibold)
+                }
+                
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("完成") {
+                        isFocused = false
+                    }
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Design.Colors.accent)
                 }
             }
         }

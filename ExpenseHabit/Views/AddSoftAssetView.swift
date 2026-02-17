@@ -10,6 +10,7 @@ struct AddSoftAssetView: View {
     @State private var title: String = ""
     @State private var hours: Double = 0
     @State private var minutes: Double = 30
+    @State private var enjoymentScore: Double = 5
     
     private var totalDuration: TimeInterval {
         (hours * 3600) + (minutes * 60)
@@ -129,10 +130,38 @@ struct AddSoftAssetView: View {
                             cphPreview
                         }
                         
+                        // 本次体验评分
+                        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+                            HStack {
+                                fieldLabel("本次体验评分")
+                                Spacer()
+                                Text("\(Int(enjoymentScore))")
+                                    .font(Design.Fonts.delta(size: 20))
+                                    .foregroundStyle(Design.Colors.accent)
+                            }
+                            
+                            HStack {
+                                Image(systemName: "face.dashed")
+                                Slider(value: $enjoymentScore, in: 1...10, step: 1)
+                                    .tint(Design.Colors.accent)
+                                Image(systemName: "face.smiling.inverse")
+                            }
+                            .foregroundStyle(Design.Colors.accent)
+                        }
+                        .padding(Design.Spacing.md)
+                        .background(Design.Colors.card)
+                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Design.Radius.md)
+                                .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                        )
+
+                        
                         Spacer().frame(height: Design.Spacing.md)
                     }
                     .padding(Design.Spacing.md)
                 }
+                .scrollDismissesKeyboard(.interactively)
             }
             .navigationTitle("补录时长")
             .navigationBarTitleDisplayMode(.inline)
@@ -201,6 +230,9 @@ struct AddSoftAssetView: View {
         )
         asset.hobby = hobby
         hobby.softAssets.append(asset)
+        
+        // Update enjoyment
+        hobby.updateEnjoyment(score: Int(enjoymentScore), note: "Manual Entry: \(title)")
         
         HapticManager.sessionEnd(crossedThreshold: false)
         dismiss()
