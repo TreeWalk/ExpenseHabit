@@ -29,12 +29,12 @@ struct HobbyListView: View {
                 emptyState
             } else {
                 ScrollView {
-                    VStack(spacing: Design.Spacing.sm) {
-                        // 预算红绿灯 Banner
+                    VStack(spacing: Design.Spacing.md) {
+                        // 预算精美卡片
                         if let budget = budget {
-                            budgetBanner(budget)
+                            budgetCard(budget)
                                 .padding(.horizontal, Design.Spacing.md)
-                                .padding(.top, Design.Spacing.sm)
+                                .padding(.top, Design.Spacing.xs)
                         }
                         
                         LazyVGrid(columns: columns, spacing: Design.Spacing.sm) {
@@ -52,12 +52,17 @@ struct HobbyListView: View {
             }
         }
         .navigationTitle("昂贵的爱好")
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: { showingAddSheet = true }) {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.system(size: 22))
-                        .foregroundStyle(Design.Colors.accent)
+                    Image(systemName: "plus")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                        .frame(width: 32, height: 32)
+                        .background(.ultraThinMaterial)
+                        .clipShape(Circle())
+                        .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 2)
                 }
             }
         }
@@ -71,41 +76,80 @@ struct HobbyListView: View {
         .onDisappear { stopTimer() }
     }
     
-    // MARK: - Budget Banner
+    // MARK: - Budget Card (Redesigned)
     
-    private func budgetBanner(_ budget: BudgetSettings) -> some View {
-        HStack(spacing: Design.Spacing.sm) {
-            TrafficLightView(status: budget.trafficLight, size: 10)
+    private func budgetCard(_ budget: BudgetSettings) -> some View {
+        VStack(spacing: Design.Spacing.md) {
+            // 顶行：状态灯 + 状态文字 + 余额
+            HStack(spacing: Design.Spacing.sm) {
+                TrafficLightView(status: budget.trafficLight, size: 8)
+                
+                Text(budget.statusMessage)
+                    .font(Design.Fonts.label(size: 13))
+                    .foregroundStyle(budgetStatusColor(for: budget.trafficLight))
+                
+                Spacer()
+                
+                Text("¥\(String(format: "%.0f", budget.remaining))")
+                    .font(Design.Fonts.delta(size: 16))
+                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
+                    .monospacedDigit()
+            }
             
-            Text(budget.statusMessage)
-                .font(Design.Fonts.label(size: 13))
-                .foregroundStyle(bannerColor(for: budget.trafficLight))
+            // 渐变进度条
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(Design.Colors.dotInactive.opacity(0.5))
+                        .frame(height: 6)
+                    
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(
+                            LinearGradient(
+                                colors: budgetGradientColors(for: budget.trafficLight),
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .frame(
+                            width: min(geo.size.width * budget.usageRatio, geo.size.width),
+                            height: 6
+                        )
+                        .animation(.easeInOut(duration: 0.6), value: budget.usageRatio)
+                }
+            }
+            .frame(height: 6)
             
-            Spacer()
-            
-            Text("¥\(String(format: "%.0f", budget.remaining))")
-                .font(Design.Fonts.delta(size: 14))
-                .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
-                .monospacedDigit()
+            // 底部统计
+            HStack {
+                Text("已消费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                Spacer()
+                Text("额度 ¥\(String(format: "%.0f", budget.monthlyBudget))")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
+            }
         }
-        .padding(Design.Spacing.sm + 4)
-        .background(bannerBg(for: budget.trafficLight))
-        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+        .bentoCard()
     }
     
-    private func bannerColor(for light: TrafficLight) -> Color {
+    private func budgetStatusColor(for light: TrafficLight) -> Color {
         switch light {
         case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 180/255, green: 140/255, blue: 30/255)
+        case .yellow: return Color(red: 180/255, green: 155/255, blue: 60/255)
         case .red: return Design.Colors.accent
         }
     }
     
-    private func bannerBg(for light: TrafficLight) -> Color {
+    private func budgetGradientColors(for light: TrafficLight) -> [Color] {
         switch light {
-        case .green: return Design.Colors.positive.opacity(0.08)
-        case .yellow: return Color(red: 230/255, green: 180/255, blue: 60/255).opacity(0.08)
-        case .red: return Design.Colors.accent.opacity(0.08)
+        case .green:
+            return [Design.Colors.positive.opacity(0.7), Design.Colors.positive]
+        case .yellow:
+            return [Design.Colors.positive.opacity(0.6), Color(red: 220/255, green: 180/255, blue: 60/255)]
+        case .red:
+            return [Color(red: 220/255, green: 180/255, blue: 60/255), Design.Colors.accent]
         }
     }
     
@@ -162,7 +206,7 @@ struct HobbyListView: View {
     }
 }
 
-// MARK: - Hobby Card
+// MARK: - Hobby Card (Redesigned)
 
 struct HobbyCard: View {
     let hobby: Hobby
@@ -172,12 +216,22 @@ struct HobbyCard: View {
         hobby.realtimeCPH(at: currentTime)
     }
     
+    /// Theme color derived from hobby title
+    private var themeColor: Color {
+        Design.Colors.morandiColor(for: hobby.title)
+    }
+    
+    /// Very light tint for card background
+    private var cardTint: Color {
+        themeColor.opacity(0.15)
+    }
+    
     var body: some View {
-        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-            // 标题 + 在线状态
-            HStack {
+        VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
+            // 标题行：emoji + 名称 + 在线指示
+            HStack(spacing: 6) {
                 Text(hobby.displayEmoji)
-                    .font(.system(size: 20))
+                    .font(.system(size: 22))
                 Text(hobby.title)
                     .font(Design.Fonts.cardTitle())
                     .foregroundStyle(Design.Colors.textPrimary)
@@ -189,53 +243,80 @@ struct HobbyCard: View {
                     Circle()
                         .fill(Design.Colors.positive)
                         .frame(width: 8, height: 8)
+                        .shadow(color: Design.Colors.positive.opacity(0.6), radius: 4)
                 }
             }
             
-            // CPH 数值
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
+            // CPH 核心数值 — ¥10.7 /h (superscript)
+            HStack(alignment: .top, spacing: 0) {
                 Text("¥")
                     .font(Design.Fonts.label(size: 14))
                     .foregroundStyle(Design.Colors.textSecondary)
+                    .padding(.top, 6)
                 Text(cph.isInfinite ? "—" : String(format: "%.1f", cph))
-                    .font(Design.Fonts.delta(size: 22))
+                    .font(Design.Fonts.delta(size: 28))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
                 Text("/h")
-                    .font(Design.Fonts.label(size: 12))
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
                     .foregroundStyle(Design.Colors.textTertiary)
+                    .baselineOffset(14)
+                    .padding(.leading, 1)
             }
             
             // 爽感指示
             WeightIndicator(valueIndex: hobby.valueIndex, dotSize: 5)
             
-            // 资产统计 + 成就等级
+            // 底部：等级 emoji + 图标化资产统计
             HStack(spacing: 6) {
+                // 等级 emoji 胶囊
                 Text(hobby.achievementTier.icon)
-                    .font(.system(size: 10))
-                Text(hobby.achievementTier.rawValue)
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textSecondary)
+                    .font(.system(size: 14))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .background(themeColor.opacity(0.2))
+                    .clipShape(Capsule())
                 
                 Spacer()
                 
-                // 硬/软资产数量
-                HStack(spacing: 4) {
-                    Image(systemName: "cube.fill")
-                        .font(.system(size: 8))
-                        .foregroundStyle(Design.Colors.textTertiary)
-                    Text("\(hobby.hardAssets.count)")
-                        .font(Design.Fonts.label(size: 10))
-                        .foregroundStyle(Design.Colors.textTertiary)
-                    Image(systemName: "clock.fill")
-                        .font(.system(size: 8))
-                        .foregroundStyle(Design.Colors.textTertiary)
-                    Text("\(hobby.softAssets.count)")
-                        .font(Design.Fonts.label(size: 10))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                // 图标化资产统计
+                HStack(spacing: 10) {
+                    HStack(spacing: 3) {
+                        Image(systemName: "cube.fill")
+                            .font(.system(size: 9))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                        Text("\(hobby.hardAssets.count)")
+                            .font(Design.Fonts.label(size: 11))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                    }
+                    HStack(spacing: 3) {
+                        Image(systemName: "clock.fill")
+                            .font(.system(size: 9))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                        Text("\(String(format: "%.1f", hobby.totalHours))h")
+                            .font(Design.Fonts.label(size: 11))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                    }
                 }
             }
         }
-        .bentoCard()
+        .bentoCard(background: blendColor(cardTint, with: Design.Colors.card, by: 0.7))
     }
+}
+
+// MARK: - Color Blend Helper (iOS 17 compatible)
+
+private func blendColor(_ color1: Color, with color2: Color, by fraction: CGFloat) -> Color {
+    let uic1 = UIColor(color1)
+    let uic2 = UIColor(color2)
+    var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+    var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+    uic1.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+    uic2.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+    return Color(
+        red: r1 + (r2 - r1) * fraction,
+        green: g1 + (g2 - g1) * fraction,
+        blue: b1 + (b2 - b1) * fraction,
+        opacity: a1 + (a2 - a1) * fraction
+    )
 }

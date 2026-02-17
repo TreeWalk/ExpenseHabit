@@ -35,6 +35,25 @@ enum Design {
         
         /// Dot inactive
         static let dotInactive = Color(red: 220/255, green: 216/255, blue: 208/255)
+        
+        // MARK: Morandi Theme Palette
+        /// Soft muted background tints for hobby cards
+        static let morandiPalette: [Color] = [
+            Color(red: 192/255, green: 210/255, blue: 195/255), // 淡苔绿
+            Color(red: 183/255, green: 200/255, blue: 216/255), // 雾蓝
+            Color(red: 210/255, green: 190/255, blue: 180/255), // 暖杏
+            Color(red: 200/255, green: 186/255, blue: 210/255), // 淡藤紫
+            Color(red: 215/255, green: 200/255, blue: 182/255), // 奶茶
+            Color(red: 188/255, green: 205/255, blue: 205/255), // 青瓷
+            Color(red: 212/255, green: 195/255, blue: 195/255), // 烟粉
+            Color(red: 195/255, green: 208/255, blue: 185/255), // 豆绿
+        ]
+        
+        /// Deterministically pick a Morandi color based on hobby title
+        static func morandiColor(for title: String) -> Color {
+            let hash = abs(title.hashValue)
+            return morandiPalette[hash % morandiPalette.count]
+        }
     }
     
     // MARK: Fonts
@@ -63,6 +82,11 @@ enum Design {
         static func cardTitle(size: CGFloat = 17) -> Font {
             .system(size: size, weight: .semibold, design: .rounded)
         }
+        
+        /// Page headline — bold modern sans-serif
+        static func headline(size: CGFloat = 20) -> Font {
+            .system(size: size, weight: .bold, design: .rounded)
+        }
     }
     
     // MARK: Spacing
@@ -87,20 +111,41 @@ enum Design {
 // MARK: - View Modifiers
 
 struct BentoCardModifier: ViewModifier {
+    var backgroundColor: Color = Design.Colors.card
+    
     func body(content: Content) -> some View {
         content
             .padding(Design.Spacing.md)
-            .background(Design.Colors.card)
+            .background(backgroundColor)
             .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
             .overlay(
                 RoundedRectangle(cornerRadius: Design.Radius.md)
-                    .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                    .stroke(Design.Colors.cardBorder.opacity(0.5), lineWidth: 0.5)
             )
+            .shadow(color: .black.opacity(0.06), radius: 12, x: 0, y: 4)
+    }
+}
+
+struct GlassCardModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(Design.Spacing.md)
+            .background(.ultraThinMaterial)
+            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+            .shadow(color: .black.opacity(0.08), radius: 16, x: 0, y: 6)
     }
 }
 
 extension View {
     func bentoCard() -> some View {
         modifier(BentoCardModifier())
+    }
+    
+    func bentoCard(background: Color) -> some View {
+        modifier(BentoCardModifier(backgroundColor: background))
+    }
+    
+    func glassCard() -> some View {
+        modifier(GlassCardModifier())
     }
 }
