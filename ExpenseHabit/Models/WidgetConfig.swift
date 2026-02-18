@@ -15,14 +15,14 @@ enum WidgetType: String, CaseIterable, Codable {
     
     var displayName: String {
         switch self {
-        case .budgetStatus: return "预算状态"
-        case .hobbyCPH: return "爱好 CPH"
-        case .portfolioSummary: return "组合概览"
-        case .activeSession: return "活跃计时"
-        case .hobbyList: return "爱好列表"
-        case .quickAction: return "快捷操作"
-        case .topHobby: return "效率排行"
-        case .hobbyDetail: return "爱好详情"
+        case .budgetStatus: return String(localized: "预算状态", bundle: AppLocale.bundle)
+        case .hobbyCPH: return String(localized: "爱好 CPH", bundle: AppLocale.bundle)
+        case .portfolioSummary: return String(localized: "组合概览", bundle: AppLocale.bundle)
+        case .activeSession: return String(localized: "活跃计时", bundle: AppLocale.bundle)
+        case .hobbyList: return String(localized: "爱好列表", bundle: AppLocale.bundle)
+        case .quickAction: return String(localized: "快捷操作", bundle: AppLocale.bundle)
+        case .topHobby: return String(localized: "效率排行", bundle: AppLocale.bundle)
+        case .hobbyDetail: return String(localized: "爱好详情", bundle: AppLocale.bundle)
         }
     }
     
@@ -41,14 +41,14 @@ enum WidgetType: String, CaseIterable, Codable {
     
     var description: String {
         switch self {
-        case .budgetStatus: return "月度预算红绿灯与余额"
-        case .hobbyCPH: return "单个爱好的实时 CPH"
-        case .portfolioSummary: return "总投资 / 总时长 / 平均 CPH"
-        case .activeSession: return "当前正在计时的爱好"
-        case .hobbyList: return "爱好列表快速预览"
-        case .quickAction: return "快速添加爱好或开始计时"
-        case .topHobby: return "CPH 最优的爱好排名"
-        case .hobbyDetail: return "展示单个爱好的完整信息"
+        case .budgetStatus: return String(localized: "月度预算红绿灯与余额", bundle: AppLocale.bundle)
+        case .hobbyCPH: return String(localized: "单个爱好的实时 CPH", bundle: AppLocale.bundle)
+        case .portfolioSummary: return String(localized: "总投资 / 总时长 / 平均 CPH", bundle: AppLocale.bundle)
+        case .activeSession: return String(localized: "当前正在计时的爱好", bundle: AppLocale.bundle)
+        case .hobbyList: return String(localized: "爱好列表快速预览", bundle: AppLocale.bundle)
+        case .quickAction: return String(localized: "快速添加爱好或开始计时", bundle: AppLocale.bundle)
+        case .topHobby: return String(localized: "CPH 最优的爱好排名", bundle: AppLocale.bundle)
+        case .hobbyDetail: return String(localized: "展示单个爱好的完整信息", bundle: AppLocale.bundle)
         }
     }
     
@@ -84,9 +84,9 @@ enum WidgetSize: String, CaseIterable, Codable {
     
     var displayName: String {
         switch self {
-        case .small: return "小"
-        case .medium: return "中"
-        case .large: return "大"
+        case .small: return String(localized: "小", bundle: AppLocale.bundle)
+        case .medium: return String(localized: "中", bundle: AppLocale.bundle)
+        case .large: return String(localized: "大", bundle: AppLocale.bundle)
         }
     }
     

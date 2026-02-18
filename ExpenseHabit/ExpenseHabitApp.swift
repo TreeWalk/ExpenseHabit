@@ -1,11 +1,35 @@
 import SwiftUI
 import SwiftData
 
+/// Global locale helper — reads UserDefaults "appLanguage" so that
+/// `String(localized:bundle:)` calls in model code respect the in-app language switch.
+/// The `locale:` parameter only affects formatting; `bundle:` controls which language is used.
+enum AppLocale {
+    static var current: Locale {
+        let lang = UserDefaults.standard.string(forKey: "appLanguage") ?? ""
+        return lang.isEmpty ? .autoupdatingCurrent : Locale(identifier: lang)
+    }
+    
+    /// Returns the .lproj bundle for the user-selected language, or .main if following system.
+    static var bundle: Bundle {
+        let lang = UserDefaults.standard.string(forKey: "appLanguage") ?? ""
+        if lang.isEmpty { return .main }
+        guard let path = Bundle.main.path(forResource: lang, ofType: "lproj"),
+              let bundle = Bundle(path: path) else {
+            return .main
+        }
+        return bundle
+    }
+}
+
 @main
 struct ExpenseHabitApp: App {
+    @AppStorage("appLanguage") private var appLanguage: String = ""
+    
     var body: some Scene {
         WindowGroup {
             MainTabView()
+                .environment(\.locale, appLanguage.isEmpty ? .autoupdatingCurrent : Locale(identifier: appLanguage))
         }
         .modelContainer(for: [Hobby.self, HardAsset.self, SoftAsset.self, BudgetSettings.self, WidgetConfig.self])
     }

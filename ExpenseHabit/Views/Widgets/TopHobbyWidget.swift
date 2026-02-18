@@ -136,7 +136,7 @@ struct TopHobbyWidget: View {
                                     .foregroundStyle(Design.Colors.textPrimary)
                                     .lineLimit(1)
                             }
-                            Text("\(String(format: "%.1f", hobby.totalHours))h · \(hobby.achievementTier.icon)\(hobby.achievementTier.rawValue)")
+                            Text("\(String(format: "%.1f", hobby.totalHours))h · \(hobby.achievementTier.icon)\(hobby.achievementTier.localizedName)")
                                 .font(Design.Fonts.label(size: 10))
                                 .foregroundStyle(Design.Colors.textTertiary)
                         }

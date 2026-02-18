@@ -97,10 +97,11 @@ final class Hobby {
         sessionStartDate = Date()
     }
     
-    func endSession(title: String = "计时练习") {
+    func endSession(title: String? = nil) {
         guard isSessionActive, let start = sessionStartDate else { return }
         let duration = Date().timeIntervalSince(start)
-        let newSoftAsset = SoftAsset(title: title, duration: duration, date: Date())
+        let sessionTitle = title ?? String(localized: "计时练习", bundle: AppLocale.bundle)
+        let newSoftAsset = SoftAsset(title: sessionTitle, duration: duration, date: Date())
         newSoftAsset.hobby = self
         softAssets.append(newSoftAsset)
         
@@ -121,9 +122,17 @@ final class Hobby {
 // MARK: - Achievement Tier
 
 enum AchievementTier: String, CaseIterable {
-    case explorer = "尝鲜者"
-    case practitioner = "实践者"
-    case enthusiast = "发烧友"
+    case explorer
+    case practitioner
+    case enthusiast
+    
+    var localizedName: String {
+        switch self {
+        case .explorer: return String(localized: "尝鲜者", bundle: AppLocale.bundle)
+        case .practitioner: return String(localized: "实践者", bundle: AppLocale.bundle)
+        case .enthusiast: return String(localized: "发烧友", bundle: AppLocale.bundle)
+        }
+    }
     
     var icon: String {
         switch self {
@@ -135,9 +144,9 @@ enum AchievementTier: String, CaseIterable {
     
     var hours: String {
         switch self {
-        case .explorer: return "< 10h"
-        case .practitioner: return "10 ~ 500h"
-        case .enthusiast: return "> 500h"
+        case .explorer: return String(localized: "< 10h", bundle: AppLocale.bundle)
+        case .practitioner: return String(localized: "10 ~ 500h", bundle: AppLocale.bundle)
+        case .enthusiast: return String(localized: "> 500h", bundle: AppLocale.bundle)
         }
     }
 }

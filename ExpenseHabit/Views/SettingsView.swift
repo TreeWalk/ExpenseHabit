@@ -5,6 +5,7 @@ import SwiftData
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var budgetList: [BudgetSettings]
+    @AppStorage("appLanguage") private var appLanguage: String = ""
     
     private var budget: BudgetSettings {
         if let existing = budgetList.first {
@@ -39,6 +40,9 @@ struct SettingsView: View {
                     
                     // Monthly Stats
                     monthlyStatsCard
+                    
+                    // Language
+                    languageCard
                     
                     // About
                     aboutCard
@@ -194,7 +198,7 @@ struct SettingsView: View {
         .bentoCard()
     }
     
-    private func statItem(label: String, value: String, color: Color) -> some View {
+    private func statItem(label: LocalizedStringKey, value: String, color: Color) -> some View {
         VStack(spacing: 4) {
             Text(value)
                 .font(Design.Fonts.delta(size: 16))
@@ -205,6 +209,49 @@ struct SettingsView: View {
                 .foregroundStyle(Design.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity)
+    }
+    
+    // MARK: - Language Card
+    
+    private var languageCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+            Text("语言 / Language")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+            
+            HStack(spacing: Design.Spacing.sm) {
+                languageButton(label: "跟随系统", subtitle: "System", value: "")
+                languageButton(label: "中文", subtitle: "Chinese", value: "zh-Hans")
+                languageButton(label: "English", subtitle: "", value: "en")
+            }
+        }
+        .bentoCard()
+    }
+    
+    private func languageButton(label: String, subtitle: String, value: String) -> some View {
+        Button(action: { appLanguage = value }) {
+            VStack(spacing: 4) {
+                Text(label)
+                    .font(Design.Fonts.cardTitle(size: 14))
+                    .foregroundStyle(appLanguage == value ? Design.Colors.textPrimary : Design.Colors.textTertiary)
+                if !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(Design.Fonts.label(size: 10))
+                        .foregroundStyle(appLanguage == value ? Design.Colors.textSecondary : Design.Colors.textTertiary.opacity(0.6))
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Design.Spacing.md)
+            .background(
+                RoundedRectangle(cornerRadius: Design.Radius.sm)
+                    .fill(appLanguage == value ? Design.Colors.accent.opacity(0.1) : Design.Colors.background)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Design.Radius.sm)
+                    .stroke(appLanguage == value ? Design.Colors.accent.opacity(0.4) : Design.Colors.cardBorder.opacity(0.3), lineWidth: appLanguage == value ? 1.5 : 0.5)
+            )
+        }
+        .buttonStyle(.plain)
     }
     
     // MARK: - About

@@ -45,7 +45,7 @@ struct BentoDeltaRow: View {
             // Right: Achievement tier
             BentoDeltaCard(title: "当前等级", icon: tier.icon) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(tier.rawValue)
+                    Text(tier.localizedName)
                         .font(Design.Fonts.cardTitle())
                         .foregroundStyle(Design.Colors.textPrimary)
                     Text("\(String(format: "%.1f", totalHours))h 投入")
@@ -62,13 +62,13 @@ struct EquivalenceView: View {
     let drop: Double
     
     private var equivalence: String {
-        if drop <= 0 { return "开始计时吧" }
+        if drop <= 0 { return String(localized: "开始计时吧", bundle: AppLocale.bundle) }
         let coffees = drop / 30.0 // ¥30 per coffee
         if coffees >= 1 {
-            return "已抵消 \(Int(coffees)) 杯咖啡 ☕"
+            return String(localized: "已抵消 \(Int(coffees)) 杯咖啡 ☕", bundle: AppLocale.bundle)
         } else {
             let percentOfCoffee = Int(coffees * 100)
-            return "已抵消 \(percentOfCoffee)% 杯咖啡"
+            return String(localized: "已抵消 \(percentOfCoffee)% 杯咖啡", bundle: AppLocale.bundle)
         }
     }
     

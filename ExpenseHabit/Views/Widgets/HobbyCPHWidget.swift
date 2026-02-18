@@ -16,18 +16,27 @@ struct HobbyCPHWidget: View {
         return hobbies.first
     }
     
+    private var shouldTick: Bool {
+        hobby?.isSessionActive == true
+    }
+    
     var body: some View {
-        if let hobby = hobby {
-            switch size {
-            case .small:
-                smallView(hobby)
-            case .medium:
-                mediumView(hobby)
-            case .large:
-                mediumView(hobby) // fallback to medium
+        Group {
+            if let hobby = hobby {
+                switch size {
+                case .small:
+                    smallView(hobby)
+                case .medium:
+                    mediumView(hobby)
+                case .large:
+                    mediumView(hobby) // fallback to medium
+                }
+            } else {
+                emptyView
             }
-        } else {
-            emptyView
+        }
+        .task(id: shouldTick) {
+            await runClockIfNeeded(shouldTick)
         }
     }
     
@@ -66,7 +75,6 @@ struct HobbyCPHWidget: View {
                 .foregroundStyle(Design.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Medium
@@ -114,14 +122,13 @@ struct HobbyCPHWidget: View {
                 HStack(spacing: 4) {
                     Text(hobby.achievementTier.icon)
                         .font(.system(size: 10))
-                    Text(hobby.achievementTier.rawValue)
+                    Text(hobby.achievementTier.localizedName)
                         .font(Design.Fonts.label(size: 10))
                         .foregroundStyle(Design.Colors.textSecondary)
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Empty
@@ -144,8 +151,11 @@ struct HobbyCPHWidget: View {
         return cph.isInfinite ? "—" : String(format: "%.1f", cph)
     }
     
-    private func startTimer() {
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+    @MainActor
+    private func runClockIfNeeded(_ shouldTick: Bool) async {
+        guard shouldTick else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(1))
             currentTime = Date()
         }
     }

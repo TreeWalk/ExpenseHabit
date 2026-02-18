@@ -33,6 +33,9 @@ enum Design {
         /// Warning — for inefficient spending
         static let warning = Color(red: 217/255, green: 119/255, blue: 87/255).opacity(0.8)
         
+        /// Budget warning pulse — warm orange for breathing animation
+        static let budgetWarningPulse = Color(red: 230/255, green: 160/255, blue: 50/255)
+        
         /// Dot inactive
         static let dotInactive = Color(red: 220/255, green: 216/255, blue: 208/255)
         
@@ -61,6 +64,16 @@ enum Design {
         /// Monospaced large number display (Zen Number)
         static func zenNumber(size: CGFloat = 56) -> Font {
             .system(size: size, weight: .light, design: .monospaced)
+        }
+        
+        /// Hero number — for the main CPH card (bold, prominent)
+        static func heroNumber(size: CGFloat = 36) -> Font {
+            .system(size: size, weight: .semibold, design: .monospaced)
+        }
+        
+        /// Stat number — for secondary summary cards
+        static func statNumber(size: CGFloat = 18) -> Font {
+            .system(size: size, weight: .medium, design: .monospaced)
         }
         
         /// Monospaced medium for delta values

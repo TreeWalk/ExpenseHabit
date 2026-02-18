@@ -47,11 +47,11 @@ final class BudgetSettings {
     var statusMessage: String {
         switch trafficLight {
         case .green:
-            return "Buy it if you love it"
+            return String(localized: "Buy it if you love it", bundle: AppLocale.bundle)
         case .yellow:
-            return "月度额度即将用尽"
+            return String(localized: "月度额度即将用尽", bundle: AppLocale.bundle)
         case .red:
-            return "额度已耗尽 · CPH 过高警告"
+            return String(localized: "额度已耗尽 · CPH 过高警告", bundle: AppLocale.bundle)
         }
     }
     

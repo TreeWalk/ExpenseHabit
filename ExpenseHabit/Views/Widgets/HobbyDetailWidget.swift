@@ -16,18 +16,27 @@ struct HobbyDetailWidget: View {
         return hobbies.first
     }
     
+    private var shouldTick: Bool {
+        hobby?.isSessionActive == true
+    }
+    
     var body: some View {
-        if let hobby = hobby {
-            switch size {
-            case .small:
-                smallView(hobby)
-            case .medium:
-                mediumView(hobby)
-            case .large:
-                largeView(hobby)
+        Group {
+            if let hobby = hobby {
+                switch size {
+                case .small:
+                    smallView(hobby)
+                case .medium:
+                    mediumView(hobby)
+                case .large:
+                    largeView(hobby)
+                }
+            } else {
+                emptyView
             }
-        } else {
-            emptyView
+        }
+        .task(id: shouldTick) {
+            await runClockIfNeeded(shouldTick)
         }
     }
     
@@ -70,13 +79,12 @@ struct HobbyDetailWidget: View {
             HStack(spacing: 2) {
                 Text(hobby.achievementTier.icon)
                     .font(.system(size: 10))
-                Text(hobby.achievementTier.rawValue)
+                Text(hobby.achievementTier.localizedName)
                     .font(Design.Fonts.label(size: 9))
                     .foregroundStyle(Design.Colors.textTertiary)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Medium
@@ -100,7 +108,7 @@ struct HobbyDetailWidget: View {
                         HStack(spacing: 4) {
                             Text(hobby.achievementTier.icon)
                                 .font(.system(size: 11))
-                            Text(hobby.achievementTier.rawValue)
+                            Text(hobby.achievementTier.localizedName)
                                 .font(Design.Fonts.label(size: 11))
                                 .foregroundStyle(Design.Colors.textTertiary)
                             if hobby.isSessionActive {
@@ -155,7 +163,6 @@ struct HobbyDetailWidget: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Large
@@ -189,7 +196,7 @@ struct HobbyDetailWidget: View {
                     HStack(spacing: 2) {
                         Text(hobby.achievementTier.icon)
                             .font(.system(size: 12))
-                        Text(hobby.achievementTier.rawValue)
+                        Text(hobby.achievementTier.localizedName)
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textTertiary)
                         Text("·")
@@ -231,7 +238,6 @@ struct HobbyDetailWidget: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Empty
@@ -269,8 +275,11 @@ struct HobbyDetailWidget: View {
         return cph.isInfinite ? "—" : String(format: "%.1f", cph)
     }
     
-    private func startTimer() {
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+    @MainActor
+    private func runClockIfNeeded(_ shouldTick: Bool) async {
+        guard shouldTick else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(1))
             currentTime = Date()
         }
     }

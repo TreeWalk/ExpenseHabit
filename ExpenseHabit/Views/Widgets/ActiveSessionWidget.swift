@@ -11,12 +11,21 @@ struct ActiveSessionWidget: View {
         hobbies.filter { $0.isSessionActive }
     }
     
+    private var shouldTick: Bool {
+        !activeHobbies.isEmpty
+    }
+    
     var body: some View {
-        switch size {
-        case .small:
-            smallView
-        case .medium, .large:
-            mediumView
+        Group {
+            switch size {
+            case .small:
+                smallView
+            case .medium, .large:
+                mediumView
+            }
+        }
+        .task(id: shouldTick) {
+            await runClockIfNeeded(shouldTick)
         }
     }
     
@@ -48,7 +57,6 @@ struct ActiveSessionWidget: View {
                 .foregroundStyle(Design.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Medium
@@ -109,7 +117,6 @@ struct ActiveSessionWidget: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Helpers
@@ -125,8 +132,11 @@ struct ActiveSessionWidget: View {
         return String(format: "%02d:%02d", m, s)
     }
     
-    private func startTimer() {
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+    @MainActor
+    private func runClockIfNeeded(_ shouldTick: Bool) async {
+        guard shouldTick else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(1))
             currentTime = Date()
         }
     }

@@ -3,11 +3,15 @@ import UIKit
 
 /// A UITextField subclass that forces the emoji keyboard
 private class UIEmojiTextField: UITextField {
+    private static var cachedEmojiInputMode: UITextInputMode?
+    
     override var textInputMode: UITextInputMode? {
-        for mode in UITextInputMode.activeInputModes {
-            if mode.primaryLanguage == "emoji" {
-                return mode
-            }
+        if let cachedEmojiInputMode = Self.cachedEmojiInputMode {
+            return cachedEmojiInputMode
+        }
+        if let mode = UITextInputMode.activeInputModes.first(where: { $0.primaryLanguage == "emoji" }) {
+            Self.cachedEmojiInputMode = mode
+            return mode
         }
         return super.textInputMode
     }
@@ -18,6 +22,7 @@ private class UIEmojiTextField: UITextField {
 /// SwiftUI wrapper that presents an emoji-only keyboard
 struct EmojiTextField: UIViewRepresentable {
     @Binding var text: String
+    @Binding var isFirstResponder: Bool
     var onEmojiSelected: (() -> Void)?
     
     func makeUIView(context: Context) -> UITextField {
@@ -35,7 +40,15 @@ struct EmojiTextField: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: UITextField, context: Context) {
-        // Don't update text from SwiftUI side to avoid cursor issues
+        if uiView.text != text {
+            uiView.text = text
+        }
+        
+        if isFirstResponder, !uiView.isFirstResponder {
+            uiView.becomeFirstResponder()
+        } else if !isFirstResponder, uiView.isFirstResponder {
+            uiView.resignFirstResponder()
+        }
     }
     
     func makeCoordinator() -> Coordinator {
@@ -61,11 +74,8 @@ struct EmojiTextField: UIViewRepresentable {
                 parent.text = emoji
                 textField.text = emoji
                 
-                // Dismiss keyboard after selection
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    textField.resignFirstResponder()
-                    self.parent.onEmojiSelected?()
-                }
+                parent.isFirstResponder = false
+                parent.onEmojiSelected?()
             }
             
             return false
@@ -76,7 +86,7 @@ struct EmojiTextField: UIViewRepresentable {
 /// A styled emoji picker button that shows the current emoji and triggers the emoji keyboard
 struct EmojiPickerButton: View {
     @Binding var emoji: String
-    @FocusState private var isEmojiFieldFocused: Bool
+    @State private var isEmojiFieldFocused = false
     
     private var displayEmoji: String {
         emoji.isEmpty ? Hobby.defaultEmoji : emoji
@@ -88,11 +98,10 @@ struct EmojiPickerButton: View {
             
             ZStack {
                 // Hidden emoji text field
-                EmojiTextField(text: $emoji) {
+                EmojiTextField(text: $emoji, isFirstResponder: $isEmojiFieldFocused) {
                     isEmojiFieldFocused = false
                 }
                 .frame(width: 72, height: 72)
-                .focused($isEmojiFieldFocused)
                 .opacity(0.01) // Nearly invisible but still tappable
                 
                 // Visual display

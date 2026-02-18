@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UniformTypeIdentifiers
 
 /// iOS 风格可自定义 Widget 首页
 struct WidgetHomeView: View {
@@ -11,9 +12,7 @@ struct WidgetHomeView: View {
     @State private var showingAddSheet = false
     @State private var showingWidgetGallery = false
     @State private var showingAddHobby = false
-    @State private var wiggleAmounts: [String: Double] = [:]
-    @State private var wigglePhase = false
-    @State private var wiggleTask: Task<Void, Never>?
+    @State private var draggedWidget: WidgetConfig?
     
     private let columns = [
         GridItem(.flexible(), spacing: Design.Spacing.sm),
@@ -40,6 +39,10 @@ struct WidgetHomeView: View {
                     }
                     .padding(.horizontal, Design.Spacing.md)
                     .padding(.vertical, Design.Spacing.sm)
+                }
+                .onDrop(of: [UTType.text], isTargeted: nil) { _ in
+                    persistWidgetOrder()
+                    return true
                 }
             }
         }
@@ -86,16 +89,6 @@ struct WidgetHomeView: View {
         .onAppear {
             ensureDefaultWidgets()
         }
-        .onChange(of: isEditing) { _, editing in
-            if editing {
-                startWiggleLoop()
-            } else {
-                stopWiggleLoop()
-            }
-        }
-        .onDisappear {
-            stopWiggleLoop()
-        }
     }
     
     // MARK: - Widget Grid
@@ -109,19 +102,15 @@ struct WidgetHomeView: View {
             ForEach(layout, id: \.id) { row in
                 switch row {
                 case .full(let config):
-                    widgetCard(for: config)
-                        .wiggle(isEditing, phase: wigglePhase)
+                    draggableWidgetCard(for: config)
                 case .pair(let left, let right):
                     HStack(spacing: Design.Spacing.sm) {
-                        widgetCard(for: left)
-                            .wiggle(isEditing, phase: wigglePhase)
-                        widgetCard(for: right)
-                            .wiggle(isEditing, phase: wigglePhase)
+                        draggableWidgetCard(for: left)
+                        draggableWidgetCard(for: right)
                     }
                 case .singleSmall(let config):
                     HStack(spacing: Design.Spacing.sm) {
-                        widgetCard(for: config)
-                            .wiggle(isEditing, phase: wigglePhase)
+                        draggableWidgetCard(for: config)
                         Spacer()
                             .frame(maxWidth: .infinity)
                     }
@@ -201,6 +190,29 @@ struct WidgetHomeView: View {
             }
         }
     }
+
+    @ViewBuilder
+    private func draggableWidgetCard(for config: WidgetConfig) -> some View {
+        let card = widgetCard(for: config)
+            .wiggle(isEditing)
+            .opacity(draggedWidget?.persistentModelID == config.persistentModelID ? 0.7 : 1.0)
+        
+        if isEditing {
+            card
+                .onDrag {
+                    draggedWidget = config
+                    return NSItemProvider(object: NSString(string: "\(config.position)"))
+                }
+                .onDrop(of: [UTType.text], delegate: WidgetDropDelegate(
+                    target: config,
+                    draggedWidget: $draggedWidget,
+                    onMove: moveDraggedWidget,
+                    onDropFinished: persistWidgetOrder
+                ))
+        } else {
+            card
+        }
+    }
     
     // MARK: - Add Widget Button
     
@@ -265,6 +277,48 @@ struct WidgetHomeView: View {
             modelContext.delete(config)
         }
     }
+
+    private func moveDraggedWidget(_ dragged: WidgetConfig, to target: WidgetConfig) {
+        guard dragged.persistentModelID != target.persistentModelID else { return }
+        
+        var orderedVisible = widgets
+            .filter(\.isVisible)
+            .sorted(by: { $0.position < $1.position })
+        
+        guard
+            let from = orderedVisible.firstIndex(where: { $0.persistentModelID == dragged.persistentModelID }),
+            let to = orderedVisible.firstIndex(where: { $0.persistentModelID == target.persistentModelID }),
+            from != to
+        else {
+            return
+        }
+        
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
+            let moving = orderedVisible.remove(at: from)
+            orderedVisible.insert(moving, at: to)
+            applyWidgetOrder(orderedVisible)
+        }
+    }
+
+    private func applyWidgetOrder(_ visibleOrder: [WidgetConfig]) {
+        for (index, widget) in visibleOrder.enumerated() {
+            widget.position = index
+        }
+        
+        let hiddenWidgets = widgets
+            .filter { !$0.isVisible }
+            .sorted(by: { $0.position < $1.position })
+        
+        for (offset, widget) in hiddenWidgets.enumerated() {
+            widget.position = visibleOrder.count + offset
+        }
+    }
+
+    private func persistWidgetOrder() {
+        guard draggedWidget != nil else { return }
+        draggedWidget = nil
+        try? modelContext.save()
+    }
     
     private func handleWidgetTap(_ config: WidgetConfig) {
         // Widget taps handled by NavigationLink in parent or specific actions
@@ -278,28 +332,26 @@ struct WidgetHomeView: View {
             modelContext.insert(widget)
         }
     }
+}
 
-    @MainActor
-    private func startWiggleLoop() {
-        wiggleTask?.cancel()
-        wigglePhase = false
-        wiggleTask = Task {
-            while !Task.isCancelled {
-                withAnimation(.easeInOut(duration: 0.15)) {
-                    wigglePhase.toggle()
-                }
-                try? await Task.sleep(for: .milliseconds(150))
-            }
-        }
+private struct WidgetDropDelegate: DropDelegate {
+    let target: WidgetConfig
+    @Binding var draggedWidget: WidgetConfig?
+    let onMove: (WidgetConfig, WidgetConfig) -> Void
+    let onDropFinished: () -> Void
+    
+    func dropEntered(info: DropInfo) {
+        guard let draggedWidget else { return }
+        onMove(draggedWidget, target)
     }
-
-    @MainActor
-    private func stopWiggleLoop() {
-        wiggleTask?.cancel()
-        wiggleTask = nil
-        withAnimation(.spring(response: 0.3)) {
-            wigglePhase = false
-        }
+    
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        DropProposal(operation: .move)
+    }
+    
+    func performDrop(info: DropInfo) -> Bool {
+        onDropFinished()
+        return true
     }
 }
 
@@ -307,23 +359,23 @@ struct WidgetHomeView: View {
 
 struct WiggleModifier: ViewModifier {
     let isWiggling: Bool
-    let phase: Bool
     
     private let amplitude: Double = 0.7
     
     func body(content: Content) -> some View {
         content
-            .rotationEffect(.degrees(rotationAngle))
-    }
-
-    private var rotationAngle: Double {
-        guard isWiggling else { return 0 }
-        return phase ? amplitude : -amplitude
+            .rotationEffect(.degrees(isWiggling ? amplitude : 0))
+            .animation(
+                isWiggling
+                ? .easeInOut(duration: 0.14).repeatForever(autoreverses: true)
+                : .spring(response: 0.25, dampingFraction: 0.9),
+                value: isWiggling
+            )
     }
 }
 
 extension View {
-    func wiggle(_ isWiggling: Bool, phase: Bool) -> some View {
-        modifier(WiggleModifier(isWiggling: isWiggling, phase: phase))
+    func wiggle(_ isWiggling: Bool) -> some View {
+        modifier(WiggleModifier(isWiggling: isWiggling))
     }
 }

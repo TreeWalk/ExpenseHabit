@@ -7,6 +7,10 @@ struct HobbyListWidget: View {
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     @State private var currentTime = Date()
     
+    private var shouldTick: Bool {
+        hobbies.contains(where: \.isSessionActive)
+    }
+    
     private var displayCount: Int {
         switch size {
         case .small: return 1
@@ -16,13 +20,18 @@ struct HobbyListWidget: View {
     }
     
     var body: some View {
-        switch size {
-        case .small:
-            smallView
-        case .medium:
-            mediumView
-        case .large:
-            largeView
+        Group {
+            switch size {
+            case .small:
+                smallView
+            case .medium:
+                mediumView
+            case .large:
+                largeView
+            }
+        }
+        .task(id: shouldTick) {
+            await runClockIfNeeded(shouldTick)
         }
     }
     
@@ -71,7 +80,6 @@ struct HobbyListWidget: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Large
@@ -112,7 +120,6 @@ struct HobbyListWidget: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .onAppear { startTimer() }
     }
     
     // MARK: - Mini Components
@@ -172,8 +179,11 @@ struct HobbyListWidget: View {
         return cph.isInfinite ? "—" : "¥\(String(format: "%.0f", cph))/h"
     }
     
-    private func startTimer() {
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+    @MainActor
+    private func runClockIfNeeded(_ shouldTick: Bool) async {
+        guard shouldTick else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(1))
             currentTime = Date()
         }
     }

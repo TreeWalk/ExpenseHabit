@@ -1,13 +1,14 @@
 import SwiftUI
 import SwiftData
 
-/// 资产组合 — 参数网格视图
+/// 资产组合 — 重构后的参数视图
 struct PortfolioView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     @Query private var budgetList: [BudgetSettings]
     
     @State private var sortBy: SortOption = .cph
+    @State private var breatheOpacity: Double = 0.6
     
     private var budget: BudgetSettings? {
         budgetList.first
@@ -41,14 +42,14 @@ struct PortfolioView: View {
                             budgetBanner(budget)
                         }
                         
-                        // 排序
+                        // 排序 — 极简下划线切换
                         sortControls
                         
-                        // 汇总
+                        // 汇总 — Hero CPH + 次要指标
                         portfolioSummary
                         
-                        // 参数网格
-                        parameterGrid
+                        // 去表格化列表
+                        hobbyList
                     }
                     .padding(Design.Spacing.md)
                 }
@@ -70,11 +71,22 @@ struct PortfolioView: View {
         }
     }
     
-    // MARK: - Budget Banner
+    // MARK: - Budget Banner (动态呼吸灯)
     
     private func budgetBanner(_ budget: BudgetSettings) -> some View {
-        HStack(spacing: Design.Spacing.sm) {
-            TrafficLightView(status: budget.trafficLight, size: 10)
+        let isWarning = budget.trafficLight == .yellow
+        let isDanger = budget.trafficLight == .red
+        
+        return HStack(spacing: Design.Spacing.sm) {
+            // 状态圆点 — 带可选呼吸灯
+            Circle()
+                .fill(bannerDotColor(for: budget.trafficLight))
+                .frame(width: 8, height: 8)
+                .shadow(
+                    color: bannerDotColor(for: budget.trafficLight).opacity(isWarning || isDanger ? 0.6 : 0),
+                    radius: isWarning || isDanger ? 6 : 0
+                )
+                .opacity(isWarning ? breatheOpacity : 1.0)
             
             Text(budget.statusMessage)
                 .font(Design.Fonts.label(size: 13))
@@ -82,14 +94,63 @@ struct PortfolioView: View {
             
             Spacer()
             
-            Text("余额 ¥\(String(format: "%.0f", budget.remaining))")
-                .font(Design.Fonts.delta(size: 14))
-                .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
-                .monospacedDigit()
+            // 余额 — 进度条 + 数字
+            HStack(spacing: Design.Spacing.sm) {
+                // 微型进度条
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule()
+                            .fill(Design.Colors.dotInactive.opacity(0.5))
+                            .frame(height: 4)
+                        
+                        Capsule()
+                            .fill(
+                                LinearGradient(
+                                    colors: budgetGradientColors(for: budget.trafficLight),
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .frame(
+                                width: min(geo.size.width * budget.usageRatio, geo.size.width),
+                                height: 4
+                            )
+                            .animation(.easeInOut(duration: 0.6), value: budget.usageRatio)
+                    }
+                }
+                .frame(width: 48, height: 4)
+                
+                Text("¥\(String(format: "%.0f", budget.remaining))")
+                    .font(Design.Fonts.statNumber(size: 14))
+                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
+                    .monospacedDigit()
+            }
         }
-        .padding(Design.Spacing.sm + 4)
-        .background(bannerBackground(for: budget.trafficLight))
-        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+        .padding(.horizontal, Design.Spacing.md)
+        .padding(.vertical, Design.Spacing.sm + 4)
+        .background(
+            RoundedRectangle(cornerRadius: Design.Radius.sm)
+                .fill(bannerBackground(for: budget.trafficLight))
+                .overlay(
+                    RoundedRectangle(cornerRadius: Design.Radius.sm)
+                        .stroke(bannerBorderColor(for: budget.trafficLight), lineWidth: 0.5)
+                )
+        )
+        .onAppear {
+            if isWarning || isDanger {
+                withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
+                    breatheOpacity = 1.0
+                }
+            }
+        }
+    }
+    
+    private func bannerDotColor(for light: TrafficLight) -> Color {
+        switch light {
+        case .green: return Design.Colors.positive
+        case .yellow: return Design.Colors.budgetWarningPulse
+        case .red: return Design.Colors.accent
+        }
     }
     
     private func bannerColor(for light: TrafficLight) -> Color {
@@ -102,148 +163,244 @@ struct PortfolioView: View {
     
     private func bannerBackground(for light: TrafficLight) -> Color {
         switch light {
-        case .green: return Design.Colors.positive.opacity(0.08)
-        case .yellow: return Color(red: 230/255, green: 180/255, blue: 60/255).opacity(0.08)
-        case .red: return Design.Colors.accent.opacity(0.08)
+        case .green: return Design.Colors.positive.opacity(0.06)
+        case .yellow: return Design.Colors.budgetWarningPulse.opacity(0.06)
+        case .red: return Design.Colors.accent.opacity(0.06)
         }
     }
     
-    // MARK: - Sort Controls
+    private func bannerBorderColor(for light: TrafficLight) -> Color {
+        switch light {
+        case .green: return Design.Colors.positive.opacity(0.2)
+        case .yellow: return Design.Colors.budgetWarningPulse.opacity(0.3)
+        case .red: return Design.Colors.accent.opacity(0.3)
+        }
+    }
+    
+    private func budgetGradientColors(for light: TrafficLight) -> [Color] {
+        switch light {
+        case .green:
+            return [Design.Colors.positive.opacity(0.6), Design.Colors.positive]
+        case .yellow:
+            return [Design.Colors.positive.opacity(0.5), Design.Colors.budgetWarningPulse]
+        case .red:
+            return [Design.Colors.budgetWarningPulse, Design.Colors.accent]
+        }
+    }
+    
+    // MARK: - Sort Controls (极简下划线切换)
     
     private var sortControls: some View {
-        HStack(spacing: Design.Spacing.sm) {
+        HStack(spacing: Design.Spacing.lg) {
             ForEach(SortOption.allCases, id: \.self) { option in
-                Button(action: { withAnimation { sortBy = option } }) {
-                    Text(option.label)
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(sortBy == option ? Design.Colors.card : Design.Colors.textSecondary)
-                        .padding(.horizontal, Design.Spacing.sm + 4)
-                        .padding(.vertical, Design.Spacing.xs + 2)
-                        .background(sortBy == option ? Design.Colors.textPrimary : Design.Colors.card)
-                        .clipShape(Capsule())
-                        .overlay(
-                            Capsule()
-                                .stroke(Design.Colors.cardBorder, lineWidth: sortBy == option ? 0 : 1)
-                        )
+                Button(action: {
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        sortBy = option
+                    }
+                }) {
+                    VStack(spacing: 6) {
+                        Text(option.label)
+                            .font(Design.Fonts.label(size: 13))
+                            .fontWeight(sortBy == option ? .semibold : .regular)
+                            .foregroundStyle(
+                                sortBy == option
+                                    ? Design.Colors.textPrimary
+                                    : Design.Colors.textTertiary
+                            )
+                        
+                        // 底部下划线
+                        Rectangle()
+                            .fill(sortBy == option ? Design.Colors.textPrimary : .clear)
+                            .frame(height: 2)
+                            .clipShape(Capsule())
+                    }
                 }
             }
             Spacer()
         }
+        .padding(.top, Design.Spacing.xs)
     }
     
-    // MARK: - Portfolio Summary
+    // MARK: - Portfolio Summary (Hero + 次要)
     
     private var portfolioSummary: some View {
         let totalInvested = hobbies.reduce(0) { $0 + $1.totalCost }
         let totalHrs = hobbies.reduce(0) { $0 + $1.totalHours }
         let avgCPH = totalHrs > 0 ? totalInvested / totalHrs : 0
         
-        return HStack(spacing: Design.Spacing.sm) {
-            summaryCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
-            summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
-            summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
-            summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
+        return VStack(spacing: Design.Spacing.sm) {
+            // Hero Card: 平均 CPH
+            heroCPHCard(cph: avgCPH)
+            
+            // 三个次要指标
+            HStack(spacing: Design.Spacing.sm) {
+                statCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+                statCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
+                statCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
+            }
         }
     }
     
-    private func summaryCell(label: String, value: String, icon: String) -> some View {
-        VStack(spacing: 4) {
+    /// Hero CPH Card — 暖色大卡片
+    private func heroCPHCard(cph: Double) -> some View {
+        // 暖奶白：比背景 #f0eee6 略浅，带微暖色调
+        let heroCardBg = Color(red: 247/255, green: 244/255, blue: 236/255)
+        
+        return VStack(spacing: Design.Spacing.sm) {
+            // 标签
+            HStack(spacing: 4) {
+                Text("📈")
+                    .font(.system(size: 14))
+                Text("平均 Cost Per Hour")
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                Spacer()
+            }
+            
+            // 核心数字
+            HStack(alignment: .top, spacing: 0) {
+                Text("¥")
+                    .font(Design.Fonts.label(size: 18))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                    .padding(.top, 8)
+                
+                Text(cph.isInfinite || cph.isNaN ? "—" : String(format: "%.1f", cph))
+                    .font(Design.Fonts.heroNumber())
+                    .foregroundStyle(Design.Colors.textPrimary)
+                    .monospacedDigit()
+                
+                Text("/h")
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                    .baselineOffset(20)
+                    .padding(.leading, 2)
+                
+                Spacer()
+            }
+        }
+        .padding(Design.Spacing.md + 4)
+        .background(heroCardBg)
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder.opacity(0.3), lineWidth: 0.5)
+        )
+        .shadow(color: .black.opacity(0.04), radius: 12, x: 0, y: 4)
+    }
+    
+    /// 次要指标卡片
+    private func statCell(label: String, value: String, icon: String) -> some View {
+        VStack(spacing: 6) {
             Text(icon)
-                .font(.system(size: 16))
+                .font(.system(size: 14))
+            
             Text(value)
-                .font(Design.Fonts.delta(size: 14))
+                .font(Design.Fonts.statNumber())
                 .foregroundStyle(Design.Colors.textPrimary)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+            
             Text(label)
                 .font(Design.Fonts.label(size: 10))
                 .foregroundStyle(Design.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity)
-        .bentoCard()
+        .padding(.vertical, Design.Spacing.md)
+        .background(Design.Colors.card)
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder.opacity(0.4), lineWidth: 0.5)
+        )
+        .shadow(color: .black.opacity(0.04), radius: 8, x: 0, y: 3)
     }
     
-    // MARK: - Parameter Grid
+    // MARK: - Hobby List (去表格化)
     
-    private var parameterGrid: some View {
-        VStack(spacing: 0) {
-            // 表头
-            HStack(spacing: 0) {
-                gridHeader("名称", flex: 2)
-                gridHeader("CPH")
-                gridHeader("时长")
-                gridHeader("爽感")
-                gridHeader("等级")
-            }
-            .padding(.vertical, Design.Spacing.sm)
-            .background(Design.Colors.textPrimary.opacity(0.04))
-            
-            Divider()
-            
-            // 数据行
+    private var hobbyList: some View {
+        VStack(spacing: Design.Spacing.sm) {
             ForEach(sortedHobbies) { hobby in
-                HStack(spacing: 0) {
-                    // 名称
-                    HStack(spacing: 4) {
-                        if hobby.isSessionActive {
-                            Circle()
-                                .fill(Design.Colors.positive)
-                                .frame(width: 6, height: 6)
-                        }
-                        Text(hobby.displayEmoji)
-                            .font(.system(size: 12))
-                        Text(hobby.title)
-                            .font(Design.Fonts.body(size: 13))
-                            .foregroundStyle(Design.Colors.textPrimary)
-                            .lineLimit(1)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .frame(maxWidth: .infinity)
-                    
-                    // CPH
-                    Text(hobby.cph.isInfinite ? "—" : "¥\(String(format: "%.0f", hobby.cph))")
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textPrimary)
-                        .monospacedDigit()
-                        .frame(maxWidth: .infinity)
-                    
-                    // 时长
-                    Text("\(String(format: "%.1f", hobby.totalHours))h")
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textSecondary)
-                        .monospacedDigit()
-                        .frame(maxWidth: .infinity)
-                    
-                    // 爽感 — 微型点位
-                    HStack(spacing: 1.5) {
-                        ForEach(1...10, id: \.self) { i in
-                            Circle()
-                                .fill(i <= hobby.valueIndex ? Design.Colors.accent : Design.Colors.dotInactive)
-                                .frame(width: 4, height: 4)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                    
-                    // 等级
-                    Text(hobby.achievementTier.icon)
-                        .font(.system(size: 14))
-                        .frame(maxWidth: .infinity)
-                }
-                .padding(.vertical, Design.Spacing.sm)
-                
-                Divider()
+                hobbyRow(hobby)
             }
         }
-        .bentoCard()
     }
     
-    private func gridHeader(_ text: String, flex: Int = 1) -> some View {
-        Text(text)
-            .font(Design.Fonts.label(size: 11))
-            .foregroundStyle(Design.Colors.textTertiary)
-            .frame(maxWidth: .infinity)
+    /// 单行爱好卡片 — 去表格化设计
+    private func hobbyRow(_ hobby: Hobby) -> some View {
+        // 暖奶白色行背景 — 跟页面背景同色系但略浅
+        let rowBg = Color(red: 247/255, green: 244/255, blue: 236/255)
+        
+        return HStack(spacing: Design.Spacing.md) {
+            // 左侧：Emoji + 名称 + 等级
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(hobby.displayEmoji)
+                        .font(.system(size: 18))
+                    
+                    Text(hobby.title)
+                        .font(Design.Fonts.cardTitle(size: 15))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                        .lineLimit(1)
+                    
+                    if hobby.isSessionActive {
+                        Circle()
+                            .fill(Design.Colors.positive)
+                            .frame(width: 6, height: 6)
+                            .shadow(color: Design.Colors.positive.opacity(0.6), radius: 3)
+                    }
+                }
+                
+                // 等级 + 时长
+                HStack(spacing: 6) {
+                    Text(hobby.achievementTier.icon)
+                        .font(.system(size: 11))
+                    Text("\(String(format: "%.1f", hobby.totalHours))h")
+                        .font(Design.Fonts.label(size: 11))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                }
+            }
+            
+            Spacer()
+            
+            // 右侧：CPH + 爽感圆点
+            VStack(alignment: .trailing, spacing: 6) {
+                // CPH
+                HStack(alignment: .top, spacing: 0) {
+                    Text("¥")
+                        .font(Design.Fonts.label(size: 10))
+                        .foregroundStyle(Design.Colors.textSecondary)
+                        .padding(.top, 2)
+                    Text(hobby.cph.isInfinite ? "—" : String(format: "%.0f", hobby.cph))
+                        .font(Design.Fonts.statNumber(size: 16))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                        .monospacedDigit()
+                    Text("/h")
+                        .font(.system(size: 8, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                        .baselineOffset(10)
+                }
+                
+                // 爽感圆点指示器
+                HStack(spacing: 3) {
+                    Text("爽")
+                        .font(.system(size: 9, weight: .medium, design: .rounded))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                    WeightIndicator(valueIndex: hobby.valueIndex, dotSize: 4)
+                }
+            }
+        }
+        .padding(Design.Spacing.md)
+        .background(rowBg)
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder.opacity(0.3), lineWidth: 0.5)
+        )
+        .shadow(color: .black.opacity(0.03), radius: 6, x: 0, y: 2)
     }
+    
+    // (heatBar and heatGradient removed — now using WeightIndicator dots)
 }
 
 // MARK: - Sort Option
@@ -254,9 +411,11 @@ enum SortOption: String, CaseIterable {
     var label: String {
         switch self {
         case .cph: return "CPH"
-        case .hours: return "时长"
-        case .cost: return "费用"
-        case .value: return "爽感"
+        case .hours: return String(localized: "时长", bundle: AppLocale.bundle)
+        case .cost: return String(localized: "费用", bundle: AppLocale.bundle)
+        case .value: return String(localized: "爽感", bundle: AppLocale.bundle)
         }
     }
 }
+
+

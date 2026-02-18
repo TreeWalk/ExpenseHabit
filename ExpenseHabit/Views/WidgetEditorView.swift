@@ -279,7 +279,7 @@ struct WidgetEditorView: View {
                                         HStack(spacing: 4) {
                                             Text(hobby.achievementTier.icon)
                                                 .font(.system(size: 11))
-                                            Text(hobby.achievementTier.rawValue)
+                                            Text(hobby.achievementTier.localizedName)
                                                 .font(Design.Fonts.label(size: 11))
                                                 .foregroundStyle(Design.Colors.textTertiary)
                                         }
