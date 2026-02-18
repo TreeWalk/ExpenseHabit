@@ -215,14 +215,26 @@ struct SettingsView: View {
     
     private var languageCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
-            Text("语言 / Language")
+            Text("语言")
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
             
             HStack(spacing: Design.Spacing.sm) {
-                languageButton(label: "跟随系统", subtitle: "System", value: "")
-                languageButton(label: "中文", subtitle: "Chinese", value: "zh-Hans")
-                languageButton(label: "English", subtitle: "", value: "en")
+                languageButton(
+                    label: String(localized: "跟随系统", bundle: AppLocale.bundle),
+                    subtitle: "",
+                    value: ""
+                )
+                languageButton(
+                    label: "中文",
+                    subtitle: "",
+                    value: "zh-Hans"
+                )
+                languageButton(
+                    label: "English",
+                    subtitle: "",
+                    value: "en"
+                )
             }
         }
         .bentoCard()

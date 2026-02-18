@@ -1329,8 +1329,15 @@
         }
       }
     },
-    "语言 / Language" : {
-
+    "语言" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
     },
     "请选择一个爱好" : {
       "localizations" : {
@@ -1389,6 +1396,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A red warning will appear when budget is exceeded"
+          }
+        }
+      }
+    },
+    "跟随系统" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
           }
         }
       }
