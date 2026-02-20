@@ -115,7 +115,7 @@ struct PortfolioView: View {
                                 width: min(geo.size.width * budget.usageRatio, geo.size.width),
                                 height: 4
                             )
-                            .animation(.easeInOut(duration: 0.6), value: budget.usageRatio)
+                            .animation(.spring(response: 0.5, dampingFraction: 0.7), value: budget.usageRatio)
                     }
                 }
                 .frame(width: 48, height: 4)
@@ -194,7 +194,8 @@ struct PortfolioView: View {
         HStack(spacing: Design.Spacing.lg) {
             ForEach(SortOption.allCases, id: \.self) { option in
                 Button(action: {
-                    withAnimation(.easeInOut(duration: 0.25)) {
+                    HapticManager.selectionChanged()
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                         sortBy = option
                     }
                 }) {

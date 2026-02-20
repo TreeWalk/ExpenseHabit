@@ -119,12 +119,14 @@ struct AddHardAssetView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
                         .foregroundStyle(Design.Colors.textSecondary)
+                        .appleButtonStyle()
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存") { save() }
                         .foregroundStyle(isValid ? Design.Colors.accent : Design.Colors.textTertiary)
                         .disabled(!isValid)
                         .fontWeight(.semibold)
+                        .appleButtonStyle()
                 }
                 
                 ToolbarItemGroup(placement: .keyboard) {
@@ -134,6 +136,7 @@ struct AddHardAssetView: View {
                     }
                     .fontWeight(.semibold)
                     .foregroundStyle(Design.Colors.accent)
+                    .appleButtonStyle()
                 }
             }
         }

@@ -56,6 +56,7 @@ struct SettingsView: View {
             if isFocused {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("完成") {
+                        HapticManager.buttonTapped()
                         isFocused = false
                     }
                     .fontWeight(.semibold)
@@ -65,6 +66,7 @@ struct SettingsView: View {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("完成") {
+                    HapticManager.buttonTapped()
                     isFocused = false
                 }
                 .fontWeight(.semibold)
@@ -107,7 +109,7 @@ struct SettingsView: View {
                     RoundedRectangle(cornerRadius: 4)
                         .fill(trafficLightColor)
                         .frame(width: min(geo.size.width * budget.usageRatio, geo.size.width), height: 6)
-                        .animation(.easeInOut(duration: 0.5), value: budget.usageRatio)
+                        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: budget.usageRatio)
                 }
             }
             .frame(height: 6)
@@ -241,7 +243,10 @@ struct SettingsView: View {
     }
     
     private func languageButton(label: String, subtitle: String, value: String) -> some View {
-        Button(action: { appLanguage = value }) {
+        Button(action: { 
+            HapticManager.selectionChanged()
+            appLanguage = value 
+        }) {
             VStack(spacing: 4) {
                 Text(label)
                     .font(Design.Fonts.cardTitle(size: 14))
@@ -263,7 +268,7 @@ struct SettingsView: View {
                     .stroke(appLanguage == value ? Design.Colors.accent.opacity(0.4) : Design.Colors.cardBorder.opacity(0.3), lineWidth: appLanguage == value ? 1.5 : 0.5)
             )
         }
-        .buttonStyle(.plain)
+        .appleButtonStyle()
     }
     
     // MARK: - About

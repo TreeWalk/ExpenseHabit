@@ -43,39 +43,10 @@ struct AddHobbyView: View {
                         }
                         
                         // 初始期待值
-                        VStack(alignment: .leading, spacing: Design.Spacing.md) {
-                            HStack {
-                                fieldLabel("初始期待值")
-                                Spacer()
-                                Text("\(Int(valueIndex))")
-                                    .font(Design.Fonts.delta(size: 28))
-                                    .foregroundStyle(Design.Colors.accent)
-                                    .monospacedDigit()
-                            }
-                            
-                            WeightIndicator(valueIndex: Int(valueIndex), dotSize: 10)
-                                .frame(maxWidth: .infinity)
-                            
-                            Slider(value: $valueIndex, in: 1...10, step: 1)
-                                .tint(Design.Colors.accent)
-                            
-                            HStack {
-                                Text("无感")
-                                    .font(Design.Fonts.label(size: 11))
-                                    .foregroundStyle(Design.Colors.textTertiary)
-                                Spacer()
-                                Text("极度热爱")
-                                    .font(Design.Fonts.label(size: 11))
-                                    .foregroundStyle(Design.Colors.textTertiary)
-                            }
+                        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                            fieldLabel("初始期待值")
+                            EnjoymentSliderView(score: $valueIndex)
                         }
-                        .padding(Design.Spacing.md)
-                        .background(Design.Colors.card)
-                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: Design.Radius.md)
-                                .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                        )
                         
                         // 引导说明
                         HStack(spacing: Design.Spacing.sm) {
@@ -100,12 +71,14 @@ struct AddHobbyView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
                         .foregroundStyle(Design.Colors.textSecondary)
+                        .appleButtonStyle()
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存") { save() }
                         .foregroundStyle(isValid ? Design.Colors.accent : Design.Colors.textTertiary)
                         .disabled(!isValid)
                         .fontWeight(.semibold)
+                        .appleButtonStyle()
                 }
             }
         }

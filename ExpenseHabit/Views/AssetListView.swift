@@ -55,7 +55,10 @@ struct HobbyListView: View {
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(action: { showingAddSheet = true }) {
+                Button(action: { 
+                    HapticManager.buttonTapped()
+                    showingAddSheet = true 
+                }) {
                     Image(systemName: "plus")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(Design.Colors.textPrimary)
@@ -64,6 +67,7 @@ struct HobbyListView: View {
                         .clipShape(Circle())
                         .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 2)
                 }
+                .appleButtonStyle()
             }
         }
         .sheet(isPresented: $showingAddSheet) {
@@ -115,7 +119,7 @@ struct HobbyListView: View {
                             width: min(geo.size.width * budget.usageRatio, geo.size.width),
                             height: 6
                         )
-                        .animation(.easeInOut(duration: 0.6), value: budget.usageRatio)
+                        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: budget.usageRatio)
                 }
             }
             .frame(height: 6)
@@ -183,6 +187,7 @@ struct HobbyListView: View {
                 .background(Design.Colors.accent)
                 .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
             }
+            .appleButtonStyle()
         }
     }
     
@@ -232,6 +237,7 @@ struct HobbyCard: View {
             HStack(spacing: 6) {
                 Text(hobby.displayEmoji)
                     .font(.system(size: 22))
+                    .activeEmojiBreathe(hobby.isSessionActive)
                 Text(hobby.title)
                     .font(Design.Fonts.cardTitle())
                     .foregroundStyle(Design.Colors.textPrimary)

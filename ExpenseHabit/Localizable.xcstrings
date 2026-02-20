@@ -4,24 +4,11 @@
     "—" : {
 
     },
-    ":" : {
-
-    },
     "·" : {
 
     },
     "/h" : {
 
-    },
-    "%@ %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      }
     },
     "%@h" : {
 
@@ -47,6 +34,15 @@
       }
     },
     "%lld" : {
+
+    },
+    "%lld / 10" : {
+
+    },
+    "%lld h" : {
+
+    },
+    "%lld m" : {
 
     },
     "%lld 个" : {
@@ -147,12 +143,6 @@
     "0" : {
 
     },
-    "0h" : {
-
-    },
-    "0m" : {
-
-    },
     "10 ~ 500h" : {
       "localizations" : {
         "en" : {
@@ -162,12 +152,6 @@
           }
         }
       }
-    },
-    "12h" : {
-
-    },
-    "55m" : {
-
     },
     "5000" : {
 
@@ -205,6 +189,12 @@
           }
         }
       }
+    },
+    "Hours" : {
+
+    },
+    "Minutes" : {
+
     },
     "中" : {
       "localizations" : {
@@ -300,6 +290,7 @@
 
     },
     "分钟" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -474,6 +465,7 @@
       }
     },
     "小时" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -615,6 +607,7 @@
       }
     },
     "当前爽感" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

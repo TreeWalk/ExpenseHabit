@@ -55,75 +55,11 @@ struct AddSoftAssetView: View {
                         }
                         
                         // 时长输入
-                        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+                        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
                             fieldLabel("持续时长")
                             
-                            HStack(spacing: Design.Spacing.lg) {
-                                // 小时
-                                VStack(spacing: 4) {
-                                    Text("\(Int(hours))")
-                                        .font(Design.Fonts.zenNumber(size: 36))
-                                        .foregroundStyle(Design.Colors.textPrimary)
-                                    Text("小时")
-                                        .font(Design.Fonts.label(size: 11))
-                                        .foregroundStyle(Design.Colors.textTertiary)
-                                }
-                                .frame(maxWidth: .infinity)
-                                
-                                Text(":")
-                                    .font(Design.Fonts.zenNumber(size: 28))
-                                    .foregroundStyle(Design.Colors.textTertiary)
-                                
-                                // 分钟
-                                VStack(spacing: 4) {
-                                    Text(String(format: "%02d", Int(minutes)))
-                                        .font(Design.Fonts.zenNumber(size: 36))
-                                        .foregroundStyle(Design.Colors.textPrimary)
-                                    Text("分钟")
-                                        .font(Design.Fonts.label(size: 11))
-                                        .foregroundStyle(Design.Colors.textTertiary)
-                                }
-                                .frame(maxWidth: .infinity)
-                            }
-                            .padding(.vertical, Design.Spacing.md)
-                            
-                            // 小时滑块
-                            VStack(spacing: 2) {
-                                Slider(value: $hours, in: 0...12, step: 1)
-                                    .tint(Design.Colors.positive)
-                                HStack {
-                                    Text("0h")
-                                        .font(Design.Fonts.label(size: 10))
-                                        .foregroundStyle(Design.Colors.textTertiary)
-                                    Spacer()
-                                    Text("12h")
-                                        .font(Design.Fonts.label(size: 10))
-                                        .foregroundStyle(Design.Colors.textTertiary)
-                                }
-                            }
-                            
-                            // 分钟滑块
-                            VStack(spacing: 2) {
-                                Slider(value: $minutes, in: 0...55, step: 5)
-                                    .tint(Design.Colors.positive)
-                                HStack {
-                                    Text("0m")
-                                        .font(Design.Fonts.label(size: 10))
-                                        .foregroundStyle(Design.Colors.textTertiary)
-                                    Spacer()
-                                    Text("55m")
-                                        .font(Design.Fonts.label(size: 10))
-                                        .foregroundStyle(Design.Colors.textTertiary)
-                                }
-                            }
+                            TimePickerField(hours: $hours, minutes: $minutes)
                         }
-                        .padding(Design.Spacing.md)
-                        .background(Design.Colors.card)
-                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: Design.Radius.md)
-                                .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                        )
                         
                         // CPH 变化预估
                         if totalDuration > 0 && hobby.totalCost > 0 {
@@ -131,30 +67,10 @@ struct AddSoftAssetView: View {
                         }
                         
                         // 本次体验评分
-                        VStack(alignment: .leading, spacing: Design.Spacing.md) {
-                            HStack {
-                                fieldLabel("本次体验评分")
-                                Spacer()
-                                Text("\(Int(enjoymentScore))")
-                                    .font(Design.Fonts.delta(size: 20))
-                                    .foregroundStyle(Design.Colors.accent)
-                            }
-                            
-                            HStack {
-                                Image(systemName: "face.dashed")
-                                Slider(value: $enjoymentScore, in: 1...10, step: 1)
-                                    .tint(Design.Colors.accent)
-                                Image(systemName: "face.smiling.inverse")
-                            }
-                            .foregroundStyle(Design.Colors.accent)
+                        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                            fieldLabel("本次体验评分")
+                            EnjoymentSliderView(score: $enjoymentScore, showBigEmoji: false)
                         }
-                        .padding(Design.Spacing.md)
-                        .background(Design.Colors.card)
-                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: Design.Radius.md)
-                                .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                        )
 
                         
                         Spacer().frame(height: Design.Spacing.md)
@@ -169,12 +85,14 @@ struct AddSoftAssetView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
                         .foregroundStyle(Design.Colors.textSecondary)
+                        .appleButtonStyle()
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存") { save() }
                         .foregroundStyle(isValid ? Design.Colors.positive : Design.Colors.textTertiary)
                         .disabled(!isValid)
                         .fontWeight(.semibold)
+                        .appleButtonStyle()
                 }
             }
         }
@@ -236,5 +154,258 @@ struct AddSoftAssetView: View {
         
         HapticManager.sessionEnd(crossedThreshold: false)
         dismiss()
+    }
+}
+import SwiftUI
+
+/// 快捷和精细结合的时间选择组件
+struct TimePickerField: View {
+    @Binding var hours: Double
+    @Binding var minutes: Double
+    
+    // 快捷预设选项
+    let presets: [(label: String, h: Double, m: Double)] = [
+        ("15m", 0, 15),
+        ("30m", 0, 30),
+        ("45m", 0, 45),
+        ("1h", 1, 0),
+        ("2h", 2, 0),
+        ("4h", 4, 0)
+    ]
+    
+    // For wheel pickers, we need integer bindings
+    private var intHours: Binding<Int> {
+        Binding(
+            get: { Int(hours) },
+            set: { hours = Double($0); HapticManager.selectionChanged() }
+        )
+    }
+    
+    private var intMinutes: Binding<Int> {
+        Binding(
+            get: { Int(minutes) },
+            set: { minutes = Double($0); HapticManager.selectionChanged() }
+        )
+    }
+    
+    var body: some View {
+        VStack(spacing: Design.Spacing.md) {
+            // 预设按钮组
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Design.Spacing.sm) {
+                    ForEach(presets, id: \.label) { preset in
+                        Button(action: {
+                            HapticManager.buttonTapped()
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                hours = preset.h
+                                minutes = preset.m
+                            }
+                        }) {
+                            Text(preset.label)
+                                .font(Design.Fonts.label(size: 13))
+                                .foregroundStyle(
+                                    (hours == preset.h && minutes == preset.m)
+                                    ? Design.Colors.background
+                                    : Design.Colors.textSecondary
+                                )
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 8)
+                                .background(
+                                    (hours == preset.h && minutes == preset.m)
+                                    ? Design.Colors.positive
+                                    : Design.Colors.cardBorder
+                                )
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(AppleButtonStyle())
+                    }
+                }
+                .padding(.horizontal, Design.Spacing.md)
+            }
+            .padding(.horizontal, -Design.Spacing.md)
+            
+            Divider()
+            
+            // 原生时间选择滚轮
+            HStack(spacing: 0) {
+                // 小时滚轮
+                Picker("Hours", selection: intHours) {
+                    ForEach(0..<24) { h in
+                        Text("\(h) h").tag(h)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(maxWidth: .infinity)
+                .clipped()
+                
+                // 分钟滚轮
+                Picker("Minutes", selection: intMinutes) {
+                    ForEach(0..<60) { m in
+                        Text("\(m) m").tag(m)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(maxWidth: .infinity)
+                .clipped()
+            }
+            .frame(height: 140)
+        }
+        .padding(Design.Spacing.md)
+        .background(Design.Colors.card)
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder, lineWidth: 1)
+        )
+    }
+}
+import SwiftUI
+
+/// 结合触觉反馈的动态情感评分组件
+struct EnjoymentSliderView: View {
+    @Binding var score: Double
+    var showBigEmoji: Bool = true
+    
+    // 本地状态用于捕捉拖拽中的整数变化，以避免频繁触发震动
+    @State private var lastHapticScore: Int = 0
+    
+    private var intScore: Int {
+        Int(score)
+    }
+    
+    private var emojiInfo: (emoji: String, label: String, color: Color) {
+        switch intScore {
+        case 1...2:
+            return ("😫", "枯燥乏味 / 毫无波澜", Design.Colors.textTertiary)
+        case 3...4:
+            return ("🙁", "差强人意 / 略感无聊", Design.Colors.textSecondary)
+        case 5...6:
+            return ("😐", "感觉平平 / 符合预期", Design.Colors.positive.opacity(0.8))
+        case 7...8:
+            return ("🙂", "渐入佳境 / 挺有意思", Design.Colors.positive)
+        case 9...10:
+            return ("🤩", "极致心流 / 爽感爆棚", Design.Colors.accent)
+        default:
+            return ("😐", "感觉平平 / 符合预期", Design.Colors.textSecondary)
+        }
+    }
+    
+    var body: some View {
+        VStack(spacing: Design.Spacing.lg) {
+            // 顶部表情与状态动态展示
+            if showBigEmoji {
+                VStack(spacing: Design.Spacing.sm) {
+                    Text(emojiInfo.emoji)
+                        .font(.system(size: 64))
+                        .scaleEffect(1.0 + (Double(intScore) - 1) * 0.05)
+                        .animation(.interactiveSpring(response: 0.3, dampingFraction: 0.5), value: intScore)
+                    
+                    Text(emojiInfo.label)
+                        .font(Design.Fonts.cardTitle(size: 15))
+                        .foregroundStyle(emojiInfo.color)
+                        .animation(.easeInOut(duration: 0.2), value: intScore)
+                    
+                    Text("\(intScore) / 10")
+                        .font(Design.Fonts.zenNumber(size: 24))
+                        .foregroundStyle(emojiInfo.color)
+                        .contentTransition(.numericText())
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, Design.Spacing.sm)
+            } else {
+                HStack(spacing: Design.Spacing.sm) {
+                    Text(emojiInfo.emoji)
+                        .font(.system(size: 24))
+                    Text(emojiInfo.label)
+                        .font(Design.Fonts.cardTitle(size: 13))
+                        .foregroundStyle(emojiInfo.color)
+                    Spacer()
+                    Text("\(intScore) / 10")
+                        .font(Design.Fonts.zenNumber(size: 20))
+                        .foregroundStyle(emojiInfo.color)
+                        .contentTransition(.numericText())
+                }
+            }
+            
+            // 交互式 10 档进度条
+            ZStack(alignment: .leading) {
+                // 背景槽
+                GeometryReader { geometry in
+                    let stepWidth = geometry.size.width / 10
+                    
+                    ZStack(alignment: .leading) {
+                        // 底部槽
+                        Capsule()
+                            .fill(Design.Colors.cardBorder)
+                            .frame(height: 24)
+                        
+                        // 填充槽
+                        Capsule()
+                            .fill(emojiInfo.color)
+                            .frame(width: CGFloat(score) * stepWidth, height: 24)
+                            .animation(.interactiveSpring(response: 0.2, dampingFraction: 0.7), value: score)
+                        
+                        // 分段指示器
+                        HStack(spacing: 0) {
+                            ForEach(1...10, id: \.self) { step in
+                                Rectangle()
+                                    .fill(Color.clear)
+                                    .frame(width: stepWidth, height: 24)
+                                    .overlay(
+                                        Rectangle()
+                                            .fill(Design.Colors.background.opacity(0.3))
+                                            .frame(width: 1, height: 12),
+                                        alignment: .trailing
+                                    )
+                                    .contentShape(Rectangle())
+                                    .onTapGesture {
+                                        HapticManager.selectionChanged()
+                                        withAnimation(.interactiveSpring(response: 0.2, dampingFraction: 0.6)) {
+                                            score = Double(step)
+                                        }
+                                    }
+                            }
+                        }
+                    }
+                    .gesture(
+                        DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                let x = min(max(value.location.x, 0), geometry.size.width)
+                                let newScore = (x / stepWidth).rounded(.up)
+                                let boundedScore = max(1, min(10, newScore))
+                                
+                                score = boundedScore
+                                
+                                if Int(boundedScore) != lastHapticScore {
+                                    HapticManager.selectionChanged()
+                                    lastHapticScore = Int(boundedScore)
+                                }
+                            }
+                    )
+                }
+                .frame(height: 24)
+            }
+            
+            // 两端提示文本
+            HStack {
+                Text("无感")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                Spacer()
+                Text("极度热爱")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
+            }
+        }
+        .padding(Design.Spacing.md)
+        .background(Design.Colors.card)
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder, lineWidth: 1)
+        )
+        .onAppear {
+            lastHapticScore = Int(score)
+        }
     }
 }

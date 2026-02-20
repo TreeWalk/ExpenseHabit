@@ -50,6 +50,7 @@ struct WidgetEditorView: View {
                         dismiss()
                     }
                     .foregroundStyle(Design.Colors.accent)
+                    .appleButtonStyle()
                 }
             }
             .sheet(isPresented: $showingHobbyPicker) {
@@ -98,7 +99,7 @@ struct WidgetEditorView: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .frame(height: previewHeight(for: currentSize))
-            .animation(.easeInOut(duration: 0.3), value: currentIndex)
+            .animation(.spring(response: 0.4, dampingFraction: 0.75), value: currentIndex)
             
             // Size indicator dots + label
             HStack(spacing: Design.Spacing.md) {
@@ -130,7 +131,7 @@ struct WidgetEditorView: View {
                     }
                     .foregroundStyle(Design.Colors.accent)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(AppleButtonStyle())
             }
             .padding(.horizontal, Design.Spacing.md)
             .padding(.vertical, Design.Spacing.sm)
@@ -226,6 +227,7 @@ struct WidgetEditorView: View {
     // MARK: - Actions
     
     private func addWidget(type: WidgetType, size: WidgetSize) {
+        HapticManager.buttonTapped()
         // For widgets that need a hobby binding, show picker first
         if type.needsHobbyBinding {
             pendingHobbyWidget = (type: type, size: size)

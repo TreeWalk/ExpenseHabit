@@ -79,6 +79,7 @@ struct TopHobbyWidget: View {
                             .font(.system(size: 12))
                         Text(hobby.displayEmoji)
                             .font(.system(size: 12))
+                            .activeEmojiBreathe(hobby.isSessionActive)
                         Text(hobby.title)
                             .font(Design.Fonts.body(size: 13))
                             .foregroundStyle(Design.Colors.textPrimary)
@@ -131,6 +132,7 @@ struct TopHobbyWidget: View {
                             HStack(spacing: 4) {
                                 Text(hobby.displayEmoji)
                                     .font(.system(size: 12))
+                                    .activeEmojiBreathe(hobby.isSessionActive)
                                 Text(hobby.title)
                                     .font(Design.Fonts.body(size: 13))
                                     .foregroundStyle(Design.Colors.textPrimary)

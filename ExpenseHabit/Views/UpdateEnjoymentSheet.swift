@@ -15,43 +15,8 @@ struct UpdateEnjoymentSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: Design.Spacing.lg) {
-                // 当前分数显示
-                VStack(spacing: Design.Spacing.sm) {
-                    Text("\(Int(score))")
-                        .font(Design.Fonts.zenNumber(size: 64))
-                        .foregroundStyle(scoreColor)
-                        .scaleEffect(scoreScale)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: score)
-                    
-                    Text("当前爽感")
-                        .font(Design.Fonts.label(size: 13))
-                        .foregroundStyle(Design.Colors.textSecondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Design.Spacing.xl)
-                
-                // 滑块
-                VStack(spacing: Design.Spacing.md) {
-                    HStack {
-                        Image(systemName: "face.dashed")
-                        Slider(value: $score, in: 1...10, step: 1)
-                            .tint(scoreColor)
-                        Image(systemName: "face.smiling.inverse")
-                    }
-                    .font(.system(size: 20))
-                    .foregroundStyle(scoreColor)
-                    
-                    HStack {
-                        Text("无感")
-                        Spacer()
-                        Text("极度热爱")
-                    }
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textTertiary)
-                }
-                .padding(Design.Spacing.lg)
-                .background(Design.Colors.card)
-                .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                EnjoymentSliderView(score: $score)
+                    .padding(.top, Design.Spacing.xl)
                 
                 // 备注
                 VStack(alignment: .leading, spacing: Design.Spacing.sm) {
@@ -76,6 +41,7 @@ struct UpdateEnjoymentSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
                         .foregroundStyle(Design.Colors.textSecondary)
+                        .appleButtonStyle()
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("更新") {
@@ -83,6 +49,7 @@ struct UpdateEnjoymentSheet: View {
                     }
                     .fontWeight(.semibold)
                     .foregroundStyle(scoreColor)
+                    .appleButtonStyle()
                 }
             }
         }

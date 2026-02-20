@@ -52,16 +52,19 @@ struct WidgetHomeView: View {
                 HStack(spacing: Design.Spacing.sm) {
                     if isEditing {
                         Button("完成") {
-                            withAnimation(.spring(response: 0.3)) {
+                            HapticManager.buttonTapped()
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                                 isEditing = false
                             }
                         }
                         .font(Design.Fonts.cardTitle(size: 15))
                         .foregroundStyle(Design.Colors.accent)
+                        .appleButtonStyle()
                     } else {
                         // Customize button
                         Button(action: {
-                            withAnimation(.spring(response: 0.3)) {
+                            HapticManager.buttonTapped()
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                                 isEditing = true
                             }
                         }) {
@@ -69,13 +72,18 @@ struct WidgetHomeView: View {
                                 .font(.system(size: 18))
                                 .foregroundStyle(Design.Colors.accent)
                         }
+                        .appleButtonStyle()
                         
                         // Add hobby
-                        Button(action: { showingAddHobby = true }) {
+                        Button(action: { 
+                            HapticManager.buttonTapped()
+                            showingAddHobby = true 
+                        }) {
                             Image(systemName: "plus.circle.fill")
                                 .font(.system(size: 22))
                                 .foregroundStyle(Design.Colors.accent)
                         }
+                        .appleButtonStyle()
                     }
                 }
             }
@@ -185,7 +193,7 @@ struct WidgetHomeView: View {
         .onLongPressGesture(minimumDuration: 0.5) {
             guard !isEditing else { return }
             HapticManager.sessionStart()
-            withAnimation(.spring(response: 0.3)) {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                 isEditing = true
             }
         }
@@ -234,7 +242,7 @@ struct WidgetHomeView: View {
                     .stroke(Design.Colors.accent.opacity(0.2), style: StrokeStyle(lineWidth: 2, dash: [8, 4]))
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(AppleButtonStyle())
     }
     
     // MARK: - Empty State
@@ -267,13 +275,15 @@ struct WidgetHomeView: View {
                 .background(Design.Colors.accent)
                 .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
             }
+            .appleButtonStyle()
         }
     }
     
     // MARK: - Actions
     
     private func removeWidget(_ config: WidgetConfig) {
-        withAnimation(.spring(response: 0.3)) {
+        HapticManager.buttonTapped()
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
             modelContext.delete(config)
         }
     }
@@ -293,7 +303,8 @@ struct WidgetHomeView: View {
             return
         }
         
-        withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
+        HapticManager.selectionChanged()
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
             let moving = orderedVisible.remove(at: from)
             orderedVisible.insert(moving, at: to)
             applyWidgetOrder(orderedVisible)
@@ -368,7 +379,7 @@ struct WiggleModifier: ViewModifier {
             .animation(
                 isWiggling
                 ? .easeInOut(duration: 0.14).repeatForever(autoreverses: true)
-                : .spring(response: 0.25, dampingFraction: 0.9),
+                : .spring(response: 0.3, dampingFraction: 0.7),
                 value: isWiggling
             )
     }

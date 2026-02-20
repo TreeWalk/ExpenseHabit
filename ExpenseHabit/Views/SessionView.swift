@@ -13,6 +13,7 @@ struct HobbyDetailView: View {
     @State private var showAddSoftAsset = false
     @State private var showUpdateEnjoyment = false
     @State private var showEndSessionRating = false
+    @State private var showParticles = false
     
     private var realtimeCPH: Double {
         hobby.realtimeCPH(at: currentTime)
@@ -38,6 +39,12 @@ struct HobbyDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.xl)
                     
+                    // 主 Emoji (伴随呼吸脉冲)
+                    Text(hobby.displayEmoji)
+                        .font(.system(size: 64))
+                        .activeEmojiBreathe(hobby.isSessionActive)
+                        .padding(.bottom, Design.Spacing.md)
+                    
                     // CPH 标签
                     Text("COST PER HOUR")
                         .font(Design.Fonts.label(size: 11))
@@ -56,7 +63,10 @@ struct HobbyDetailView: View {
                     Spacer().frame(height: Design.Spacing.md)
                     
                     // 爽感点位 (可点击调整)
-                    Button(action: { showUpdateEnjoyment = true }) {
+                    Button(action: { 
+                        HapticManager.buttonTapped()
+                        showUpdateEnjoyment = true 
+                    }) {
                         VStack(spacing: Design.Spacing.xs) {
                             WeightIndicator(valueIndex: hobby.valueIndex)
                             
@@ -101,18 +111,24 @@ struct HobbyDetailView: View {
                     Spacer().frame(height: Design.Spacing.lg)
                     
                     // 计时按钮
-                    Button(action: toggleSession) {
-                        Text(hobby.isSessionActive ? "完成练习 (Finish)" : "开始热爱 (Start Session)")
-                            .font(Design.Fonts.cardTitle(size: 16))
-                            .foregroundStyle(Design.Colors.card)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, Design.Spacing.md)
-                            .background(
-                                hobby.isSessionActive
-                                    ? Design.Colors.positive
-                                    : Design.Colors.accent
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                    ZStack {
+                        Button(action: toggleSession) {
+                            Text(hobby.isSessionActive ? "完成练习 (Finish)" : "开始热爱 (Start Session)")
+                                .font(Design.Fonts.cardTitle(size: 16))
+                                .foregroundStyle(Design.Colors.card)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, Design.Spacing.md)
+                                .background(
+                                    hobby.isSessionActive
+                                        ? Design.Colors.positive
+                                        : Design.Colors.accent
+                                )
+                                .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                        }
+                        .appleButtonStyle()
+                        
+                        ParticleBurstView(emoji: hobby.displayEmoji, isTriggered: $showParticles)
+                            .allowsHitTesting(false)
                     }
                     .padding(.horizontal, Design.Spacing.md)
                     
@@ -123,7 +139,7 @@ struct HobbyDetailView: View {
                 }
             }
         }
-        .navigationTitle("\(hobby.displayEmoji) \(hobby.title)")
+        .navigationTitle(hobby.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -261,12 +277,14 @@ struct HobbyDetailView: View {
     // MARK: - Actions
     
     private func toggleSession() {
+        HapticManager.buttonTapped()
         if hobby.isSessionActive {
             // Ask for rating before ending
             showEndSessionRating = true
         } else {
             hobby.startSession()
             HapticManager.sessionStart()
+            showParticles = true
             startTimer()
         }
     }

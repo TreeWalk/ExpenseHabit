@@ -47,6 +47,7 @@ struct HobbyCPHWidget: View {
             HStack(spacing: 4) {
                 Text(hobby.displayEmoji)
                     .font(.system(size: 14))
+                    .activeEmojiBreathe(hobby.isSessionActive)
                 Text(hobby.title)
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
@@ -85,6 +86,7 @@ struct HobbyCPHWidget: View {
                 HStack(spacing: 4) {
                     Text(hobby.displayEmoji)
                         .font(.system(size: 18))
+                        .activeEmojiBreathe(hobby.isSessionActive)
                     Text(hobby.title)
                         .font(Design.Fonts.cardTitle(size: 15))
                         .foregroundStyle(Design.Colors.textPrimary)
