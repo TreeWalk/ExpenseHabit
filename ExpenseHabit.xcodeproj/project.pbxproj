@@ -3,12 +3,14 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA000037 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000037 /* Localizable.xcstrings */; };
-		AA000038 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000038 /* InfoPlist.xcstrings */; };
+		231D28952F488DAD000C2006 /* SessionActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231D28942F488DAD000C2006 /* SessionActivityAttributes.swift */; };
+		231D289D2F488E27000C2006 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 231D289C2F488E27000C2006 /* WidgetKit.framework */; };
+		231D289F2F488E27000C2006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 231D289E2F488E27000C2006 /* SwiftUI.framework */; };
+		231D28AC2F488E28000C2006 /* ExpenseHabitLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA000001 /* ExpenseHabitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* ExpenseHabitApp.swift */; };
 		AA000003 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* DesignTokens.swift */; };
 		AA000004 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* SessionView.swift */; };
@@ -41,12 +43,48 @@
 		AA000031 /* TopHobbyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000031 /* TopHobbyWidget.swift */; };
 		AA000032 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000032 /* WidgetCardView.swift */; };
 		AA000033 /* HobbyDetailWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000033 /* HobbyDetailWidget.swift */; };
-		AA000034 /* EmojiPickerField.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000034 /* EmojiPickerField.swift */; };
 		AA000035 /* EnjoymentLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000035 /* EnjoymentLog.swift */; };
 		AA000036 /* UpdateEnjoymentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000036 /* UpdateEnjoymentSheet.swift */; };
+		AA000037 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000037 /* Localizable.xcstrings */; };
+		AA000038 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000038 /* InfoPlist.xcstrings */; };
+		AA000039 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000039 /* LiveActivityManager.swift */; };
+		AA000040 /* AnimatedEmojiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000040 /* AnimatedEmojiView.swift */; };
+		AA000041 /* emoji_1f3af.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000041 /* emoji_1f3af.json */; };
+		AA000042 /* emoji_1f525.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000042 /* emoji_1f525.json */; };
+		AA000043 /* emoji_1f331.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000043 /* emoji_1f331.json */; };
+		AA000044 /* emoji_26a1.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000044 /* emoji_26a1.json */; };
+		AA000045 /* emoji_2728.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000045 /* emoji_2728.json */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		231D28AA2F488E28000C2006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AE000099 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 231D28992F488E27000C2006;
+			remoteInfo = ExpenseHabitLiveActivityExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		231D28B12F488E28000C2006 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				231D28AC2F488E28000C2006 /* ExpenseHabitLiveActivityExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		231D28942F488DAD000C2006 /* SessionActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionActivityAttributes.swift; sourceTree = "<group>"; };
+		231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExpenseHabitLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		231D289C2F488E27000C2006 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		231D289E2F488E27000C2006 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AB000001 /* ExpenseHabitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitApp.swift; sourceTree = "<group>"; };
 		AB000003 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		AB000004 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
@@ -79,15 +117,44 @@
 		AB000031 /* TopHobbyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopHobbyWidget.swift; sourceTree = "<group>"; };
 		AB000032 /* WidgetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCardView.swift; sourceTree = "<group>"; };
 		AB000033 /* HobbyDetailWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HobbyDetailWidget.swift; sourceTree = "<group>"; };
-		AB000034 /* EmojiPickerField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiPickerField.swift; sourceTree = "<group>"; };
 		AB000035 /* EnjoymentLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnjoymentLog.swift; sourceTree = "<group>"; };
 		AB000036 /* UpdateEnjoymentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateEnjoymentSheet.swift; sourceTree = "<group>"; };
 		AB000037 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AB000038 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		AB000039 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		AB000040 /* AnimatedEmojiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedEmojiView.swift; sourceTree = "<group>"; };
+		AB000041 /* emoji_1f3af.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3af.json; sourceTree = "<group>"; };
+		AB000042 /* emoji_1f525.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f525.json; sourceTree = "<group>"; };
+		AB000043 /* emoji_1f331.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f331.json; sourceTree = "<group>"; };
+		AB000044 /* emoji_26a1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_26a1.json; sourceTree = "<group>"; };
+		AB000045 /* emoji_2728.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_2728.json; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		231D28AD2F488E28000C2006 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 231D28992F488E27000C2006 /* ExpenseHabitLiveActivityExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		231D28A02F488E27000C2006 /* ExpenseHabitLiveActivity */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (231D28AD2F488E28000C2006 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = ExpenseHabitLiveActivity; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		231D28972F488E27000C2006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				231D289F2F488E27000C2006 /* SwiftUI.framework in Frameworks */,
+				231D289D2F488E27000C2006 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AC000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -98,10 +165,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		231D289B2F488E27000C2006 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				231D289C2F488E27000C2006 /* WidgetKit.framework */,
+				231D289E2F488E27000C2006 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		AD000001 = {
 			isa = PBXGroup;
 			children = (
 				AD000002 /* ExpenseHabit */,
+				231D28A02F488E27000C2006 /* ExpenseHabitLiveActivity */,
+				231D289B2F488E27000C2006 /* Frameworks */,
 				AD000099 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -115,6 +193,7 @@
 				AD000005 /* Views */,
 				AD000007 /* Utilities */,
 				AB000012 /* Assets.xcassets */,
+				AD000010 /* AnimatedEmoji */,
 				AB000037 /* Localizable.xcstrings */,
 				AB000038 /* InfoPlist.xcstrings */,
 				AD000008 /* Preview Content */,
@@ -122,9 +201,22 @@
 			path = ExpenseHabit;
 			sourceTree = "<group>";
 		};
+		AD000010 /* AnimatedEmoji */ = {
+			isa = PBXGroup;
+			children = (
+				AB000041 /* emoji_1f3af.json */,
+				AB000042 /* emoji_1f525.json */,
+				AB000043 /* emoji_1f331.json */,
+				AB000044 /* emoji_26a1.json */,
+				AB000045 /* emoji_2728.json */,
+			);
+			path = Resources/AnimatedEmoji;
+			sourceTree = "<group>";
+		};
 		AD000003 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				231D28942F488DAD000C2006 /* SessionActivityAttributes.swift */,
 				AB000017 /* Hobby.swift */,
 				AB000018 /* HardAsset.swift */,
 				AB000019 /* SoftAsset.swift */,
@@ -169,7 +261,7 @@
 				AB000008 /* ActivityPulse.swift */,
 				AB000009 /* WeightIndicator.swift */,
 				AB000010 /* BentoDeltaCard.swift */,
-				AB000034 /* EmojiPickerField.swift */,
+				AB000040 /* AnimatedEmojiView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -178,6 +270,7 @@
 			isa = PBXGroup;
 			children = (
 				AB000011 /* HapticManager.swift */,
+				AB000039 /* LiveActivityManager.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -210,6 +303,7 @@
 			isa = PBXGroup;
 			children = (
 				AB000099 /* ExpenseHabit.app */,
+				231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -217,6 +311,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		231D28992F488E27000C2006 /* ExpenseHabitLiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 231D28AE2F488E28000C2006 /* Build configuration list for PBXNativeTarget "ExpenseHabitLiveActivityExtension" */;
+			buildPhases = (
+				231D28962F488E27000C2006 /* Sources */,
+				231D28972F488E27000C2006 /* Frameworks */,
+				231D28982F488E27000C2006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				231D28A02F488E27000C2006 /* ExpenseHabitLiveActivity */,
+			);
+			name = ExpenseHabitLiveActivityExtension;
+			packageProductDependencies = (
+			);
+			productName = ExpenseHabitLiveActivityExtension;
+			productReference = 231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		AE000001 /* ExpenseHabit */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AF000003 /* Build configuration list for PBXNativeTarget "ExpenseHabit" */;
@@ -224,12 +340,17 @@
 				AE000002 /* Sources */,
 				AC000001 /* Frameworks */,
 				AE000003 /* Resources */,
+				231D28B12F488E28000C2006 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				231D28AB2F488E28000C2006 /* PBXTargetDependency */,
 			);
 			name = ExpenseHabit;
+			packageProductDependencies = (
+				AA000046 /* Lottie */,
+			);
 			productName = ExpenseHabit;
 			productReference = AB000099 /* ExpenseHabit.app */;
 			productType = "com.apple.product-type.application";
@@ -241,9 +362,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
+				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
+					231D28992F488E27000C2006 = {
+						CreatedOnToolsVersion = 26.2;
+					};
 					AE000001 = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -259,16 +383,27 @@
 				Base,
 			);
 			mainGroup = AD000001;
+			packageReferences = (
+				231D28D42F489315000C2006 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
 			productRefGroup = AD000099 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				AE000001 /* ExpenseHabit */,
+				231D28992F488E27000C2006 /* ExpenseHabitLiveActivityExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		231D28982F488E27000C2006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AE000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -277,12 +412,24 @@
 				AA000013 /* Preview Assets.xcassets in Resources */,
 				AA000037 /* Localizable.xcstrings in Resources */,
 				AA000038 /* InfoPlist.xcstrings in Resources */,
+				AA000041 /* emoji_1f3af.json in Resources */,
+				AA000042 /* emoji_1f525.json in Resources */,
+				AA000043 /* emoji_1f331.json in Resources */,
+				AA000044 /* emoji_26a1.json in Resources */,
+				AA000045 /* emoji_2728.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		231D28962F488E27000C2006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AE000002 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -303,6 +450,7 @@
 				AA000011 /* HapticManager.swift in Sources */,
 				AA000014 /* BudgetSettings.swift in Sources */,
 				AA000015 /* SettingsView.swift in Sources */,
+				231D28952F488DAD000C2006 /* SessionActivityAttributes.swift in Sources */,
 				AA000016 /* PortfolioView.swift in Sources */,
 				AA000020 /* AddHardAssetView.swift in Sources */,
 				AA000021 /* AddSoftAssetView.swift in Sources */,
@@ -318,14 +466,83 @@
 				AA000031 /* TopHobbyWidget.swift in Sources */,
 				AA000032 /* WidgetCardView.swift in Sources */,
 				AA000033 /* HobbyDetailWidget.swift in Sources */,
-				AA000034 /* EmojiPickerField.swift in Sources */,
+				AA000039 /* LiveActivityManager.swift in Sources */,
+				AA000040 /* AnimatedEmojiView.swift in Sources */,
 				AA000036 /* UpdateEnjoymentSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		231D28AB2F488E28000C2006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 231D28992F488E27000C2006 /* ExpenseHabitLiveActivityExtension */;
+			targetProxy = 231D28AA2F488E28000C2006 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		231D28AF2F488E28000C2006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ExpenseHabitLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ExpenseHabitLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.expensehabit.app.ExpenseHabitLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		231D28B02F488E28000C2006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ExpenseHabitLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ExpenseHabitLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.expensehabit.app.ExpenseHabitLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		AF000011 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -462,6 +679,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "昂贵的爱好";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -491,6 +709,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "昂贵的爱好";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -512,6 +731,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		231D28AE2F488E28000C2006 /* Build configuration list for PBXNativeTarget "ExpenseHabitLiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				231D28AF2F488E28000C2006 /* Debug */,
+				231D28B02F488E28000C2006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		AF000001 /* Build configuration list for PBXProject "ExpenseHabit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -531,6 +759,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		231D28D42F489315000C2006 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA000046 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 231D28D42F489315000C2006 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AE000099 /* Project object */;
 }

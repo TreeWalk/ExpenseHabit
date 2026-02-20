@@ -62,8 +62,7 @@ struct PortfolioView: View {
     
     private var emptyPortfolio: some View {
         VStack(spacing: Design.Spacing.lg) {
-            Text("📊")
-                .font(.system(size: 64))
+            AnimatedEmojiView(emoji: "🎯", size: 72)
             Text("添加你的第一个爱好\n开始构建热爱资产组合")
                 .font(Design.Fonts.body())
                 .foregroundStyle(Design.Colors.textSecondary)
@@ -336,8 +335,7 @@ struct PortfolioView: View {
             // 左侧：Emoji + 名称 + 等级
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Text(hobby.displayEmoji)
-                        .font(.system(size: 18))
+                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18)
                     
                     Text(hobby.title)
                         .font(Design.Fonts.cardTitle(size: 15))
@@ -354,8 +352,7 @@ struct PortfolioView: View {
                 
                 // 等级 + 时长
                 HStack(spacing: 6) {
-                    Text(hobby.achievementTier.icon)
-                        .font(.system(size: 11))
+                    AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 12)
                     Text("\(String(format: "%.1f", hobby.totalHours))h")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)

@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import ActivityKit
 
 /// 爱好详情页 — CPH 实时跟踪 + 资产列表
 struct HobbyDetailView: View {
@@ -39,9 +40,8 @@ struct HobbyDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.xl)
                     
-                    // 主 Emoji (伴随呼吸脉冲)
-                    Text(hobby.displayEmoji)
-                        .font(.system(size: 64))
+                    // 主 Emoji (伴随呼吸脉冲) — Noto Animated Emoji
+                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 72)
                         .activeEmojiBreathe(hobby.isSessionActive)
                         .padding(.bottom, Design.Spacing.md)
                     
@@ -110,6 +110,29 @@ struct HobbyDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.lg)
                     
+                    // 暂停/恢复按钮（仅在计时中显示）
+                    if hobby.isSessionActive {
+                        Button(action: togglePause) {
+                            HStack(spacing: 8) {
+                                Image(systemName: hobby.isPaused ? "play.fill" : "pause.fill")
+                                    .font(.system(size: 14, weight: .bold))
+                                Text(hobby.isPaused ? "继续 (Resume)" : "暂停 (Pause)")
+                                    .font(Design.Fonts.cardTitle(size: 14))
+                            }
+                            .foregroundStyle(hobby.isPaused ? Design.Colors.accent : Design.Colors.textSecondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, Design.Spacing.sm)
+                            .background(
+                                RoundedRectangle(cornerRadius: Design.Radius.md)
+                                    .stroke(hobby.isPaused ? Design.Colors.accent : Design.Colors.cardBorder, lineWidth: 1.5)
+                            )
+                        }
+                        .appleButtonStyle()
+                        .padding(.horizontal, Design.Spacing.md)
+                        
+                        Spacer().frame(height: Design.Spacing.sm)
+                    }
+                    
                     // 计时按钮
                     ZStack {
                         Button(action: toggleSession) {
@@ -172,6 +195,7 @@ struct HobbyDetailView: View {
                     if hobby.isSessionActive {
                         hobby.endSession()
                         HapticManager.sessionEnd(crossedThreshold: false)
+                        LiveActivityManager.shared.endActivity()
                         stopTimer()
                     }
                 }
@@ -188,24 +212,30 @@ struct HobbyDetailView: View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
             // 硬资产
             VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                HStack {
-                    Image(systemName: "cube.fill")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Design.Colors.accent)
-                    Text("硬资产 · 器材")
-                        .font(Design.Fonts.label())
-                        .foregroundStyle(Design.Colors.textSecondary)
-                    Spacer()
-                    Text("总投入 ¥\(String(format: "%.0f", hobby.totalCost))")
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textTertiary)
-                        .monospacedDigit()
+                NavigationLink(destination: HardAssetListView(hobby: hobby)) {
+                    HStack {
+                        Image(systemName: "cube.fill")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Design.Colors.accent)
+                        Text("硬资产 · 器材")
+                            .font(Design.Fonts.label())
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                        Spacer()
+                        Text("总投入 ¥\(String(format: "%.0f", hobby.totalCost))")
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                            .monospacedDigit()
+                    }
                 }
+                .buttonStyle(.plain)
                 
                 if hobby.hardAssets.isEmpty {
                     emptyAssetHint(text: "还没有器材，点击右上角 + 添加", icon: "cube")
                 } else {
-                    ForEach(hobby.hardAssets.sorted(by: { $0.purchaseDate > $1.purchaseDate })) { asset in
+                    ForEach(hobby.hardAssets.sorted(by: { $0.purchaseDate > $1.purchaseDate }).prefix(5)) { asset in
                         HStack {
                             Text(asset.name)
                                 .font(Design.Fonts.body(size: 14))
@@ -224,26 +254,32 @@ struct HobbyDetailView: View {
             
             // 软资产
             VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                HStack {
-                    Image(systemName: "clock.fill")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Design.Colors.positive)
-                    Text("软资产 · 时间经历")
-                        .font(Design.Fonts.label())
-                        .foregroundStyle(Design.Colors.textSecondary)
-                    Spacer()
-                    Text("总时长 \(String(format: "%.1f", hobby.totalHours))h")
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textTertiary)
-                        .monospacedDigit()
+                NavigationLink(destination: SoftAssetListView(hobby: hobby)) {
+                    HStack {
+                        Image(systemName: "clock.fill")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Design.Colors.positive)
+                        Text("软资产 · 时间经历")
+                            .font(Design.Fonts.label())
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                        Spacer()
+                        Text("总时长 \(String(format: "%.1f", hobby.totalHours))h")
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                            .monospacedDigit()
+                    }
                 }
+                .buttonStyle(.plain)
                 
                 if hobby.softAssets.isEmpty {
                     emptyAssetHint(text: "开始计时或手动补录时间", icon: "clock")
                 } else {
                     ForEach(hobby.softAssets.sorted(by: { $0.date > $1.date }).prefix(10)) { asset in
                         HStack {
-                            Text(asset.title)
+                            Text(asset.title.isEmpty ? "计时练习" : asset.title)
                                 .font(Design.Fonts.body(size: 14))
                                 .foregroundStyle(Design.Colors.textPrimary)
                             Spacer()
@@ -286,7 +322,20 @@ struct HobbyDetailView: View {
             HapticManager.sessionStart()
             showParticles = true
             startTimer()
+            // Start Live Activity
+            LiveActivityManager.shared.startActivity(hobby: hobby)
         }
+    }
+    
+    private func togglePause() {
+        HapticManager.buttonTapped()
+        if hobby.isPaused {
+            hobby.resumeSession()
+        } else {
+            hobby.pauseSession()
+        }
+        // Update Live Activity state
+        LiveActivityManager.shared.updateActivity(hobby: hobby)
     }
     
     private func startTimer() {
@@ -309,5 +358,199 @@ struct HobbyDetailView: View {
             return String(format: "%d:%02d:%02d", h, m, s)
         }
         return String(format: "%02d:%02d", m, s)
+    }
+}
+import SwiftUI
+import SwiftData
+
+/// 沉浸式硬资产(器材)清单管理页
+struct HardAssetListView: View {
+    @Bindable var hobby: Hobby
+    @Environment(\.modelContext) private var modelContext
+    
+    // Sort descriptor inside standard View is somewhat hard to inject into @Query when filtering by a relation.
+    // Instead we can just sort the relationship array locally as it's not massive.
+    private var sortedAssets: [HardAsset] {
+        hobby.hardAssets.sorted { $0.purchaseDate > $1.purchaseDate }
+    }
+    
+    var body: some View {
+        ZStack {
+            Design.Colors.background
+                .ignoresSafeArea()
+            
+            if hobby.hardAssets.isEmpty {
+                emptyState
+            } else {
+                List {
+                    // Header Section inline
+                    Section {
+                        HStack {
+                            Text("总金额")
+                                .font(Design.Fonts.body())
+                                .foregroundStyle(Design.Colors.textSecondary)
+                            Spacer()
+                            Text("¥\(String(format: "%.2f", hobby.totalCost))")
+                                .font(Design.Fonts.delta(size: 20))
+                                .foregroundStyle(Design.Colors.textPrimary)
+                                .monospacedDigit()
+                        }
+                        .padding(.vertical, Design.Spacing.sm)
+                        .listRowBackground(Design.Colors.card)
+                    }
+                    
+                    Section {
+                        ForEach(sortedAssets) { asset in
+                            VStack(alignment: .leading, spacing: Design.Spacing.xs) {
+                                HStack {
+                                    Text(asset.name)
+                                        .font(Design.Fonts.cardTitle(size: 16))
+                                        .foregroundStyle(Design.Colors.textPrimary)
+                                    Spacer()
+                                    Text("¥\(String(format: "%.2f", asset.cost))")
+                                        .font(Design.Fonts.delta(size: 16))
+                                        .foregroundStyle(Design.Colors.textPrimary)
+                                        .monospacedDigit()
+                                }
+                                
+                                Text(asset.purchaseDate.formatted(date: .abbreviated, time: .omitted))
+                                    .font(Design.Fonts.label(size: 13))
+                                    .foregroundStyle(Design.Colors.textTertiary)
+                            }
+                            .padding(.vertical, Design.Spacing.xs)
+                            .listRowBackground(Design.Colors.card)
+                        }
+                        .onDelete(perform: deleteAssets)
+                    } header: {
+                        Text("器材列表")
+                    }
+                }
+                .scrollContentBackground(.hidden)
+            }
+        }
+        .navigationTitle("器材详情")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private var emptyState: some View {
+        VStack(spacing: Design.Spacing.md) {
+            Image(systemName: "cube.box")
+                .font(.system(size: 48))
+                .foregroundStyle(Design.Colors.textTertiary)
+            Text("暂无器材")
+                .font(Design.Fonts.cardTitle(size: 16))
+                .foregroundStyle(Design.Colors.textSecondary)
+            Text("你还没有为该项热爱购买任何设备")
+                .font(Design.Fonts.label(size: 13))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+    }
+    
+    private func deleteAssets(offsets: IndexSet) {
+        withAnimation {
+            for index in offsets {
+                let asset = sortedAssets[index]
+                if let idx = hobby.hardAssets.firstIndex(where: { $0.id == asset.id }) {
+                    let removedAsset = hobby.hardAssets.remove(at: idx)
+                    modelContext.delete(removedAsset)
+                }
+            }
+        }
+    }
+}
+import SwiftUI
+import SwiftData
+
+/// 沉浸式软资产(时间经过)清单管理页
+struct SoftAssetListView: View {
+    @Bindable var hobby: Hobby
+    @Environment(\.modelContext) private var modelContext
+    
+    private var sortedAssets: [SoftAsset] {
+        hobby.softAssets.sorted { $0.date > $1.date }
+    }
+    
+    var body: some View {
+        ZStack {
+            Design.Colors.background
+                .ignoresSafeArea()
+            
+            if hobby.softAssets.isEmpty {
+                emptyState
+            } else {
+                List {
+                    // Header Section
+                    Section {
+                        HStack {
+                            Text("总时长")
+                                .font(Design.Fonts.body())
+                                .foregroundStyle(Design.Colors.textSecondary)
+                            Spacer()
+                            Text("\(String(format: "%.1f", hobby.totalHours)) h")
+                                .font(Design.Fonts.delta(size: 20))
+                                .foregroundStyle(Design.Colors.positive)
+                                .monospacedDigit()
+                        }
+                        .padding(.vertical, Design.Spacing.sm)
+                        .listRowBackground(Design.Colors.card)
+                    }
+                    
+                    Section {
+                        ForEach(sortedAssets) { asset in
+                            VStack(alignment: .leading, spacing: Design.Spacing.xs) {
+                                HStack {
+                                    Text(asset.title.isEmpty ? "计时练习" : asset.title)
+                                        .font(Design.Fonts.cardTitle(size: 16))
+                                        .foregroundStyle(Design.Colors.textPrimary)
+                                    Spacer()
+                                    Text(asset.durationFormatted)
+                                        .font(Design.Fonts.delta(size: 16))
+                                        .foregroundStyle(Design.Colors.positive)
+                                        .monospacedDigit()
+                                }
+                                
+                                Text(asset.date.formatted(date: .abbreviated, time: .shortened))
+                                    .font(Design.Fonts.label(size: 13))
+                                    .foregroundStyle(Design.Colors.textTertiary)
+                            }
+                            .padding(.vertical, Design.Spacing.xs)
+                            .listRowBackground(Design.Colors.card)
+                        }
+                        .onDelete(perform: deleteAssets)
+                    } header: {
+                        Text("时间记录")
+                    }
+                }
+                .scrollContentBackground(.hidden)
+            }
+        }
+        .navigationTitle("时间经历")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private var emptyState: some View {
+        VStack(spacing: Design.Spacing.md) {
+            Image(systemName: "clock")
+                .font(.system(size: 48))
+                .foregroundStyle(Design.Colors.textTertiary)
+            Text("暂无记录")
+                .font(Design.Fonts.cardTitle(size: 16))
+                .foregroundStyle(Design.Colors.textSecondary)
+            Text("该爱好还没有开始计时或上传过耗时")
+                .font(Design.Fonts.label(size: 13))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+    }
+    
+    private func deleteAssets(offsets: IndexSet) {
+        withAnimation {
+            for index in offsets {
+                let asset = sortedAssets[index]
+                if let idx = hobby.softAssets.firstIndex(where: { $0.id == asset.id }) {
+                    let removedAsset = hobby.softAssets.remove(at: idx)
+                    modelContext.delete(removedAsset)
+                }
+            }
+        }
     }
 }

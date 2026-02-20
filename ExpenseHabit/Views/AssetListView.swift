@@ -161,8 +161,7 @@ struct HobbyListView: View {
     
     private var emptyState: some View {
         VStack(spacing: Design.Spacing.lg) {
-            Text("📦")
-                .font(.system(size: 64))
+            AnimatedEmojiView(emoji: "✨", size: 72)
             
             VStack(spacing: Design.Spacing.sm) {
                 Text("还没有记录任何爱好")
@@ -235,8 +234,7 @@ struct HobbyCard: View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
             // 标题行：emoji + 名称 + 在线指示
             HStack(spacing: 6) {
-                Text(hobby.displayEmoji)
-                    .font(.system(size: 22))
+                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 20)
                     .activeEmojiBreathe(hobby.isSessionActive)
                 Text(hobby.title)
                     .font(Design.Fonts.cardTitle())
@@ -276,10 +274,9 @@ struct HobbyCard: View {
             // 底部：等级 emoji + 图标化资产统计
             HStack(spacing: 6) {
                 // 等级 emoji 胶囊
-                Text(hobby.achievementTier.icon)
-                    .font(.system(size: 14))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 3)
+                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14)
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2)
                     .background(themeColor.opacity(0.2))
                     .clipShape(Capsule())
                 

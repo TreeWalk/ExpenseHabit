@@ -30,6 +30,10 @@ struct ExpenseHabitApp: App {
         WindowGroup {
             MainTabView()
                 .environment(\.locale, appLanguage.isEmpty ? .autoupdatingCurrent : Locale(identifier: appLanguage))
+                .onAppear {
+                    // Clean up any stale Live Activities from previous app sessions
+                    LiveActivityManager.shared.cleanupStaleActivities()
+                }
         }
         .modelContainer(for: [Hobby.self, HardAsset.self, SoftAsset.self, BudgetSettings.self, WidgetConfig.self])
     }

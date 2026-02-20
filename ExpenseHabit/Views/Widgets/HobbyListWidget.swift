@@ -131,8 +131,7 @@ struct HobbyListWidget: View {
                     .fill(Design.Colors.positive)
                     .frame(width: 6, height: 6)
             }
-            Text(hobby.displayEmoji)
-                .font(.system(size: 14))
+            AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18)
             Text(hobby.title)
                 .font(Design.Fonts.body(size: 13))
                 .foregroundStyle(Design.Colors.textPrimary)
@@ -148,8 +147,7 @@ struct HobbyListWidget: View {
     private func miniHobbyCard(_ hobby: Hobby) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(hobby.displayEmoji)
-                    .font(.system(size: 12))
+                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 16)
                 Text(hobby.title)
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textPrimary)

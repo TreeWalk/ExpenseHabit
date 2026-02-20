@@ -24,8 +24,21 @@ struct AddHobbyView: View {
                 ScrollView {
                     VStack(spacing: Design.Spacing.lg) {
                         // 图标选择
-                        EmojiPickerButton(emoji: $emoji)
-                            .frame(maxWidth: .infinity)
+                        VStack(spacing: Design.Spacing.xs) {
+                            Text(emoji.isEmpty ? Hobby.defaultEmoji : emoji)
+                                .font(.system(size: 56))
+                            TextField("输入 emoji", text: $emoji)
+                                .font(.system(size: 20))
+                                .multilineTextAlignment(.center)
+                                .frame(width: 80)
+                                .onChange(of: emoji) { _, newValue in
+                                    // Keep only the first emoji character
+                                    if newValue.count > 1 {
+                                        emoji = String(newValue.suffix(1))
+                                    }
+                                }
+                        }
+                        .frame(maxWidth: .infinity)
                         
                         // 名称
                         VStack(alignment: .leading, spacing: Design.Spacing.sm) {

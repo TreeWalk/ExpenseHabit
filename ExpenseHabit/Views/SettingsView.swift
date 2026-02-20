@@ -286,6 +286,30 @@ struct SettingsView: View {
             Text("算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。")
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)
+            
+            Divider()
+                .padding(.vertical, Design.Spacing.xs)
+            
+            // Noto Emoji Attribution (CC BY 4.0 required)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("动态表情")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                    .fontWeight(.medium)
+                Link(destination: URL(string: "https://googlefonts.github.io/noto-emoji-animation/")!) {
+                    HStack(spacing: 4) {
+                        Text("Noto Emoji Animation by Google")
+                            .font(Design.Fonts.label(size: 11))
+                            .foregroundStyle(Design.Colors.accent)
+                        Image(systemName: "arrow.up.right")
+                            .font(.system(size: 9))
+                            .foregroundStyle(Design.Colors.accent)
+                    }
+                }
+                Text("Licensed under CC BY 4.0")
+                    .font(Design.Fonts.label(size: 10))
+                    .foregroundStyle(Design.Colors.textTertiary)
+            }
         }
         .bentoCard()
     }

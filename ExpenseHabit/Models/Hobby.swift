@@ -21,6 +21,11 @@ final class Hobby {
     var isSessionActive: Bool
     var sessionStartDate: Date?
     
+    // Pause support for Live Activity
+    var isPaused: Bool = false
+    /// Accumulated seconds from before the current running segment (paused time)
+    var pausedElapsed: TimeInterval = 0
+    
     /// Default emoji shown when user hasn't picked one
     static let defaultEmoji = "🎯"
     
@@ -36,6 +41,8 @@ final class Hobby {
         self.createdAt = Date()
         self.isSessionActive = false
         self.sessionStartDate = nil
+        self.isPaused = false
+        self.pausedElapsed = 0
         
         // Log the initial value
         let initialLog = EnjoymentLog(date: Date(), score: self.valueIndex, note: "Initial Expectation")
@@ -67,18 +74,24 @@ final class Hobby {
     /// Realtime CPH including current active session
     func realtimeCPH(at now: Date = Date()) -> Double {
         var seconds = totalSeconds
-        if isSessionActive, let start = sessionStartDate {
-            seconds += now.timeIntervalSince(start)
+        if isSessionActive {
+            seconds += sessionElapsed(at: now)
         }
         let hours = seconds / 3600.0
         guard hours > 0 else { return totalCost > 0 ? .infinity : 0 }
         return totalCost / hours
     }
     
-    /// Session elapsed time if active
+    /// Session elapsed time if active (accounts for pauses)
     func sessionElapsed(at now: Date = Date()) -> TimeInterval {
-        guard isSessionActive, let start = sessionStartDate else { return 0 }
-        return now.timeIntervalSince(start)
+        guard isSessionActive else { return 0 }
+        if isPaused {
+            // When paused, only return the accumulated time
+            return pausedElapsed
+        }
+        // When running: accumulated paused time + current running segment
+        guard let start = sessionStartDate else { return pausedElapsed }
+        return pausedElapsed + now.timeIntervalSince(start)
     }
     
     /// Achievement tier based on total hours
@@ -94,18 +107,36 @@ final class Hobby {
     func startSession() {
         guard !isSessionActive else { return }
         isSessionActive = true
+        isPaused = false
+        pausedElapsed = 0
         sessionStartDate = Date()
     }
     
+    func pauseSession() {
+        guard isSessionActive, !isPaused, let start = sessionStartDate else { return }
+        // Accumulate the running segment into pausedElapsed
+        pausedElapsed += Date().timeIntervalSince(start)
+        isPaused = true
+        sessionStartDate = nil  // Clear; will be set again on resume
+    }
+    
+    func resumeSession() {
+        guard isSessionActive, isPaused else { return }
+        isPaused = false
+        sessionStartDate = Date()  // New running segment starts now
+    }
+    
     func endSession(title: String? = nil) {
-        guard isSessionActive, let start = sessionStartDate else { return }
-        let duration = Date().timeIntervalSince(start)
+        guard isSessionActive else { return }
+        let duration = sessionElapsed(at: Date())
         let sessionTitle = title ?? String(localized: "计时练习", bundle: AppLocale.bundle)
         let newSoftAsset = SoftAsset(title: sessionTitle, duration: duration, date: Date())
         newSoftAsset.hobby = self
         softAssets.append(newSoftAsset)
         
         isSessionActive = false
+        isPaused = false
+        pausedElapsed = 0
         sessionStartDate = nil
     }
     

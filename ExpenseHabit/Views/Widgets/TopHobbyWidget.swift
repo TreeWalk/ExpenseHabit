@@ -77,8 +77,7 @@ struct TopHobbyWidget: View {
                     HStack(spacing: Design.Spacing.sm) {
                         Text(rankIcon(index))
                             .font(.system(size: 12))
-                        Text(hobby.displayEmoji)
-                            .font(.system(size: 12))
+                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 16)
                             .activeEmojiBreathe(hobby.isSessionActive)
                         Text(hobby.title)
                             .font(Design.Fonts.body(size: 13))
@@ -130,8 +129,7 @@ struct TopHobbyWidget: View {
                         
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 4) {
-                                Text(hobby.displayEmoji)
-                                    .font(.system(size: 12))
+                                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 16)
                                     .activeEmojiBreathe(hobby.isSessionActive)
                                 Text(hobby.title)
                                     .font(Design.Fonts.body(size: 13))

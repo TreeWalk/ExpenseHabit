@@ -74,16 +74,7 @@ struct WidgetHomeView: View {
                         }
                         .appleButtonStyle()
                         
-                        // Add hobby
-                        Button(action: { 
-                            HapticManager.buttonTapped()
-                            showingAddHobby = true 
-                        }) {
-                            Image(systemName: "plus.circle.fill")
-                                .font(.system(size: 22))
-                                .foregroundStyle(Design.Colors.accent)
-                        }
-                        .appleButtonStyle()
+
                     }
                 }
             }
