@@ -54,6 +54,11 @@ struct AnimatedEmojiView: View {
         "⚡": "emoji_26a1",    // lightning (practitioner tier)
         "⚡️": "emoji_26a1",   // lightning with variation selector
         "✨": "emoji_2728",    // sparkles (empty state)
+        "🌊": "emoji_1f30a",   // water wave (surfing / water sports)
+        "🎾": "emoji_1f3be",   // tennis (racket sports)
+        "🏕": "emoji_1f3d5",   // camping (outdoor)
+        "⭐": "emoji_2b50",   // star ← handwritten Lottie JSON
+        "⭐️": "emoji_2b50",  // star with variation selector
     ]
 
     private var animationName: String? {
@@ -61,17 +66,23 @@ struct AnimatedEmojiView: View {
     }
 
     var body: some View {
-        #if canImport(Lottie)
-        if let name = animationName,
-           Bundle.main.url(forResource: name, withExtension: "json") != nil {
-            LottieWrapper(name: name, loopMode: loopMode)
-                .frame(width: size, height: size)
+        if emoji == "⭐_native" {
+            StarEmojiView(size: size)
+        } else if emoji == "🔥_native" {
+            FireEmojiView(size: size)
         } else {
+            #if canImport(Lottie)
+            if let name = animationName,
+               Bundle.main.url(forResource: name, withExtension: "json") != nil {
+                LottieWrapper(name: name, loopMode: loopMode)
+                    .frame(width: size, height: size)
+            } else {
+                fallbackEmoji
+            }
+            #else
             fallbackEmoji
+            #endif
         }
-        #else
-        fallbackEmoji
-        #endif
     }
 
     private var fallbackEmoji: some View {

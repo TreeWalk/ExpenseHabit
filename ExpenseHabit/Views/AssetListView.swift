@@ -10,6 +10,7 @@ struct HobbyListView: View {
     @State private var showingAddSheet = false
     @State private var currentTime = Date()
     @State private var timer: Timer?
+    @State private var hobbyToDelete: Hobby?
     
     private var budget: BudgetSettings? {
         budgetList.first
@@ -43,6 +44,13 @@ struct HobbyListView: View {
                                     HobbyCard(hobby: hobby, currentTime: currentTime)
                                 }
                                 .buttonStyle(.plain)
+                                .contextMenu {
+                                    Button(role: .destructive) {
+                                        hobbyToDelete = hobby
+                                    } label: {
+                                        Label("删除爱好", systemImage: "trash")
+                                    }
+                                }
                             }
                         }
                         .padding(.horizontal, Design.Spacing.md)
@@ -72,6 +80,27 @@ struct HobbyListView: View {
         }
         .sheet(isPresented: $showingAddSheet) {
             AddHobbyView()
+        }
+        .alert("确认删除", isPresented: Binding(
+            get: { hobbyToDelete != nil },
+            set: { if !$0 { hobbyToDelete = nil } }
+        )) {
+            Button("删除", role: .destructive) {
+                if let hobby = hobbyToDelete {
+                    withAnimation {
+                        modelContext.delete(hobby)
+                        try? modelContext.save()
+                    }
+                }
+                hobbyToDelete = nil
+            }
+            Button("取消", role: .cancel) {
+                hobbyToDelete = nil
+            }
+        } message: {
+            if let hobby = hobbyToDelete {
+                Text("将永久删除「\(hobby.title)」及其所有器材和时间记录，此操作不可撤销。")
+            }
         }
         .onAppear {
             ensureBudgetExists()

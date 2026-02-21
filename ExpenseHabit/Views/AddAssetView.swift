@@ -15,6 +15,8 @@ struct AddHobbyView: View {
         !title.trimmingCharacters(in: .whitespaces).isEmpty
     }
     
+    @State private var showEmojiPicker = false
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -23,22 +25,33 @@ struct AddHobbyView: View {
                 
                 ScrollView {
                     VStack(spacing: Design.Spacing.lg) {
-                        // 图标选择
-                        VStack(spacing: Design.Spacing.xs) {
-                            Text(emoji.isEmpty ? Hobby.defaultEmoji : emoji)
-                                .font(.system(size: 56))
-                            TextField("输入 emoji", text: $emoji)
-                                .font(.system(size: 20))
-                                .multilineTextAlignment(.center)
-                                .frame(width: 80)
-                                .onChange(of: emoji) { _, newValue in
-                                    // Keep only the first emoji character
-                                    if newValue.count > 1 {
-                                        emoji = String(newValue.suffix(1))
-                                    }
-                                }
+                        // 图标选择 — 点击弹出 picker
+                        Button(action: { showEmojiPicker = true }) {
+                            VStack(spacing: Design.Spacing.sm) {
+                                AnimatedEmojiView(
+                                    emoji: emoji.isEmpty ? Hobby.defaultEmoji : emoji,
+                                    size: 64
+                                )
+                                .frame(width: 80, height: 80)
+                                .background(Design.Colors.card)
+                                .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: Design.Radius.md)
+                                        .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                                )
+
+                                Text("点击更换表情")
+                                    .font(Design.Fonts.label(size: 12))
+                                    .foregroundStyle(Design.Colors.accent)
+                            }
                         }
+                        .appleButtonStyle()
                         .frame(maxWidth: .infinity)
+                        .sheet(isPresented: $showEmojiPicker) {
+                            AnimatedEmojiPicker(selectedEmoji: $emoji)
+                                .presentationDetents([.large])
+                                .presentationDragIndicator(.visible)
+                        }
                         
                         // 名称
                         VStack(alignment: .leading, spacing: Design.Spacing.sm) {

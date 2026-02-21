@@ -15,6 +15,7 @@ struct HobbyDetailView: View {
     @State private var showUpdateEnjoyment = false
     @State private var showEndSessionRating = false
     @State private var showParticles = false
+    @State private var showEditInfo = false  // 编辑名称 + emoji
     
     private var realtimeCPH: Double {
         hobby.realtimeCPH(at: currentTime)
@@ -41,9 +42,16 @@ struct HobbyDetailView: View {
                     Spacer().frame(height: Design.Spacing.xl)
                     
                     // 主 Emoji (伴随呼吸脉冲) — Noto Animated Emoji
-                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 72)
-                        .activeEmojiBreathe(hobby.isSessionActive)
-                        .padding(.bottom, Design.Spacing.md)
+                    // 点击可以更换图标
+                    Button {
+                        HapticManager.buttonTapped()
+                        showEditInfo = true
+                    } label: {
+                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 72)
+                            .activeEmojiBreathe(hobby.isSessionActive)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, Design.Spacing.md)
                     
                     // CPH 标签
                     Text("COST PER HOUR")
@@ -165,6 +173,17 @@ struct HobbyDetailView: View {
         .navigationTitle(hobby.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            // 左侧：简单编辑按鈕
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    HapticManager.buttonTapped()
+                    showEditInfo = true
+                } label: {
+                    Image(systemName: "pencil")
+                        .foregroundStyle(Design.Colors.textSecondary)
+                }
+            }
+            // 右侧：添加资产菜单
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button("添加器材 (硬资产)", systemImage: "cube.fill") {
@@ -178,6 +197,9 @@ struct HobbyDetailView: View {
                         .foregroundStyle(Design.Colors.accent)
                 }
             }
+        }
+        .sheet(isPresented: $showEditInfo) {
+            HobbyEditSheet(hobby: hobby)
         }
         .sheet(isPresented: $showAddHardAsset) {
             AddHardAssetView(hobby: hobby)
@@ -554,3 +576,120 @@ struct SoftAssetListView: View {
         }
     }
 }
+
+// MARK: - Hobby Edit Sheet
+
+/// 编辑爱好的名称和 Emoji 图标
+struct HobbyEditSheet: View {
+    @Bindable var hobby: Hobby
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var draftTitle: String = ""
+    @State private var draftEmoji: String = ""
+    @State private var showEmojiPicker = false
+
+    private var previewEmoji: String {
+        draftEmoji.isEmpty ? Hobby.defaultEmoji : draftEmoji
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Design.Colors.background.ignoresSafeArea()
+
+                ScrollView {
+                    VStack(spacing: Design.Spacing.xl) {
+
+                        // ── 图标预览 + 更换按钮 ──
+                        VStack(spacing: Design.Spacing.sm) {
+                            Button {
+                                HapticManager.buttonTapped()
+                                showEmojiPicker = true
+                            } label: {
+                                ZStack(alignment: .bottomTrailing) {
+                                    AnimatedEmojiView(emoji: previewEmoji, size: 80)
+                                        .frame(width: 96, height: 96)
+                                        .background(Design.Colors.card)
+                                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: Design.Radius.md)
+                                                .stroke(Design.Colors.accent.opacity(0.3), lineWidth: 1.5)
+                                        )
+
+                                    // 铅笔角标
+                                    Image(systemName: "pencil.circle.fill")
+                                        .font(.system(size: 22))
+                                        .foregroundStyle(Design.Colors.accent)
+                                        .background(Circle().fill(Design.Colors.background))
+                                        .offset(x: 4, y: 4)
+                                }
+                            }
+                            .buttonStyle(.plain)
+
+                            Text("点击更换图标")
+                                .font(Design.Fonts.label(size: 12))
+                                .foregroundStyle(Design.Colors.textTertiary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, Design.Spacing.lg)
+
+                        // ── 名称编辑 ──
+                        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                            Text("爱好名称")
+                                .font(Design.Fonts.label())
+                                .foregroundStyle(Design.Colors.textSecondary)
+                            TextField("爱好名称", text: $draftTitle)
+                                .textFieldStyle(.plain)
+                                .font(Design.Fonts.body(size: 17))
+                                .padding(Design.Spacing.md)
+                                .background(Design.Colors.card)
+                                .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: Design.Radius.sm)
+                                        .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                                )
+                        }
+                        .padding(.horizontal, Design.Spacing.md)
+
+                        Spacer().frame(height: Design.Spacing.md)
+                    }
+                }
+            }
+            .navigationTitle("编辑爱好")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                        .foregroundStyle(Design.Colors.textSecondary)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("保存") { save() }
+                        .fontWeight(.semibold)
+                        .foregroundStyle(
+                            draftTitle.trimmingCharacters(in: .whitespaces).isEmpty
+                                ? Design.Colors.textTertiary
+                                : Design.Colors.accent
+                        )
+                        .disabled(draftTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+            .sheet(isPresented: $showEmojiPicker) {
+                AnimatedEmojiPicker(selectedEmoji: $draftEmoji)
+            }
+            .onAppear {
+                draftTitle = hobby.title
+                draftEmoji = hobby.emoji
+            }
+        }
+    }
+
+    private func save() {
+        let trimmed = draftTitle.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        hobby.title = trimmed
+        hobby.emoji = draftEmoji
+        HapticManager.sessionStart()
+        dismiss()
+    }
+}
+
