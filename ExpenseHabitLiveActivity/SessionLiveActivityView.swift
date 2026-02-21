@@ -1,6 +1,7 @@
 import ActivityKit
 import WidgetKit
 import SwiftUI
+import AppIntents
 
 /// Live Activity 计时组件 — 灵动岛 + 锁屏横幅
 struct SessionLiveActivity: Widget {
@@ -35,7 +36,7 @@ struct SessionLiveActivity: Widget {
                 }
                 
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text("🏃")
+                    Text(context.attributes.hobbyEmoji)
                         .font(.system(size: 32))
                 }
                 
@@ -46,32 +47,37 @@ struct SessionLiveActivity: Widget {
                 }
                 
                 DynamicIslandExpandedRegion(.bottom) {
-                    HStack(alignment: .bottom) {
-                        // 大字计时
-                        elapsedText(context: context, style: .expanded)
-                        
-                        Spacer()
-                        
-                        // 开始时间
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text("开始于")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(.gray)
-                            Text(context.attributes.startTime, style: .time)
-                                .font(.system(size: 16, weight: .semibold, design: .monospaced))
-                                .foregroundStyle(Color.orange)
+                    VStack(spacing: 16) {
+                        HStack(alignment: .bottom) {
+                            // 大字计时
+                            elapsedText(context: context, style: .expanded)
+                            
+                            Spacer()
+                            
+                            // 开始时间
+                            VStack(alignment: .trailing, spacing: 2) {
+                                Text("开始于")
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(.gray)
+                                Text(context.attributes.startTime, style: .time)
+                                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
+                                    .foregroundStyle(Color.orange)
+                            }
                         }
                     }
                     .padding(.top, 4)
+                    .padding(.bottom, 6)
                 }
                 
             } compactLeading: {
                 // ===== 紧凑视图 Leading — 计时 =====
                 elapsedText(context: context, style: .compact)
+                    .padding(.leading, 4)
             } compactTrailing: {
                 // ===== 紧凑视图 Trailing — Emoji =====
-                Text("🏃")
-                    .font(.system(size: 16))
+                Text(context.attributes.hobbyEmoji)
+                    .font(.system(size: 14))
+                    .padding(.trailing, 4)
             } minimal: {
                 // ===== 最小视图 =====
                 Text(context.attributes.hobbyEmoji)
@@ -96,7 +102,7 @@ struct SessionLiveActivity: Widget {
             switch style {
             case .compact:
                 Text(formatCompactElapsed(seconds: accumulated))
-                    .font(.system(size: 14, weight: .semibold, design: .monospaced))
+                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
                     .foregroundStyle(.white)
             case .expanded:
                 Text(text)
@@ -115,7 +121,7 @@ struct SessionLiveActivity: Widget {
             switch style {
             case .compact:
                 Text(adjustedDate, style: .timer)
-                    .font(.system(size: 14, weight: .semibold, design: .monospaced))
+                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
                     .foregroundStyle(.white)
                     .monospacedDigit()
                     .multilineTextAlignment(.center)
@@ -199,7 +205,7 @@ struct LockScreenBannerView: View {
             
             // Right: Emoji + Start time
             VStack(alignment: .trailing, spacing: 6) {
-                Text("🏃")
+                Text(context.attributes.hobbyEmoji)
                     .font(.system(size: 28))
                 
                 VStack(alignment: .trailing, spacing: 2) {

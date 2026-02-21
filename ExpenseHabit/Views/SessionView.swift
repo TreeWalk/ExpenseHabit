@@ -217,7 +217,7 @@ struct HobbyDetailView: View {
                     if hobby.isSessionActive {
                         hobby.endSession()
                         HapticManager.sessionEnd(crossedThreshold: false)
-                        LiveActivityManager.shared.endActivity()
+                        LiveActivityManager.shared.endActivity(hobby: hobby)
                         stopTimer()
                     }
                 }

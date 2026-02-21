@@ -7,7 +7,8 @@ import Foundation
 final class LiveActivityManager {
     static let shared = LiveActivityManager()
     
-    private var currentActivity: Activity<SessionActivityAttributes>?
+    // Store multiple activities by hobby title
+    private var activeActivities: [String: Activity<SessionActivityAttributes>] = [:]
     
     private init() {}
     
@@ -20,8 +21,10 @@ final class LiveActivityManager {
             return
         }
         
-        // End any existing activity first
-        endActivity()
+        // End existing activity for the same hobby if any
+        if let existing = activeActivities[hobby.title] {
+            Task { await existing.end(nil, dismissalPolicy: .immediate) }
+        }
         
         let attributes = SessionActivityAttributes(
             hobbyTitle: hobby.title,
@@ -38,12 +41,13 @@ final class LiveActivityManager {
         let content = ActivityContent(state: state, staleDate: nil)
         
         do {
-            currentActivity = try Activity.request(
+            let activity = try Activity.request(
                 attributes: attributes,
                 content: content,
                 pushType: nil
             )
-            print("[LiveActivity] Started: \(currentActivity?.id ?? "nil")")
+            activeActivities[hobby.title] = activity
+            print("[LiveActivity] Started: \(activity.id)")
         } catch {
             print("[LiveActivity] Failed to start: \(error)")
         }
@@ -53,7 +57,7 @@ final class LiveActivityManager {
     
     /// 更新 Live Activity 状态（暂停/恢复时调用）
     func updateActivity(hobby: Hobby) {
-        guard let activity = currentActivity else { return }
+        guard let activity = activeActivities[hobby.title] else { return }
         
         let accumulated = Int(hobby.pausedElapsed)
         let state = SessionActivityAttributes.ContentState(
@@ -73,8 +77,8 @@ final class LiveActivityManager {
     // MARK: - End
     
     /// 结束 Live Activity
-    func endActivity() {
-        guard let activity = currentActivity else { return }
+    func endActivity(hobby: Hobby) {
+        guard let activity = activeActivities[hobby.title] else { return }
         
         let finalState = SessionActivityAttributes.ContentState(
             accumulatedSeconds: 0,
@@ -86,10 +90,10 @@ final class LiveActivityManager {
         
         Task {
             await activity.end(content, dismissalPolicy: .immediate)
-            print("[LiveActivity] Ended")
+            print("[LiveActivity] Ended \(hobby.title)")
         }
         
-        currentActivity = nil
+        activeActivities.removeValue(forKey: hobby.title)
     }
     
     // MARK: - Cleanup
@@ -101,5 +105,6 @@ final class LiveActivityManager {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
         }
+        activeActivities.removeAll()
     }
 }
