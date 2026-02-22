@@ -6,9 +6,18 @@ import Lottie
 private struct LottieWrapper: UIViewRepresentable {
     let name: String
     let loopMode: LottieLoopMode
+    var isAnimating: Bool = true
+    
+    final class Coordinator {
+        var currentAnimationName: String?
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
 
     func makeUIView(context: Context) -> LottieAnimationView {
-        let view = LottieAnimationView(name: name, bundle: .main)
+        let view = LottieAnimationView()
         view.loopMode = loopMode
         view.contentMode = .scaleAspectFit
         view.clipsToBounds = true
@@ -16,14 +25,35 @@ private struct LottieWrapper: UIViewRepresentable {
         view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
         view.setContentHuggingPriority(.defaultLow, for: .horizontal)
         view.setContentHuggingPriority(.defaultLow, for: .vertical)
-        view.play()
+        applyAnimationIfNeeded(to: view, coordinator: context.coordinator)
+        if isAnimating {
+            view.play()
+        } else {
+            // Show first frame (static)
+            view.currentProgress = 0
+            view.stop()
+        }
         return view
     }
 
     func updateUIView(_ uiView: LottieAnimationView, context: Context) {
-        if !uiView.isAnimationPlaying {
-            uiView.play()
+        applyAnimationIfNeeded(to: uiView, coordinator: context.coordinator)
+        if isAnimating {
+            if !uiView.isAnimationPlaying {
+                uiView.play()
+            }
+        } else {
+            if uiView.isAnimationPlaying {
+                uiView.stop()
+                uiView.currentProgress = 0
+            }
         }
+    }
+    
+    private func applyAnimationIfNeeded(to view: LottieAnimationView, coordinator: Coordinator) {
+        guard coordinator.currentAnimationName != name else { return }
+        view.animation = LottieAnimation.named(name, bundle: .main)
+        coordinator.currentAnimationName = name
     }
 }
 #endif
@@ -44,6 +74,8 @@ struct AnimatedEmojiView: View {
     let emoji: String
     let size: CGFloat
     var loopMode: EmojiLoopMode = .loop
+    /// Controls whether the animation plays. When false, a static first frame is shown.
+    var isAnimating: Bool = true
 
     /// Maps emoji characters to bundled Lottie JSON filenames.
     /// Codepoints from https://googlefonts.github.io/noto-emoji-animation/
@@ -67,15 +99,16 @@ struct AnimatedEmojiView: View {
 
     var body: some View {
         if emoji == "⭐_native" {
-            StarEmojiView(size: size)
+            StarEmojiView(size: size, isAnimating: isAnimating)
         } else if emoji == "🔥_native" {
-            FireEmojiView(size: size)
+            FireEmojiView(size: size, isAnimating: isAnimating)
         } else {
             #if canImport(Lottie)
             if let name = animationName,
                Bundle.main.url(forResource: name, withExtension: "json") != nil {
-                LottieWrapper(name: name, loopMode: loopMode)
+                LottieWrapper(name: name, loopMode: loopMode, isAnimating: isAnimating)
                     .frame(width: size, height: size)
+                    .id("\(emoji)|\(name)")
             } else {
                 fallbackEmoji
             }
@@ -94,10 +127,10 @@ struct AnimatedEmojiView: View {
 
 #Preview {
     VStack(spacing: 16) {
-        AnimatedEmojiView(emoji: "🔥", size: 64)
-        AnimatedEmojiView(emoji: "🎯", size: 64)
-        AnimatedEmojiView(emoji: "🌱", size: 48)
-        AnimatedEmojiView(emoji: "⚡️", size: 48)
+        AnimatedEmojiView(emoji: "🔥", size: 64, isAnimating: true)
+        AnimatedEmojiView(emoji: "🎯", size: 64, isAnimating: false)
+        AnimatedEmojiView(emoji: "🌱", size: 48, isAnimating: true)
+        AnimatedEmojiView(emoji: "⚡️", size: 48, isAnimating: false)
         AnimatedEmojiView(emoji: "📷", size: 48) // fallback example
     }
     .padding()

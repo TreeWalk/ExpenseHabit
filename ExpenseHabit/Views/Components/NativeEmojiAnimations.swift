@@ -5,11 +5,20 @@ import SwiftUI
 
 struct StarEmojiView: View {
     let size: CGFloat
+    var isAnimating: Bool = true
 
     var body: some View {
-        TimelineView(.animation) { tl in
-            Canvas { ctx, sz in
-                StarRenderer.draw(ctx: ctx, size: sz, t: tl.date.timeIntervalSinceReferenceDate)
+        Group {
+            if isAnimating {
+                TimelineView(.animation) { tl in
+                    Canvas { ctx, sz in
+                        StarRenderer.draw(ctx: ctx, size: sz, t: tl.date.timeIntervalSinceReferenceDate)
+                    }
+                }
+            } else {
+                Canvas { ctx, sz in
+                    StarRenderer.draw(ctx: ctx, size: sz, t: 0)
+                }
             }
         }
         .frame(width: size, height: size)
@@ -105,11 +114,20 @@ private enum StarRenderer {
 
 struct FireEmojiView: View {
     let size: CGFloat
+    var isAnimating: Bool = true
 
     var body: some View {
-        TimelineView(.animation) { tl in
-            Canvas { ctx, sz in
-                FireRenderer.draw(ctx: ctx, size: sz, t: tl.date.timeIntervalSinceReferenceDate)
+        Group {
+            if isAnimating {
+                TimelineView(.animation) { tl in
+                    Canvas { ctx, sz in
+                        FireRenderer.draw(ctx: ctx, size: sz, t: tl.date.timeIntervalSinceReferenceDate)
+                    }
+                }
+            } else {
+                Canvas { ctx, sz in
+                    FireRenderer.draw(ctx: ctx, size: sz, t: 0)
+                }
             }
         }
         .frame(width: size, height: size)
@@ -201,12 +219,20 @@ private enum FireRenderer {
 #Preview {
     HStack(spacing: 24) {
         VStack {
-            StarEmojiView(size: 80)
-            Text("⭐ 手写").font(.caption2)
+            StarEmojiView(size: 80, isAnimating: true)
+            Text("⭐ 动画").font(.caption2)
         }
         VStack {
-            FireEmojiView(size: 80)
-            Text("🔥 手写").font(.caption2)
+            StarEmojiView(size: 80, isAnimating: false)
+            Text("⭐ 静止").font(.caption2)
+        }
+        VStack {
+            FireEmojiView(size: 80, isAnimating: true)
+            Text("🔥 动画").font(.caption2)
+        }
+        VStack {
+            FireEmojiView(size: 80, isAnimating: false)
+            Text("🔥 静止").font(.caption2)
         }
     }
     .padding(32)

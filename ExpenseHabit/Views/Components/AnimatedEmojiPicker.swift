@@ -255,7 +255,7 @@ struct AnimatedEmojiPicker: View {
     // MARK: - Emoji Cell
 
     private func emojiCell(_ item: EmojiItem) -> some View {
-        let isSelected = selectedEmoji == item.emoji
+        let isSelected = emojiSelectionKey(selectedEmoji) == emojiSelectionKey(item.emoji)
 
         return Button(action: {
             HapticManager.selectionChanged()
@@ -296,6 +296,15 @@ struct AnimatedEmojiPicker: View {
         }
         .buttonStyle(.plain)
         .appleButtonStyle()
+    }
+    
+    /// Normalize emoji variants (e.g. ⚡ vs ⚡️) for selection matching.
+    /// Keep `_native` suffixed variants distinct from normal emoji.
+    private func emojiSelectionKey(_ value: String) -> String {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.hasSuffix("_native") else { return trimmed }
+        let withoutVS16 = trimmed.replacingOccurrences(of: "\u{FE0F}", with: "")
+        return withoutVS16.replacingOccurrences(of: "\u{FE0E}", with: "")
     }
 }
 

@@ -51,7 +51,8 @@ struct HobbyDetailWidget: View {
                         .fill(Design.Colors.positive)
                         .frame(width: 6, height: 6)
                 }
-                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 24)
+                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 24,
+                                  isAnimating: hobby.isSessionActive && !hobby.isPaused)
                 Text(hobby.title)
                     .font(Design.Fonts.cardTitle(size: 13))
                     .foregroundStyle(Design.Colors.textPrimary)
@@ -76,7 +77,7 @@ struct HobbyDetailWidget: View {
             
             // Tier badge
             HStack(spacing: 2) {
-                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14)
+                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14, isAnimating: false)
                 Text(hobby.achievementTier.localizedName)
                     .font(Design.Fonts.label(size: 9))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -92,7 +93,8 @@ struct HobbyDetailWidget: View {
             // Header
             HStack(alignment: .top, spacing: Design.Spacing.md) {
                 HStack(alignment: .top, spacing: 8) {
-                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 22)
+                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 22,
+                                      isAnimating: hobby.isSessionActive && !hobby.isPaused)
                         .frame(width: 24, alignment: .leading)
                     
                     VStack(alignment: .leading, spacing: 4) {
@@ -103,7 +105,7 @@ struct HobbyDetailWidget: View {
                             .minimumScaleFactor(0.85)
                         
                         HStack(spacing: 4) {
-                            AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 15)
+                            AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 15, isAnimating: false)
                             Text(hobby.achievementTier.localizedName)
                                 .font(Design.Fonts.label(size: 11))
                                 .foregroundStyle(Design.Colors.textTertiary)
@@ -169,7 +171,8 @@ struct HobbyDetailWidget: View {
             HStack(spacing: Design.Spacing.sm) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 26)
+                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 26,
+                                          isAnimating: hobby.isSessionActive && !hobby.isPaused)
                         Text(hobby.title)
                             .font(Design.Fonts.cardTitle(size: 17))
                             .foregroundStyle(Design.Colors.textPrimary)
@@ -189,7 +192,7 @@ struct HobbyDetailWidget: View {
                         }
                     }
                     HStack(spacing: 2) {
-                        AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 16)
+                        AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 16, isAnimating: false)
                         Text(hobby.achievementTier.localizedName)
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textTertiary)

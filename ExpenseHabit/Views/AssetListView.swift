@@ -263,7 +263,7 @@ struct HobbyCard: View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
             // 标题行：emoji + 名称 + 在线指示
             HStack(spacing: 6) {
-                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 20)
+                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 20, isAnimating: hobby.isSessionActive && !hobby.isPaused)
                     .activeEmojiBreathe(hobby.isSessionActive)
                 Text(hobby.title)
                     .font(Design.Fonts.cardTitle())
@@ -302,8 +302,8 @@ struct HobbyCard: View {
             
             // 底部：等级 emoji + 图标化资产统计
             HStack(spacing: 6) {
-                // 等级 emoji 胶囊
-                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14)
+                // 等级 emoji 胶囊（不播动画，固定徽章）
+                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14, isAnimating: false)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 2)
                     .background(themeColor.opacity(0.2))

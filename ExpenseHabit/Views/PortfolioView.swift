@@ -335,7 +335,8 @@ struct PortfolioView: View {
             // 左侧：Emoji + 名称 + 等级
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18)
+                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18,
+                                      isAnimating: hobby.isSessionActive && !hobby.isPaused)
                     
                     Text(hobby.title)
                         .font(Design.Fonts.cardTitle(size: 15))
@@ -352,7 +353,7 @@ struct PortfolioView: View {
                 
                 // 等级 + 时长
                 HStack(spacing: 6) {
-                    AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 12)
+                    AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 12, isAnimating: false)
                     Text("\(String(format: "%.1f", hobby.totalHours))h")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)

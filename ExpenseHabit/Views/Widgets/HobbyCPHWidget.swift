@@ -45,7 +45,8 @@ struct HobbyCPHWidget: View {
     private func smallView(_ hobby: Hobby) -> some View {
         VStack(spacing: Design.Spacing.sm) {
             HStack(spacing: 4) {
-                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18)
+                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18,
+                                  isAnimating: hobby.isSessionActive && !hobby.isPaused)
                     .activeEmojiBreathe(hobby.isSessionActive)
                 Text(hobby.title)
                     .font(Design.Fonts.label(size: 12))
@@ -83,7 +84,8 @@ struct HobbyCPHWidget: View {
         HStack(spacing: Design.Spacing.md) {
             VStack(alignment: .leading, spacing: Design.Spacing.sm) {
                 HStack(spacing: 4) {
-                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 22)
+                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 22,
+                                      isAnimating: hobby.isSessionActive && !hobby.isPaused)
                         .activeEmojiBreathe(hobby.isSessionActive)
                     Text(hobby.title)
                         .font(Design.Fonts.cardTitle(size: 15))
@@ -120,7 +122,7 @@ struct HobbyCPHWidget: View {
                     .foregroundStyle(Design.Colors.textTertiary)
                 
                 HStack(spacing: 4) {
-                    AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14)
+                    AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14, isAnimating: false)
                     Text(hobby.achievementTier.localizedName)
                         .font(Design.Fonts.label(size: 10))
                         .foregroundStyle(Design.Colors.textSecondary)

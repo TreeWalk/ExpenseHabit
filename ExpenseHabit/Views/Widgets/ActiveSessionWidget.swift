@@ -71,8 +71,9 @@ struct ActiveSessionWidget: View {
                             Circle()
                                 .fill(Design.Colors.positive)
                                 .frame(width: 8, height: 8)
-                            AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18)
-                                .activeEmojiBreathe(true)
+                            AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18,
+                                              isAnimating: !hobby.isPaused)
+                                .activeEmojiBreathe(!hobby.isPaused)
                             Text(hobby.title)
                                 .font(Design.Fonts.cardTitle(size: 14))
                                 .foregroundStyle(Design.Colors.textPrimary)

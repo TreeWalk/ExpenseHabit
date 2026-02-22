@@ -47,7 +47,8 @@ struct HobbyDetailView: View {
                         HapticManager.buttonTapped()
                         showEditInfo = true
                     } label: {
-                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 72)
+                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 72,
+                                          isAnimating: hobby.isSessionActive && !hobby.isPaused)
                             .activeEmojiBreathe(hobby.isSessionActive)
                     }
                     .buttonStyle(.plain)
@@ -583,6 +584,7 @@ struct SoftAssetListView: View {
 struct HobbyEditSheet: View {
     @Bindable var hobby: Hobby
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
 
     @State private var draftTitle: String = ""
     @State private var draftEmoji: String = ""
@@ -684,12 +686,29 @@ struct HobbyEditSheet: View {
     }
 
     private func save() {
+        let previousTitle = hobby.title
         let trimmed = draftTitle.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return }
         hobby.title = trimmed
         hobby.emoji = draftEmoji
+        
+        if previousTitle != trimmed {
+            let descriptor = FetchDescriptor<WidgetConfig>(
+                predicate: #Predicate { $0.boundHobbyTitle == previousTitle }
+            )
+            if let linkedWidgets = try? modelContext.fetch(descriptor) {
+                for widget in linkedWidgets {
+                    widget.boundHobbyTitle = trimmed
+                }
+            }
+        }
+        
+        try? modelContext.save()
+        if hobby.isSessionActive {
+            // Keep Live Activity title/icon in sync after editing.
+            LiveActivityManager.shared.updateActivity(hobby: hobby)
+        }
         HapticManager.sessionStart()
         dismiss()
     }
 }
-
