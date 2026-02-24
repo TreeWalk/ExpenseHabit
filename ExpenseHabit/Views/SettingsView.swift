@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var budgetList: [BudgetSettings]
     @AppStorage("appLanguage") private var appLanguage: String = ""
+    @AppStorage(AppSettings.liveActivityEnabledKey) private var liveActivityEnabled: Bool = true
     
     private var budget: BudgetSettings {
         if let existing = budgetList.first {
@@ -43,6 +44,9 @@ struct SettingsView: View {
                     
                     // Language
                     languageCard
+
+                    // Dynamic Island / Live Activity
+                    liveActivityCard
                     
                     // About
                     aboutCard
@@ -160,6 +164,35 @@ struct SettingsView: View {
             Text("超出额度后将显示红色警告，并在录入时提醒")
                 .font(Design.Fonts.label(size: 11))
                 .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .bentoCard()
+    }
+
+    // MARK: - Live Activity Card
+
+    private var liveActivityCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+            Text("灵动岛显示")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+
+            Toggle(isOn: $liveActivityEnabled) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("显示进行中的爱好")
+                        .font(Design.Fonts.body(size: 15))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                    Text("关闭后，将不再显示在灵动岛和锁屏实时活动")
+                        .font(Design.Fonts.label(size: 11))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                }
+            }
+            .tint(Design.Colors.accent)
+            .onChange(of: liveActivityEnabled) { _, isEnabled in
+                HapticManager.selectionChanged()
+                if !isEnabled {
+                    LiveActivityManager.shared.cleanupStaleActivities()
+                }
+            }
         }
         .bentoCard()
     }

@@ -66,6 +66,7 @@ struct HobbyDetailWidget: View {
                     .foregroundStyle(Design.Colors.textSecondary)
                 Text(cphString(hobby))
                     .font(Design.Fonts.delta(size: 20))
+                    .fontWeight(.bold)
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
                     .lineLimit(1)
@@ -131,20 +132,21 @@ struct HobbyDetailWidget: View {
                 
                 // CPH
                 VStack(alignment: .trailing, spacing: 1) {
-                    HStack(alignment: .firstTextBaseline, spacing: 1) {
+                    HStack(alignment: .firstTextBaseline, spacing: 2) {
                         Text("¥")
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textSecondary)
                         Text(cphString(hobby))
-                            .font(Design.Fonts.delta(size: 20))
+                            .font(Design.Fonts.delta(size: 22))
+                            .fontWeight(.bold)
                             .foregroundStyle(Design.Colors.textPrimary)
                             .monospacedDigit()
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
+                        Text("/h")
+                            .font(Design.Fonts.label(size: 10))
+                            .foregroundStyle(Design.Colors.textTertiary)
                     }
-                    Text("/h")
-                        .font(Design.Fonts.label(size: 10))
-                        .foregroundStyle(Design.Colors.textTertiary)
                 }
                 .frame(minWidth: 104, alignment: .trailing)
             }
@@ -213,7 +215,8 @@ struct HobbyDetailWidget: View {
                     .font(Design.Fonts.label(size: 16))
                     .foregroundStyle(Design.Colors.textSecondary)
                 Text(cphString(hobby))
-                    .font(Design.Fonts.zenNumber(size: 36))
+                    .font(Design.Fonts.zenNumber(size: 38))
+                    .fontWeight(.bold)
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
                 Text("/h")
@@ -229,8 +232,11 @@ struct HobbyDetailWidget: View {
             // Stats grid
             HStack(spacing: 0) {
                 statCell(label: "总投资", value: "¥\(String(format: "%.0f", hobby.totalCost))")
+                Divider().frame(height: 24).opacity(0.6)
                 statCell(label: "总时长", value: "\(String(format: "%.1f", hobby.totalHours))h")
+                Divider().frame(height: 24).opacity(0.6)
                 statCell(label: "装备", value: "\(hobby.hardAssets.count)件")
+                Divider().frame(height: 24).opacity(0.6)
                 statCell(label: "记录", value: "\(hobby.softAssets.count)次")
             }
         }

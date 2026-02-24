@@ -33,8 +33,9 @@ struct SummaryWidget: View {
     
     private var smallView: some View {
         VStack(spacing: Design.Spacing.sm) {
-            Text("📊")
+            Image(systemName: "chart.bar.xaxis")
                 .font(.system(size: 20))
+                .foregroundStyle(Design.Colors.textPrimary)
             Text("¥\(String(format: "%.0f", totalInvested))")
                 .font(Design.Fonts.delta(size: 18))
                 .foregroundStyle(Design.Colors.textPrimary)

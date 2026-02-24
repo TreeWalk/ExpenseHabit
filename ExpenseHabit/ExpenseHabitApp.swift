@@ -40,6 +40,10 @@ struct ExpenseHabitApp: App {
 }
 
 struct MainTabView: View {
+    init() {
+        UITabBar.appearance().unselectedItemTintColor = UIColor(red: 0.4, green: 0.4, blue: 0.4, alpha: 1.0) // #666666 warm gray
+    }
+    
     var body: some View {
         TabView {
             NavigationStack {

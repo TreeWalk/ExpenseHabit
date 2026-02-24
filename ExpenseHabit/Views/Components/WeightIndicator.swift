@@ -1,24 +1,28 @@
 import SwiftUI
 
-/// 10-dot weight indicator showing the ValueIndex (爽感评分)
+/// 10级爽感评分的线性进度条
 struct WeightIndicator: View {
     let valueIndex: Int // 1...10
-    let dotSize: CGFloat
+    let height: CGFloat
     
     init(valueIndex: Int, dotSize: CGFloat = 8) {
         self.valueIndex = min(max(valueIndex, 0), 10)
-        self.dotSize = dotSize
+        self.height = dotSize
     }
     
     var body: some View {
-        HStack(spacing: dotSize * 0.6) {
-            ForEach(1...10, id: \.self) { index in
-                Circle()
-                    .fill(index <= valueIndex ? Design.Colors.accent : Design.Colors.dotInactive)
-                    .frame(width: dotSize, height: dotSize)
-                    .opacity(index <= valueIndex ? 1.0 : 0.5)
-            }
+        let barWidth: CGFloat = height * 15.0 // Maintain similar width to the old dot version
+        ZStack(alignment: .leading) {
+            RoundedRectangle(cornerRadius: height / 2)
+                .fill(Design.Colors.dotInactive.opacity(0.5))
+                .frame(width: barWidth, height: height)
+            
+            RoundedRectangle(cornerRadius: height / 2)
+                .fill(Design.Colors.accent)
+                .frame(width: barWidth * CGFloat(valueIndex) / 10.0, height: height)
         }
+        // Ensuring it behaves nicely in layout mimicking old intrinsic frame
+        .frame(width: barWidth, height: height)
     }
 }
 

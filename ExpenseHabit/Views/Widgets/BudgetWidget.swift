@@ -31,7 +31,7 @@ struct BudgetWidget: View {
             
             Text("¥\(String(format: "%.0f", budget.remaining))")
                 .font(Design.Fonts.delta(size: 22))
-                .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
+                .foregroundStyle(balanceColor(budget.remaining))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -76,7 +76,7 @@ struct BudgetWidget: View {
                 Spacer()
                 Text("剩余 ¥\(String(format: "%.0f", budget.remaining))")
                     .font(Design.Fonts.delta(size: 14))
-                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
+                    .foregroundStyle(balanceColor(budget.remaining))
                     .monospacedDigit()
             }
         }
@@ -106,7 +106,7 @@ struct BudgetWidget: View {
                     .foregroundStyle(Design.Colors.textSecondary)
                 Text(String(format: "%.0f", budget.remaining))
                     .font(Design.Fonts.zenNumber(size: 36))
-                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
+                    .foregroundStyle(balanceColor(budget.remaining))
                     .monospacedDigit()
                 Text("剩余")
                     .font(Design.Fonts.label(size: 12))
@@ -169,6 +169,16 @@ struct BudgetWidget: View {
         case .green: return Design.Colors.positive
         case .yellow: return Color(red: 230/255, green: 180/255, blue: 60/255)
         case .red: return Design.Colors.accent
+        }
+    }
+    
+    private func balanceColor(_ remaining: Double) -> Color {
+        if remaining > 0 {
+            return Design.Colors.positive
+        } else if remaining < 0 {
+            return Design.Colors.accent
+        } else {
+            return Design.Colors.textTertiary
         }
     }
 }

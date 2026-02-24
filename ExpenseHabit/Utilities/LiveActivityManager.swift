@@ -2,6 +2,18 @@ import ActivityKit
 import Foundation
 import SwiftData
 
+enum AppSettings {
+    static let liveActivityEnabledKey = "liveActivityEnabled"
+
+    static var isLiveActivityEnabled: Bool {
+        let defaults = UserDefaults.standard
+        if defaults.object(forKey: liveActivityEnabledKey) == nil {
+            return true
+        }
+        return defaults.bool(forKey: liveActivityEnabledKey)
+    }
+}
+
 /// 管理 Live Activity 的创建、更新和结束
 /// 封装 ActivityKit API，供 SessionView 调用
 @MainActor
@@ -17,6 +29,11 @@ final class LiveActivityManager {
     
     /// 开始计时 Live Activity
     func startActivity(hobby: Hobby) {
+        guard AppSettings.isLiveActivityEnabled else {
+            print("[LiveActivity] Disabled by settings")
+            return
+        }
+
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             print("[LiveActivity] Activities not enabled")
             return
@@ -60,6 +77,11 @@ final class LiveActivityManager {
     
     /// 更新 Live Activity 状态（暂停/恢复时调用）
     func updateActivity(hobby: Hobby) {
+        guard AppSettings.isLiveActivityEnabled else {
+            endActivity(hobby: hobby)
+            return
+        }
+
         guard let activity = activeActivities[key(for: hobby)] else { return }
         
         let accumulated = Int(hobby.pausedElapsed)

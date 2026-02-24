@@ -59,21 +59,21 @@ struct HobbyCPHWidget: View {
                 }
             }
             
-            HStack(alignment: .firstTextBaseline, spacing: 1) {
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text("¥")
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
                 Text(cphString(hobby))
-                    .font(Design.Fonts.delta(size: 22))
+                    .font(Design.Fonts.delta(size: 24))
+                    .fontWeight(.bold)
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
+                Text("/h")
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
             }
-            
-            Text("/h")
-                .font(Design.Fonts.label(size: 10))
-                .foregroundStyle(Design.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -103,7 +103,8 @@ struct HobbyCPHWidget: View {
                         .font(Design.Fonts.label(size: 14))
                         .foregroundStyle(Design.Colors.textSecondary)
                     Text(cphString(hobby))
-                        .font(Design.Fonts.delta(size: 24))
+                        .font(Design.Fonts.delta(size: 26))
+                        .fontWeight(.bold)
                         .foregroundStyle(Design.Colors.textPrimary)
                         .monospacedDigit()
                     Text("/h")
