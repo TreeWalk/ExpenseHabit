@@ -28,7 +28,7 @@ final class LiveActivityManager {
     // MARK: - Start
     
     /// 开始计时 Live Activity
-    func startActivity(hobby: Hobby) {
+    func startActivity(skill: Hobby) {
         guard AppSettings.isLiveActivityEnabled else {
             print("[LiveActivity] Disabled by settings")
             return
@@ -39,10 +39,10 @@ final class LiveActivityManager {
             return
         }
         
-        let hobbyKey = key(for: hobby)
+        let skillKey = key(for: skill)
         
-        // End existing activity for the same hobby if any
-        if let existing = activeActivities[hobbyKey] {
+        // End existing activity for the same skill if any
+        if let existing = activeActivities[skillKey] {
             Task { await existing.end(nil, dismissalPolicy: .immediate) }
         }
         
@@ -51,8 +51,8 @@ final class LiveActivityManager {
         )
         
         let state = SessionActivityAttributes.ContentState(
-            hobbyTitle: hobby.title,
-            hobbyEmoji: hobby.displayEmoji,
+            skillTitle: skill.title,
+            skillEmoji: skill.displayEmoji,
             accumulatedSeconds: 0,
             isPaused: false,
             timerResumeDate: Date()
@@ -66,7 +66,7 @@ final class LiveActivityManager {
                 content: content,
                 pushType: nil
             )
-            activeActivities[hobbyKey] = activity
+            activeActivities[skillKey] = activity
             print("[LiveActivity] Started: \(activity.id)")
         } catch {
             print("[LiveActivity] Failed to start: \(error)")
@@ -76,40 +76,40 @@ final class LiveActivityManager {
     // MARK: - Update
     
     /// 更新 Live Activity 状态（暂停/恢复时调用）
-    func updateActivity(hobby: Hobby) {
+    func updateActivity(skill: Hobby) {
         guard AppSettings.isLiveActivityEnabled else {
-            endActivity(hobby: hobby)
+            endActivity(skill: skill)
             return
         }
 
-        guard let activity = activeActivities[key(for: hobby)] else { return }
+        guard let activity = activeActivities[key(for: skill)] else { return }
         
-        let accumulated = Int(hobby.pausedElapsed)
+        let accumulated = Int(skill.pausedElapsed)
         let state = SessionActivityAttributes.ContentState(
-            hobbyTitle: hobby.title,
-            hobbyEmoji: hobby.displayEmoji,
+            skillTitle: skill.title,
+            skillEmoji: skill.displayEmoji,
             accumulatedSeconds: accumulated,
-            isPaused: hobby.isPaused,
-            timerResumeDate: hobby.isPaused ? nil : hobby.sessionStartDate
+            isPaused: skill.isPaused,
+            timerResumeDate: skill.isPaused ? nil : skill.sessionStartDate
         )
         
         let content = ActivityContent(state: state, staleDate: nil)
         
         Task {
             await activity.update(content)
-            print("[LiveActivity] Updated: paused=\(hobby.isPaused), accumulated=\(accumulated)")
+            print("[LiveActivity] Updated: paused=\(skill.isPaused), accumulated=\(accumulated)")
         }
     }
     
     // MARK: - End
     
     /// 结束 Live Activity
-    func endActivity(hobby: Hobby) {
-        guard let activity = activeActivities[key(for: hobby)] else { return }
+    func endActivity(skill: Hobby) {
+        guard let activity = activeActivities[key(for: skill)] else { return }
         
         let finalState = SessionActivityAttributes.ContentState(
-            hobbyTitle: hobby.title,
-            hobbyEmoji: hobby.displayEmoji,
+            skillTitle: skill.title,
+            skillEmoji: skill.displayEmoji,
             accumulatedSeconds: 0,
             isPaused: true,
             timerResumeDate: nil
@@ -119,10 +119,10 @@ final class LiveActivityManager {
         
         Task {
             await activity.end(content, dismissalPolicy: .immediate)
-            print("[LiveActivity] Ended \(hobby.title)")
+            print("[LiveActivity] Ended \(skill.title)")
         }
         
-        activeActivities.removeValue(forKey: key(for: hobby))
+        activeActivities.removeValue(forKey: key(for: skill))
     }
     
     // MARK: - Cleanup
@@ -137,7 +137,7 @@ final class LiveActivityManager {
         activeActivities.removeAll()
     }
     
-    private func key(for hobby: Hobby) -> PersistentIdentifier {
-        hobby.persistentModelID
+    private func key(for skill: Hobby) -> PersistentIdentifier {
+        skill.persistentModelID
     }
 }

@@ -8,10 +8,10 @@ struct SessionActivityAttributes: ActivityAttributes {
     
     /// 动态状态 — 可随时更新
     struct ContentState: Codable, Hashable {
-        /// 爱好名称（可在编辑后实时同步）
-        let hobbyTitle: String
-        /// 爱好图标（可在编辑后实时同步）
-        let hobbyEmoji: String
+        /// 技能名称（可在编辑后实时同步）
+        let skillTitle: String
+        /// 技能图标（可在编辑后实时同步）
+        let skillEmoji: String
         /// 暂停前累计的秒数
         let accumulatedSeconds: Int
         /// 是否暂停

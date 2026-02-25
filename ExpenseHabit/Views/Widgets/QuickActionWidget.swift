@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// 快捷操作 Widget — 添加爱好 / 开始计时
+/// 快捷操作 Widget — 添加技能 / 开始计时
 struct QuickActionWidget: View {
     let size: WidgetSize
-    let onAddHobby: () -> Void
+    let onAddSkill: () -> Void
     
     var body: some View {
         switch size {
@@ -17,7 +17,7 @@ struct QuickActionWidget: View {
     // MARK: - Small
     
     private var smallView: some View {
-        Button(action: onAddHobby) {
+        Button(action: onAddSkill) {
             VStack(spacing: Design.Spacing.sm) {
                 ZStack {
                     Circle()
@@ -28,7 +28,7 @@ struct QuickActionWidget: View {
                         .foregroundStyle(Design.Colors.accent)
                 }
                 
-                Text("添加爱好")
+                Text("添加技能")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textSecondary)
             }
@@ -41,7 +41,7 @@ struct QuickActionWidget: View {
     
     private var mediumView: some View {
         HStack(spacing: Design.Spacing.md) {
-            Button(action: onAddHobby) {
+            Button(action: onAddSkill) {
                 VStack(spacing: Design.Spacing.sm) {
                     ZStack {
                         Circle()
@@ -51,7 +51,7 @@ struct QuickActionWidget: View {
                             .font(.system(size: 18, weight: .medium))
                             .foregroundStyle(Design.Colors.accent)
                     }
-                    Text("添加爱好")
+                    Text("添加技能")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textSecondary)
                 }
@@ -61,7 +61,7 @@ struct QuickActionWidget: View {
             
             Divider()
             
-            Button(action: onAddHobby) {
+            Button(action: onAddSkill) {
                 VStack(spacing: Design.Spacing.sm) {
                     ZStack {
                         Circle()

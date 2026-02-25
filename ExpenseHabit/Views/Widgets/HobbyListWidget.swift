@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// 爱好列表迷你版 Widget — 卡片网格预览
-struct HobbyListWidget: View {
+/// 技能列表迷你版 Widget — 卡片网格预览
+struct SkillListWidget: View {
     let size: WidgetSize
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     @State private var currentTime = Date()
@@ -41,7 +41,7 @@ struct HobbyListWidget: View {
         VStack(spacing: Design.Spacing.sm) {
             Text("📋")
                 .font(.system(size: 20))
-            Text("\(hobbies.count) 个爱好")
+            Text("\(hobbies.count) 个技能")
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textSecondary)
         }
@@ -53,7 +53,7 @@ struct HobbyListWidget: View {
     private var mediumView: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             HStack {
-                Text("我的爱好")
+                Text("我的技能")
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textTertiary)
                 Spacer()
@@ -63,13 +63,13 @@ struct HobbyListWidget: View {
             }
             
             if hobbies.isEmpty {
-                Text("还没有添加爱好")
+                Text("还没有添加技能")
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textTertiary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ForEach(hobbies.prefix(displayCount)) { hobby in
-                    miniHobbyRow(hobby)
+                ForEach(hobbies.prefix(displayCount)) { skill in
+                    miniSkillRow(skill)
                 }
                 
                 if hobbies.count > displayCount {
@@ -87,7 +87,7 @@ struct HobbyListWidget: View {
     private var largeView: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             HStack {
-                Text("我的爱好")
+                Text("我的技能")
                     .font(Design.Fonts.cardTitle(size: 14))
                     .foregroundStyle(Design.Colors.textPrimary)
                 Spacer()
@@ -100,15 +100,15 @@ struct HobbyListWidget: View {
                 VStack(spacing: Design.Spacing.sm) {
                     Text("📦")
                         .font(.system(size: 32))
-                    Text("还没有添加爱好")
+                    Text("还没有添加技能")
                         .font(Design.Fonts.body())
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Design.Spacing.sm) {
-                    ForEach(hobbies.prefix(displayCount)) { hobby in
-                        miniHobbyCard(hobby)
+                    ForEach(hobbies.prefix(displayCount)) { skill in
+                        miniSkillCard(skill)
                     }
                 }
                 
@@ -124,48 +124,48 @@ struct HobbyListWidget: View {
     
     // MARK: - Mini Components
     
-    private func miniHobbyRow(_ hobby: Hobby) -> some View {
+    private func miniSkillRow(_ skill: Hobby) -> some View {
         HStack(spacing: Design.Spacing.sm) {
-            if hobby.isSessionActive {
+            if skill.isSessionActive {
                 Circle()
                     .fill(Design.Colors.positive)
                     .frame(width: 6, height: 6)
             }
-            AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18,
-                              isAnimating: hobby.isSessionActive && !hobby.isPaused)
-            Text(hobby.title)
+            AnimatedEmojiView(emoji: skill.displayEmoji, size: 18,
+                              isAnimating: skill.isSessionActive && !skill.isPaused)
+            Text(skill.title)
                 .font(Design.Fonts.body(size: 13))
                 .foregroundStyle(Design.Colors.textPrimary)
                 .lineLimit(1)
             Spacer()
-            Text(cphString(hobby))
+            Text(cphString(skill))
                 .font(Design.Fonts.label(size: 11))
                 .foregroundStyle(Design.Colors.textSecondary)
                 .monospacedDigit()
         }
     }
     
-    private func miniHobbyCard(_ hobby: Hobby) -> some View {
+    private func miniSkillCard(_ skill: Hobby) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 16,
-                                  isAnimating: hobby.isSessionActive && !hobby.isPaused)
-                Text(hobby.title)
+                AnimatedEmojiView(emoji: skill.displayEmoji, size: 16,
+                                  isAnimating: skill.isSessionActive && !skill.isPaused)
+                Text(skill.title)
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .lineLimit(1)
                 Spacer()
-                if hobby.isSessionActive {
+                if skill.isSessionActive {
                     Circle()
                         .fill(Design.Colors.positive)
                         .frame(width: 5, height: 5)
                 }
             }
-            Text(cphString(hobby))
+            Text(cphString(skill))
                 .font(Design.Fonts.delta(size: 13))
                 .foregroundStyle(Design.Colors.textPrimary)
                 .monospacedDigit()
-            WeightIndicator(valueIndex: hobby.valueIndex, dotSize: 3)
+            WeightIndicator(valueIndex: skill.valueIndex, dotSize: 3)
         }
         .padding(Design.Spacing.sm)
         .background(Design.Colors.background)
@@ -174,8 +174,8 @@ struct HobbyListWidget: View {
     
     // MARK: - Helpers
     
-    private func cphString(_ hobby: Hobby) -> String {
-        let cph = hobby.realtimeCPH(at: currentTime)
+    private func cphString(_ skill: Hobby) -> String {
+        let cph = skill.realtimeCPH(at: currentTime)
         return cph.isInfinite ? "—" : "¥\(String(format: "%.0f", cph))/h"
     }
     

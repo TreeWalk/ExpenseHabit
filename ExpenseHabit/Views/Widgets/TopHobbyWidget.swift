@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// 效率排行 Widget — CPH 最优的爱好排名
-struct TopHobbyWidget: View {
+/// 效率排行 Widget — CPH 最优的技能排名
+struct TopSkillWidget: View {
     let size: WidgetSize
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     
@@ -68,24 +68,24 @@ struct TopHobbyWidget: View {
             }
             
             if sortedHobbies.isEmpty {
-                Text("添加爱好后显示排行")
+                Text("添加技能后显示排行")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ForEach(Array(sortedHobbies.prefix(displayCount).enumerated()), id: \.element.id) { index, hobby in
+                ForEach(Array(sortedHobbies.prefix(displayCount).enumerated()), id: \.element.id) { index, skill in
                     HStack(spacing: Design.Spacing.sm) {
                         Text(rankIcon(index))
                             .font(.system(size: 12))
-                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 16,
-                                          isAnimating: hobby.isSessionActive && !hobby.isPaused)
-                            .activeEmojiBreathe(hobby.isSessionActive)
-                        Text(hobby.title)
+                        AnimatedEmojiView(emoji: skill.displayEmoji, size: 16,
+                                          isAnimating: skill.isSessionActive && !skill.isPaused)
+                            .activeEmojiBreathe(skill.isSessionActive)
+                        Text(skill.title)
                             .font(Design.Fonts.body(size: 13))
                             .foregroundStyle(Design.Colors.textPrimary)
                             .lineLimit(1)
                         Spacer()
-                        Text("¥\(String(format: "%.0f", hobby.cph))/h")
+                        Text("¥\(String(format: "%.0f", skill.cph))/h")
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textSecondary)
                             .monospacedDigit()
@@ -116,13 +116,13 @@ struct TopHobbyWidget: View {
                 VStack(spacing: Design.Spacing.sm) {
                     Text("🏆")
                         .font(.system(size: 32))
-                    Text("添加爱好后显示排行")
+                    Text("添加技能后显示排行")
                         .font(Design.Fonts.body())
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ForEach(Array(sortedHobbies.prefix(displayCount).enumerated()), id: \.element.id) { index, hobby in
+                ForEach(Array(sortedHobbies.prefix(displayCount).enumerated()), id: \.element.id) { index, skill in
                     HStack(spacing: Design.Spacing.sm) {
                         Text(rankIcon(index))
                             .font(.system(size: 14))
@@ -130,22 +130,22 @@ struct TopHobbyWidget: View {
                         
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 4) {
-                                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 16,
-                                                  isAnimating: hobby.isSessionActive && !hobby.isPaused)
-                                    .activeEmojiBreathe(hobby.isSessionActive)
-                                Text(hobby.title)
+                                AnimatedEmojiView(emoji: skill.displayEmoji, size: 16,
+                                                  isAnimating: skill.isSessionActive && !skill.isPaused)
+                                    .activeEmojiBreathe(skill.isSessionActive)
+                                Text(skill.title)
                                     .font(Design.Fonts.body(size: 13))
                                     .foregroundStyle(Design.Colors.textPrimary)
                                     .lineLimit(1)
                             }
-                            Text("\(String(format: "%.1f", hobby.totalHours))h · \(hobby.achievementTier.icon)\(hobby.achievementTier.localizedName)")
+                            Text("\(String(format: "%.1f", skill.totalHours))h · \(skill.achievementTier.icon)\(skill.achievementTier.localizedName)")
                                 .font(Design.Fonts.label(size: 10))
                                 .foregroundStyle(Design.Colors.textTertiary)
                         }
                         
                         Spacer()
                         
-                        Text("¥\(String(format: "%.0f", hobby.cph))/h")
+                        Text("¥\(String(format: "%.0f", skill.cph))/h")
                             .font(Design.Fonts.delta(size: 14))
                             .foregroundStyle(index == 0 ? Design.Colors.positive : Design.Colors.textSecondary)
                             .monospacedDigit()

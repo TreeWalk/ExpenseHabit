@@ -8,10 +8,10 @@ final class Hobby {
     var valueIndex: Int // 1...10
     var createdAt: Date
     
-    @Relationship(deleteRule: .cascade, inverse: \HardAsset.hobby)
+    @Relationship(deleteRule: .cascade, inverse: \HardAsset.skill)
     var hardAssets: [HardAsset] = []
     
-    @Relationship(deleteRule: .cascade, inverse: \SoftAsset.hobby)
+    @Relationship(deleteRule: .cascade, inverse: \SoftAsset.skill)
     var softAssets: [SoftAsset] = []
     
     @Relationship(deleteRule: .cascade)
@@ -131,7 +131,7 @@ final class Hobby {
         let duration = sessionElapsed(at: Date())
         let sessionTitle = title ?? String(localized: "计时练习", bundle: AppLocale.bundle)
         let newSoftAsset = SoftAsset(title: sessionTitle, duration: duration, date: Date())
-        newSoftAsset.hobby = self
+        newSoftAsset.skill = self
         softAssets.append(newSoftAsset)
         
         isSessionActive = false
@@ -145,7 +145,7 @@ final class Hobby {
         let validScore = min(max(score, 1), 10)
         self.valueIndex = validScore
         let log = EnjoymentLog(date: Date(), score: validScore, note: note)
-        log.hobby = self
+        log.skill = self
         enjoymentHistory.append(log)
     }
 }

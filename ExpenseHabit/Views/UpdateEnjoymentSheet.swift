@@ -1,15 +1,15 @@
 import SwiftUI
 
 struct UpdateEnjoymentSheet: View {
-    let hobby: Hobby
+    let skill: Hobby
     @Environment(\.dismiss) private var dismiss
     
     @State private var score: Double
     @State private var note: String = ""
     
-    init(hobby: Hobby) {
-        self.hobby = hobby
-        _score = State(initialValue: Double(hobby.valueIndex))
+    init(skill: Hobby) {
+        self.skill = skill
+        _score = State(initialValue: Double(skill.valueIndex))
     }
     
     var body: some View {
@@ -65,7 +65,7 @@ struct UpdateEnjoymentSheet: View {
     }
     
     private func save() {
-        hobby.updateEnjoyment(score: Int(score), note: note.trimmingCharacters(in: .whitespaces).isEmpty ? nil : note)
+        skill.updateEnjoyment(score: Int(score), note: note.trimmingCharacters(in: .whitespaces).isEmpty ? nil : note)
         dismiss()
     }
 }

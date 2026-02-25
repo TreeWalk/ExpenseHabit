@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// 爱好列表 — Bento Grid 布局 + 预算红绿灯
-struct HobbyListView: View {
+/// 技能列表 — Bento Grid 布局 + 预算红绿灯
+struct SkillListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     @Query private var budgetList: [BudgetSettings]
@@ -10,7 +10,7 @@ struct HobbyListView: View {
     @State private var showingAddSheet = false
     @State private var currentTime = Date()
     @State private var timer: Timer?
-    @State private var hobbyToDelete: Hobby?
+    @State private var skillToDelete: Hobby?
     
     private var budget: BudgetSettings? {
         budgetList.first
@@ -39,16 +39,16 @@ struct HobbyListView: View {
                         }
                         
                         LazyVGrid(columns: columns, spacing: Design.Spacing.sm) {
-                            ForEach(hobbies) { hobby in
-                                NavigationLink(destination: HobbyDetailView(hobby: hobby)) {
-                                    HobbyCard(hobby: hobby, currentTime: currentTime)
+                            ForEach(hobbies) { skill in
+                                NavigationLink(destination: SkillDetailView(skill: skill)) {
+                                    SkillCard(skill: skill, currentTime: currentTime)
                                 }
                                 .buttonStyle(.plain)
                                 .contextMenu {
                                     Button(role: .destructive) {
-                                        hobbyToDelete = hobby
+                                        skillToDelete = skill
                                     } label: {
-                                        Label("删除爱好", systemImage: "trash")
+                                        Label("删除技能", systemImage: "trash")
                                     }
                                 }
                             }
@@ -59,7 +59,7 @@ struct HobbyListView: View {
                 }
             }
         }
-        .navigationTitle("昂贵的爱好")
+        .navigationTitle("SkillCost")
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -79,27 +79,27 @@ struct HobbyListView: View {
             }
         }
         .sheet(isPresented: $showingAddSheet) {
-            AddHobbyView()
+            AddSkillView()
         }
         .alert("确认删除", isPresented: Binding(
-            get: { hobbyToDelete != nil },
-            set: { if !$0 { hobbyToDelete = nil } }
+            get: { skillToDelete != nil },
+            set: { if !$0 { skillToDelete = nil } }
         )) {
             Button("删除", role: .destructive) {
-                if let hobby = hobbyToDelete {
+                if let skill = skillToDelete {
                     withAnimation {
-                        modelContext.delete(hobby)
+                        modelContext.delete(skill)
                         try? modelContext.save()
                     }
                 }
-                hobbyToDelete = nil
+                skillToDelete = nil
             }
             Button("取消", role: .cancel) {
-                hobbyToDelete = nil
+                skillToDelete = nil
             }
         } message: {
-            if let hobby = hobbyToDelete {
-                Text("将永久删除「\(hobby.title)」及其所有器材和时间记录，此操作不可撤销。")
+            if let skill = skillToDelete {
+                Text("将永久删除「\(skill.title)」及其所有器材和时间记录，此操作不可撤销。")
             }
         }
         .onAppear {
@@ -155,7 +155,7 @@ struct HobbyListView: View {
             
             // 底部统计
             HStack {
-                Text("已消费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
+                Text("已花费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                 Spacer()
@@ -193,11 +193,11 @@ struct HobbyListView: View {
             AnimatedEmojiView(emoji: "✨", size: 72)
             
             VStack(spacing: Design.Spacing.sm) {
-                Text("还没有记录任何爱好")
+                Text("还没有记录任何技能")
                     .font(Design.Fonts.cardTitle(size: 20))
                     .foregroundStyle(Design.Colors.textPrimary)
                 
-                Text("点击右上角 + 添加你的第一个昂贵爱好\n开始量化你的热爱")
+                Text("点击右上角 + 添加你的第一个技能\n开始量化你的热爱")
                     .font(Design.Fonts.body())
                     .foregroundStyle(Design.Colors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -206,7 +206,7 @@ struct HobbyListView: View {
             Button(action: { showingAddSheet = true }) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus")
-                    Text("添加爱好")
+                    Text("添加技能")
                 }
                 .font(Design.Fonts.cardTitle(size: 15))
                 .foregroundStyle(Design.Colors.card)
@@ -241,17 +241,17 @@ struct HobbyListView: View {
 
 // MARK: - Hobby Card (Redesigned)
 
-struct HobbyCard: View {
-    let hobby: Hobby
+struct SkillCard: View {
+    let skill: Hobby
     let currentTime: Date
     
     private var cph: Double {
-        hobby.realtimeCPH(at: currentTime)
+        skill.realtimeCPH(at: currentTime)
     }
     
-    /// Theme color derived from hobby title
+    /// Theme color derived from skill title
     private var themeColor: Color {
-        Design.Colors.morandiColor(for: hobby.title)
+        Design.Colors.morandiColor(for: skill.title)
     }
     
     /// Very light tint for card background
@@ -263,16 +263,16 @@ struct HobbyCard: View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
             // 标题行：emoji + 名称 + 在线指示
             HStack(spacing: 6) {
-                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 20, isAnimating: hobby.isSessionActive && !hobby.isPaused)
-                    .activeEmojiBreathe(hobby.isSessionActive)
-                Text(hobby.title)
+                AnimatedEmojiView(emoji: skill.displayEmoji, size: 20, isAnimating: skill.isSessionActive && !skill.isPaused)
+                    .activeEmojiBreathe(skill.isSessionActive)
+                Text(skill.title)
                     .font(Design.Fonts.cardTitle())
                     .foregroundStyle(Design.Colors.textPrimary)
                     .lineLimit(1)
                 
                 Spacer()
                 
-                if hobby.isSessionActive {
+                if skill.isSessionActive {
                     Circle()
                         .fill(Design.Colors.positive)
                         .frame(width: 8, height: 8)
@@ -298,12 +298,12 @@ struct HobbyCard: View {
             }
             
             // 爽感指示
-            WeightIndicator(valueIndex: hobby.valueIndex, dotSize: 5)
+            WeightIndicator(valueIndex: skill.valueIndex, dotSize: 5)
             
             // 底部：等级 emoji + 图标化资产统计
             HStack(spacing: 6) {
                 // 等级 emoji 胶囊（不播动画，固定徽章）
-                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14, isAnimating: false)
+                AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 14, isAnimating: false)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 2)
                     .background(themeColor.opacity(0.2))
@@ -317,7 +317,7 @@ struct HobbyCard: View {
                         Image(systemName: "cube.fill")
                             .font(.system(size: 9))
                             .foregroundStyle(Design.Colors.textTertiary)
-                        Text("\(hobby.hardAssets.count)")
+                        Text("\(skill.hardAssets.count)")
                             .font(Design.Fonts.label(size: 11))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }
@@ -325,7 +325,7 @@ struct HobbyCard: View {
                         Image(systemName: "clock.fill")
                             .font(.system(size: 9))
                             .foregroundStyle(Design.Colors.textTertiary)
-                        Text("\(String(format: "%.1f", hobby.totalHours))h")
+                        Text("\(String(format: "%.1f", skill.totalHours))h")
                             .font(Design.Fonts.label(size: 11))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }

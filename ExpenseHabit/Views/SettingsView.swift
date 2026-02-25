@@ -120,7 +120,7 @@ struct SettingsView: View {
             
             // Remaining
             HStack {
-                Text("已消费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
+                Text("已花费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
                 Spacer()
@@ -178,7 +178,7 @@ struct SettingsView: View {
 
             Toggle(isOn: $liveActivityEnabled) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("显示进行中的爱好")
+                    Text("显示进行中的技能")
                         .font(Design.Fonts.body(size: 15))
                         .foregroundStyle(Design.Colors.textPrimary)
                     Text("关闭后，将不再显示在灵动岛和锁屏实时活动")
@@ -208,7 +208,7 @@ struct SettingsView: View {
             
             HStack(spacing: Design.Spacing.md) {
                 statItem(
-                    label: "消费额度",
+                    label: "费用额度",
                     value: "\(Int(budget.usageRatio * 100))%",
                     color: trafficLightColor
                 )
@@ -216,7 +216,7 @@ struct SettingsView: View {
                 Divider().frame(height: 40)
                 
                 statItem(
-                    label: "已消费",
+                    label: "已花费",
                     value: "¥\(String(format: "%.0f", budget.currentMonthSpent))",
                     color: Design.Colors.textPrimary
                 )
@@ -312,7 +312,7 @@ struct SettingsView: View {
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
             
-            Text("昂贵的爱好 v1.0")
+            Text("SkillCost v1.0")
                 .font(Design.Fonts.body())
                 .foregroundStyle(Design.Colors.textPrimary)
             

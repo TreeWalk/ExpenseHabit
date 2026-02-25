@@ -61,12 +61,12 @@
         }
       }
     },
-    "%lld 个爱好" : {
+    "%lld 个技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld hobbies"
+            "value" : "%lld skills"
           }
         }
       }
@@ -184,12 +184,12 @@
     "COST PER HOUR" : {
 
     },
-    "CPH 最优的爱好排名" : {
+    "CPH 最优的技能排名" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hobbies ranked by best CPH"
+            "value" : "Skills ranked by best CPH"
           }
         }
       }
@@ -217,6 +217,26 @@
     "Noto Emoji Animation by Google" : {
 
     },
+    "SkillCost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SkillCost"
+          }
+        }
+      }
+    },
+    "SkillCost v1.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SkillCost v1.0"
+          }
+        }
+      }
+    },
     "中" : {
       "localizations" : {
         "en" : {
@@ -237,12 +257,12 @@
         }
       }
     },
-    "从爱好详情页开始计时" : {
+    "从技能详情页开始计时" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start a session from the hobby detail page"
+            "value" : "Start a session from the skill detail page"
           }
         }
       }
@@ -290,12 +310,12 @@
         }
       }
     },
-    "先添加一个爱好再来使用此组件" : {
+    "先添加一个技能再来使用此组件" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a hobby first to use this widget"
+            "value" : "Add a skill first to use this widget"
           }
         }
       }
@@ -351,7 +371,7 @@
     "删除" : {
 
     },
-    "删除爱好" : {
+    "删除技能" : {
 
     },
     "剩余" : {
@@ -391,12 +411,12 @@
     "动画表情演示" : {
 
     },
-    "单个爱好的实时 CPH" : {
+    "单个技能的实时 CPH" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Real-time CPH for a single hobby"
+            "value" : "Real-time CPH for a single skill"
           }
         }
       }
@@ -533,12 +553,12 @@
         }
       }
     },
-    "展示单个爱好的完整信息" : {
+    "展示单个技能的完整信息" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Full details for a single hobby"
+            "value" : "Full details for a single skill"
           }
         }
       }
@@ -573,22 +593,22 @@
         }
       }
     },
-    "已消费" : {
+    "已花费" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spent"
+            "value" : "Cost"
           }
         }
       }
     },
-    "已消费 ¥%@" : {
+    "已花费 ¥%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spent ¥%@"
+            "value" : "Cost ¥%@"
           }
         }
       }
@@ -647,12 +667,12 @@
         }
       }
     },
-    "当前正在计时的爱好" : {
+    "当前正在计时的技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Currently active hobby sessions"
+            "value" : "Currently active skill sessions"
           }
         }
       }
@@ -689,42 +709,12 @@
         }
       }
     },
-    "快速添加爱好或开始计时" : {
+    "快速添加技能或开始计时" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quickly add a hobby or start a session"
-          }
-        }
-      }
-    },
-    "总投入 ¥%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total ¥%@"
-          }
-        }
-      }
-    },
-    "总投资" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total Investment"
-          }
-        }
-      }
-    },
-    "总投资 / 总时长 / 平均 CPH" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total investment / Hours / Average CPH"
+            "value" : "Quickly add a skill or start a session"
           }
         }
       }
@@ -749,15 +739,105 @@
         }
       }
     },
-    "总金额" : {
-
-    },
-    "我的爱好" : {
+    "总花费 ¥%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My Hobbies"
+            "value" : "Total ¥%@"
+          }
+        }
+      }
+    },
+    "总费用" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total Cost"
+          }
+        }
+      }
+    },
+    "总费用 / 总时长 / 平均 CPH" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total cost / Hours / Average CPH"
+          }
+        }
+      }
+    },
+    "总金额" : {
+
+    },
+    "我的技能" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Skills"
+          }
+        }
+      }
+    },
+    "技能" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skills"
+          }
+        }
+      }
+    },
+    "技能 CPH" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill CPH"
+          }
+        }
+      }
+    },
+    "技能列表" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill List"
+          }
+        }
+      }
+    },
+    "技能列表快速预览" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick preview of all skills"
+          }
+        }
+      }
+    },
+    "技能名称" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill Name"
+          }
+        }
+      }
+    },
+    "技能详情" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill Detail"
           }
         }
       }
@@ -778,7 +858,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Top Hobbies"
+            "value" : "Top Skills"
           }
         }
       }
@@ -809,27 +889,7 @@
     "时间记录" : {
 
     },
-    "昂贵的爱好" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expensive Hobbies"
-          }
-        }
-      }
-    },
-    "昂贵的爱好 v1.0" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expensive Hobbies v1.0"
-          }
-        }
-      }
-    },
-    "显示进行中的爱好" : {
+    "显示进行中的技能" : {
 
     },
     "暂停 (Pause)" : {
@@ -1048,16 +1108,6 @@
         }
       }
     },
-    "消费额度" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usage"
-          }
-        }
-      }
-    },
     "添加" : {
       "localizations" : {
         "en" : {
@@ -1068,12 +1118,12 @@
         }
       }
     },
-    "添加你的第一个爱好\n开始构建热爱资产组合" : {
+    "添加你的第一个技能\n开始构建热爱资产组合" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add your first hobby\nStart building your passion portfolio"
+            "value" : "Add your first skill\nStart building your passion portfolio"
           }
         }
       }
@@ -1108,32 +1158,32 @@
         }
       }
     },
-    "添加爱好" : {
+    "添加技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Hobby"
+            "value" : "Add Skill"
           }
         }
       }
     },
-    "添加爱好后显示" : {
+    "添加技能后显示" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a hobby to show data"
+            "value" : "Add a skill to show data"
           }
         }
       }
     },
-    "添加爱好后显示排行" : {
+    "添加技能后显示排行" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add hobbies to show rankings"
+            "value" : "Add skills to show rankings"
           }
         }
       }
@@ -1171,12 +1221,16 @@
     "灵动岛显示" : {
 
     },
-    "点击右上角 + 添加你的第一个昂贵爱好\n开始量化你的热爱" : {
+    "点击右上角 + 添加你的第一个技能\n开始量化你的热爱" : {
+
+    },
+    "点击右上角 + 添加你的第一个昂贵技能\n开始量化你的热爱" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap + to add your first expensive hobby\nStart quantifying your passion"
+            "value" : "Tap + to add your first skill\nStart quantifying your passion"
           }
         }
       }
@@ -1189,66 +1243,6 @@
     },
     "点击输入任意 emoji…" : {
 
-    },
-    "爱好" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hobbies"
-          }
-        }
-      }
-    },
-    "爱好 CPH" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hobby CPH"
-          }
-        }
-      }
-    },
-    "爱好列表" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hobby List"
-          }
-        }
-      }
-    },
-    "爱好列表快速预览" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quick preview of all hobbies"
-          }
-        }
-      }
-    },
-    "爱好名称" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hobby Name"
-          }
-        }
-      }
-    },
-    "爱好详情" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hobby Detail"
-          }
-        }
-      }
     },
     "爽" : {
       "localizations" : {
@@ -1350,7 +1344,7 @@
     "继续 (Resume)" : {
 
     },
-    "编辑爱好" : {
+    "编辑技能" : {
 
     },
     "自定义你的首页" : {
@@ -1413,7 +1407,7 @@
         }
       }
     },
-    "该爱好还没有开始计时或上传过耗时" : {
+    "该技能还没有开始计时或上传过耗时" : {
 
     },
     "语言" : {
@@ -1426,12 +1420,12 @@
         }
       }
     },
-    "请选择一个爱好" : {
+    "请选择一个技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please select a hobby"
+            "value" : "Please select a skill"
           }
         }
       }
@@ -1463,6 +1457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cost"
+          }
+        }
+      }
+    },
+    "费用额度" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage"
           }
         }
       }
@@ -1531,32 +1535,32 @@
         }
       }
     },
-    "还没有添加爱好" : {
+    "还没有添加技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hobbies added yet"
+            "value" : "No skills added yet"
           }
         }
       }
     },
-    "还没有记录任何爱好" : {
+    "还没有记录任何技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Hobbies Recorded"
+            "value" : "No Skills Recorded"
           }
         }
       }
     },
-    "选择爱好" : {
+    "选择技能" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select Hobby"
+            "value" : "Select Skill"
           }
         }
       }

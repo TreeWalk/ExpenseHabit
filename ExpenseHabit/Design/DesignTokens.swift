@@ -40,7 +40,7 @@ enum Design {
         static let dotInactive = Color(red: 220/255, green: 216/255, blue: 208/255)
         
         // MARK: Morandi Theme Palette
-        /// Soft muted background tints for hobby cards
+        /// Soft muted background tints for skill cards
         static let morandiPalette: [Color] = [
             Color(red: 192/255, green: 210/255, blue: 195/255), // 淡苔绿
             Color(red: 183/255, green: 200/255, blue: 216/255), // 雾蓝
@@ -52,7 +52,7 @@ enum Design {
             Color(red: 195/255, green: 208/255, blue: 185/255), // 豆绿
         ]
         
-        /// Deterministically pick a Morandi color based on hobby title
+        /// Deterministically pick a Morandi color based on skill title
         static func morandiColor(for title: String) -> Color {
             let hash = abs(title.hashValue)
             return morandiPalette[hash % morandiPalette.count]

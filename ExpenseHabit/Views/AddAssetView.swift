@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// 添加爱好的极简表单
-struct AddHobbyView: View {
+/// 添加技能的极简表单
+struct AddSkillView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \WidgetConfig.position) private var widgets: [WidgetConfig]
@@ -55,7 +55,7 @@ struct AddHobbyView: View {
                         
                         // 名称
                         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                            fieldLabel("爱好名称")
+                            fieldLabel("技能名称")
                             TextField("例如：摄影、吉他、滑雪", text: $title)
                                 .textFieldStyle(.plain)
                                 .font(Design.Fonts.body(size: 17))
@@ -91,7 +91,7 @@ struct AddHobbyView: View {
                     .padding(Design.Spacing.md)
                 }
             }
-            .navigationTitle("添加爱好")
+            .navigationTitle("添加技能")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -117,9 +117,9 @@ struct AddHobbyView: View {
     }
     
     private func save() {
-        let hobby = Hobby(title: title.trimmingCharacters(in: .whitespaces), emoji: emoji, valueIndex: Int(valueIndex))
+        let skill = Hobby(title: title.trimmingCharacters(in: .whitespaces), emoji: emoji, valueIndex: Int(valueIndex))
         // Hobby init already logs the initial expectation
-        modelContext.insert(hobby)
+        modelContext.insert(skill)
 
         // If the home is empty, bootstrap default widgets so users can see cards right away.
         if widgets.isEmpty {

@@ -7,7 +7,7 @@ final class HardAsset {
     var cost: Double
     var purchaseDate: Date
     
-    var hobby: Hobby?
+    var skill: Hobby?
     
     init(name: String, cost: Double, purchaseDate: Date = Date()) {
         self.name = name

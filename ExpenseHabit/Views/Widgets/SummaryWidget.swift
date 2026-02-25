@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// 组合概览 Widget — 总投资 / 总时长 / 平均 CPH
+/// 组合概览 Widget — 总费用 / 总时长 / 平均 CPH
 struct SummaryWidget: View {
     let size: WidgetSize
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
@@ -42,7 +42,7 @@ struct SummaryWidget: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text("总投资")
+            Text("总费用")
                 .font(Design.Fonts.label(size: 10))
                 .foregroundStyle(Design.Colors.textTertiary)
         }
@@ -53,7 +53,7 @@ struct SummaryWidget: View {
     
     private var mediumView: some View {
         HStack(spacing: 0) {
-            summaryCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+            summaryCell(label: "总费用", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
             summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
             summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
             summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
@@ -67,7 +67,7 @@ struct SummaryWidget: View {
         VStack(spacing: Design.Spacing.md) {
             // Summary row
             HStack(spacing: 0) {
-                summaryCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+                summaryCell(label: "总费用", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
                 summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
                 summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
                 summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
@@ -81,16 +81,16 @@ struct SummaryWidget: View {
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                 
-                ForEach(Array(sortedHobbies.prefix(4).enumerated()), id: \.element.id) { index, hobby in
+                ForEach(Array(sortedHobbies.prefix(4).enumerated()), id: \.element.id) { index, skill in
                     HStack(spacing: Design.Spacing.sm) {
                         Text(rankIcon(index))
                             .font(.system(size: 12))
-                        Text(hobby.title)
+                        Text(skill.title)
                             .font(Design.Fonts.body(size: 13))
                             .foregroundStyle(Design.Colors.textPrimary)
                             .lineLimit(1)
                         Spacer()
-                        Text(hobby.cph.isInfinite ? "—" : "¥\(String(format: "%.0f", hobby.cph))/h")
+                        Text(skill.cph.isInfinite ? "—" : "¥\(String(format: "%.0f", skill.cph))/h")
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textSecondary)
                             .monospacedDigit()

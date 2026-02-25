@@ -7,7 +7,7 @@ final class SoftAsset {
     var duration: TimeInterval // Seconds
     var date: Date
     
-    var hobby: Hobby?
+    var skill: Hobby?
     
     init(title: String, duration: TimeInterval, date: Date = Date()) {
         self.title = title

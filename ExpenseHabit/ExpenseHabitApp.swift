@@ -25,6 +25,21 @@ enum AppLocale {
 @main
 struct ExpenseHabitApp: App {
     @AppStorage("appLanguage") private var appLanguage: String = ""
+    private let sharedModelContainer: ModelContainer = {
+        do {
+            return try ModelContainer(
+                for: Hobby.self,
+                HardAsset.self,
+                SoftAsset.self,
+                EnjoymentLog.self,
+                BudgetSettings.self,
+                WidgetConfig.self,
+                migrationPlan: ExpenseHabitMigrationPlan.self
+            )
+        } catch {
+            fatalError("Failed to create SwiftData container: \(error)")
+        }
+    }()
     
     var body: some Scene {
         WindowGroup {
@@ -35,7 +50,7 @@ struct ExpenseHabitApp: App {
                     LiveActivityManager.shared.cleanupStaleActivities()
                 }
         }
-        .modelContainer(for: [Hobby.self, HardAsset.self, SoftAsset.self, BudgetSettings.self, WidgetConfig.self])
+        .modelContainer(sharedModelContainer)
     }
 }
 
@@ -54,10 +69,10 @@ struct MainTabView: View {
             }
             
             NavigationStack {
-                HobbyListView()
+                SkillListView()
             }
             .tabItem {
-                Label("爱好", systemImage: "heart.fill")
+                Label("技能", systemImage: "heart.fill")
             }
             
             NavigationStack {

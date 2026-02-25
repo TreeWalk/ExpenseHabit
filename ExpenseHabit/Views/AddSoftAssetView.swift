@@ -3,7 +3,7 @@ import SwiftData
 
 /// 手动补录时长（软资产）的表单
 struct AddSoftAssetView: View {
-    @Bindable var hobby: Hobby
+    @Bindable var skill: Hobby
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     
@@ -28,12 +28,12 @@ struct AddSoftAssetView: View {
                 
                 ScrollView {
                     VStack(spacing: Design.Spacing.lg) {
-                        // 所属爱好
+                        // 所属技能
                         HStack(spacing: Design.Spacing.sm) {
                             Image(systemName: "heart.fill")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Design.Colors.accent)
-                            Text("添加至「\(hobby.title)」")
+                            Text("添加至「\(skill.title)」")
                                 .font(Design.Fonts.label(size: 13))
                                 .foregroundStyle(Design.Colors.textSecondary)
                         }
@@ -62,7 +62,7 @@ struct AddSoftAssetView: View {
                         }
                         
                         // CPH 变化预估
-                        if totalDuration > 0 && hobby.totalCost > 0 {
+                        if totalDuration > 0 && skill.totalCost > 0 {
                             cphPreview
                         }
                         
@@ -101,10 +101,10 @@ struct AddSoftAssetView: View {
     // MARK: - Components
     
     private var cphPreview: some View {
-        let newTotalSeconds = hobby.totalSeconds + totalDuration
+        let newTotalSeconds = skill.totalSeconds + totalDuration
         let newHours = newTotalSeconds / 3600.0
-        let newCPH = newHours > 0 ? hobby.totalCost / newHours : 0
-        let currentCPH = hobby.cph
+        let newCPH = newHours > 0 ? skill.totalCost / newHours : 0
+        let currentCPH = skill.cph
         let drop = currentCPH.isInfinite ? 0 : max(0, currentCPH - newCPH)
         
         return HStack(spacing: Design.Spacing.sm) {
@@ -146,11 +146,11 @@ struct AddSoftAssetView: View {
             title: title.trimmingCharacters(in: .whitespaces),
             duration: totalDuration
         )
-        asset.hobby = hobby
-        hobby.softAssets.append(asset)
+        asset.skill = skill
+        skill.softAssets.append(asset)
         
         // Update enjoyment
-        hobby.updateEnjoyment(score: Int(enjoymentScore), note: "Manual Entry: \(title)")
+        skill.updateEnjoyment(score: Int(enjoymentScore), note: "Manual Entry: \(title)")
         
         HapticManager.sessionEnd(crossedThreshold: false)
         dismiss()

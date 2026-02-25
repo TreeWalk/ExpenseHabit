@@ -49,7 +49,7 @@ struct PortfolioView: View {
                         portfolioSummary
                         
                         // 去表格化列表
-                        hobbyList
+                        skillList
                     }
                     .padding(Design.Spacing.md)
                 }
@@ -63,7 +63,7 @@ struct PortfolioView: View {
     private var emptyPortfolio: some View {
         VStack(spacing: Design.Spacing.lg) {
             AnimatedEmojiView(emoji: "🎯", size: 72)
-            Text("添加你的第一个爱好\n开始构建热爱资产组合")
+            Text("添加你的第一个技能\n开始构建热爱资产组合")
                 .font(Design.Fonts.body())
                 .foregroundStyle(Design.Colors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -234,7 +234,7 @@ struct PortfolioView: View {
             
             // 三个次要指标
             HStack(spacing: Design.Spacing.sm) {
-                statCell(label: "总投资", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+                statCell(label: "总费用", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
                 statCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
                 statCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
             }
@@ -318,16 +318,16 @@ struct PortfolioView: View {
     
     // MARK: - Hobby List (去表格化)
     
-    private var hobbyList: some View {
+    private var skillList: some View {
         VStack(spacing: Design.Spacing.sm) {
-            ForEach(sortedHobbies) { hobby in
-                hobbyRow(hobby)
+            ForEach(sortedHobbies) { skill in
+                skillRow(skill)
             }
         }
     }
     
-    /// 单行爱好卡片 — 去表格化设计
-    private func hobbyRow(_ hobby: Hobby) -> some View {
+    /// 单行技能卡片 — 去表格化设计
+    private func skillRow(_ skill: Hobby) -> some View {
         // 暖奶白色行背景 — 跟页面背景同色系但略浅
         let rowBg = Color(red: 247/255, green: 244/255, blue: 236/255)
         
@@ -335,15 +335,15 @@ struct PortfolioView: View {
             // 左侧：Emoji + 名称 + 等级
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18,
-                                      isAnimating: hobby.isSessionActive && !hobby.isPaused)
+                    AnimatedEmojiView(emoji: skill.displayEmoji, size: 18,
+                                      isAnimating: skill.isSessionActive && !skill.isPaused)
                     
-                    Text(hobby.title)
+                    Text(skill.title)
                         .font(Design.Fonts.cardTitle(size: 15))
                         .foregroundStyle(Design.Colors.textPrimary)
                         .lineLimit(1)
                     
-                    if hobby.isSessionActive {
+                    if skill.isSessionActive {
                         Circle()
                             .fill(Design.Colors.positive)
                             .frame(width: 6, height: 6)
@@ -353,8 +353,8 @@ struct PortfolioView: View {
                 
                 // 等级 + 时长
                 HStack(spacing: 6) {
-                    AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 12, isAnimating: false)
-                    Text("\(String(format: "%.1f", hobby.totalHours))h")
+                    AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 12, isAnimating: false)
+                    Text("\(String(format: "%.1f", skill.totalHours))h")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
@@ -370,7 +370,7 @@ struct PortfolioView: View {
                         .font(Design.Fonts.label(size: 10))
                         .foregroundStyle(Design.Colors.textSecondary)
                         .padding(.top, 2)
-                    Text(hobby.cph.isInfinite ? "—" : String(format: "%.0f", hobby.cph))
+                    Text(skill.cph.isInfinite ? "—" : String(format: "%.0f", skill.cph))
                         .font(Design.Fonts.statNumber(size: 16))
                         .foregroundStyle(Design.Colors.textPrimary)
                         .monospacedDigit()
@@ -385,7 +385,7 @@ struct PortfolioView: View {
                     Text("爽")
                         .font(.system(size: 9, weight: .medium, design: .rounded))
                         .foregroundStyle(Design.Colors.textTertiary)
-                    WeightIndicator(valueIndex: hobby.valueIndex, dotSize: 4)
+                    WeightIndicator(valueIndex: skill.valueIndex, dotSize: 4)
                 }
             }
         }

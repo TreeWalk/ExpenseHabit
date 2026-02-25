@@ -5,50 +5,50 @@ import SwiftData
 
 enum WidgetType: String, CaseIterable, Codable {
     case budgetStatus = "budget_status"
-    case hobbyCPH = "hobby_cph"
+    case skillCPH = "skill_cph"
     case portfolioSummary = "portfolio_summary"
     case activeSession = "active_session"
-    case hobbyList = "hobby_list"
+    case skillList = "skill_list"
     case quickAction = "quick_action"
-    case topHobby = "top_hobby"
-    case hobbyDetail = "hobby_detail"
+    case topSkill = "top_skill"
+    case skillDetail = "skill_detail"
     
     var displayName: String {
         switch self {
         case .budgetStatus: return String(localized: "预算状态", bundle: AppLocale.bundle)
-        case .hobbyCPH: return String(localized: "爱好 CPH", bundle: AppLocale.bundle)
+        case .skillCPH: return String(localized: "技能 CPH", bundle: AppLocale.bundle)
         case .portfolioSummary: return String(localized: "组合概览", bundle: AppLocale.bundle)
         case .activeSession: return String(localized: "活跃计时", bundle: AppLocale.bundle)
-        case .hobbyList: return String(localized: "爱好列表", bundle: AppLocale.bundle)
+        case .skillList: return String(localized: "技能列表", bundle: AppLocale.bundle)
         case .quickAction: return String(localized: "快捷操作", bundle: AppLocale.bundle)
-        case .topHobby: return String(localized: "效率排行", bundle: AppLocale.bundle)
-        case .hobbyDetail: return String(localized: "爱好详情", bundle: AppLocale.bundle)
+        case .topSkill: return String(localized: "效率排行", bundle: AppLocale.bundle)
+        case .skillDetail: return String(localized: "技能详情", bundle: AppLocale.bundle)
         }
     }
     
     var icon: String {
         switch self {
         case .budgetStatus: return "🚦"
-        case .hobbyCPH: return "💰"
+        case .skillCPH: return "💰"
         case .portfolioSummary: return "📊"
         case .activeSession: return "⏱"
-        case .hobbyList: return "📋"
+        case .skillList: return "📋"
         case .quickAction: return "⚡️"
-        case .topHobby: return "🏆"
-        case .hobbyDetail: return "🎯"
+        case .topSkill: return "🏆"
+        case .skillDetail: return "🎯"
         }
     }
     
     var description: String {
         switch self {
         case .budgetStatus: return String(localized: "月度预算红绿灯与余额", bundle: AppLocale.bundle)
-        case .hobbyCPH: return String(localized: "单个爱好的实时 CPH", bundle: AppLocale.bundle)
-        case .portfolioSummary: return String(localized: "总投资 / 总时长 / 平均 CPH", bundle: AppLocale.bundle)
-        case .activeSession: return String(localized: "当前正在计时的爱好", bundle: AppLocale.bundle)
-        case .hobbyList: return String(localized: "爱好列表快速预览", bundle: AppLocale.bundle)
-        case .quickAction: return String(localized: "快速添加爱好或开始计时", bundle: AppLocale.bundle)
-        case .topHobby: return String(localized: "CPH 最优的爱好排名", bundle: AppLocale.bundle)
-        case .hobbyDetail: return String(localized: "展示单个爱好的完整信息", bundle: AppLocale.bundle)
+        case .skillCPH: return String(localized: "单个技能的实时 CPH", bundle: AppLocale.bundle)
+        case .portfolioSummary: return String(localized: "总费用 / 总时长 / 平均 CPH", bundle: AppLocale.bundle)
+        case .activeSession: return String(localized: "当前正在计时的技能", bundle: AppLocale.bundle)
+        case .skillList: return String(localized: "技能列表快速预览", bundle: AppLocale.bundle)
+        case .quickAction: return String(localized: "快速添加技能或开始计时", bundle: AppLocale.bundle)
+        case .topSkill: return String(localized: "CPH 最优的技能排名", bundle: AppLocale.bundle)
+        case .skillDetail: return String(localized: "展示单个技能的完整信息", bundle: AppLocale.bundle)
         }
     }
     
@@ -56,20 +56,20 @@ enum WidgetType: String, CaseIterable, Codable {
     var supportedSizes: [WidgetSize] {
         switch self {
         case .budgetStatus: return [.small, .medium, .large]
-        case .hobbyCPH: return [.small, .medium]
+        case .skillCPH: return [.small, .medium]
         case .portfolioSummary: return [.small, .medium, .large]
         case .activeSession: return [.small, .medium]
-        case .hobbyList: return [.medium, .large]
+        case .skillList: return [.medium, .large]
         case .quickAction: return [.small, .medium]
-        case .topHobby: return [.medium, .large]
-        case .hobbyDetail: return [.small, .medium, .large]
+        case .topSkill: return [.medium, .large]
+        case .skillDetail: return [.small, .medium, .large]
         }
     }
     
-    /// Whether this widget type requires binding to a specific hobby
-    var needsHobbyBinding: Bool {
+    /// Whether this widget type requires binding to a specific skill
+    var needsSkillBinding: Bool {
         switch self {
-        case .hobbyDetail, .hobbyCPH: return true
+        case .skillDetail, .skillCPH: return true
         default: return false
         }
     }
@@ -117,15 +117,15 @@ final class WidgetConfig {
     var position: Int
     var isVisible: Bool
     
-    /// For hobbyCPH widget — which hobby to display (by title)
-    var boundHobbyTitle: String?
+    /// For skillCPH widget — which skill to display (by title)
+    var boundSkillTitle: String?
     
-    init(type: WidgetType, size: WidgetSize, position: Int, boundHobbyTitle: String? = nil) {
+    init(type: WidgetType, size: WidgetSize, position: Int, boundSkillTitle: String? = nil) {
         self.widgetTypeRaw = type.rawValue
         self.sizeRaw = size.rawValue
         self.position = position
         self.isVisible = true
-        self.boundHobbyTitle = boundHobbyTitle
+        self.boundSkillTitle = boundSkillTitle
     }
     
     // MARK: - Computed
@@ -148,7 +148,7 @@ final class WidgetConfig {
             WidgetConfig(type: .portfolioSummary, size: .medium, position: 1),
             WidgetConfig(type: .activeSession, size: .small, position: 2),
             WidgetConfig(type: .quickAction, size: .small, position: 3),
-            WidgetConfig(type: .hobbyList, size: .large, position: 4),
+            WidgetConfig(type: .skillList, size: .large, position: 4),
         ]
     }
 }

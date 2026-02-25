@@ -3,7 +3,7 @@ import SwiftData
 
 /// 添加硬资产（器材）的表单
 struct AddHardAssetView: View {
-    @Bindable var hobby: Hobby
+    @Bindable var skill: Hobby
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query private var budgetList: [BudgetSettings]
@@ -53,18 +53,18 @@ struct AddHardAssetView: View {
                         } else if wouldExceedBudget {
                             warningBanner(
                                 icon: "exclamationmark.triangle.fill",
-                                title: "本次投入将超出月度额度",
+                                title: "本次费用将超出月度额度",
                                 subtitle: "剩余额度 ¥\(String(format: "%.0f", budget?.remaining ?? 0))，本次 ¥\(String(format: "%.0f", cost))",
                                 color: Color(red: 230/255, green: 180/255, blue: 60/255)
                             )
                         }
                         
-                        // 所属爱好
+                        // 所属技能
                         HStack(spacing: Design.Spacing.sm) {
                             Image(systemName: "heart.fill")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Design.Colors.accent)
-                            Text("添加至「\(hobby.title)」")
+                            Text("添加至「\(skill.title)」")
                                 .font(Design.Fonts.label(size: 13))
                                 .foregroundStyle(Design.Colors.textSecondary)
                         }
@@ -145,8 +145,8 @@ struct AddHardAssetView: View {
     // MARK: - Components
     
     private var cphPreview: some View {
-        let newTotalCost = hobby.totalCost + cost
-        let hours = hobby.totalHours
+        let newTotalCost = skill.totalCost + cost
+        let hours = skill.totalHours
         let newCPH = hours > 0 ? newTotalCost / hours : Double.infinity
         
         return HStack(spacing: Design.Spacing.sm) {
@@ -197,8 +197,8 @@ struct AddHardAssetView: View {
     
     private func save() {
         let asset = HardAsset(name: name.trimmingCharacters(in: .whitespaces), cost: cost)
-        asset.hobby = hobby
-        hobby.hardAssets.append(asset)
+        asset.skill = skill
+        skill.hardAssets.append(asset)
         
         // 扣减月度预算
         budget?.recordSpending(cost)

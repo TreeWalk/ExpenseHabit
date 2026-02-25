@@ -8,7 +8,7 @@ final class EnjoymentLog {
     var note: String? // Optional reason for change
     
     @Relationship(inverse: \Hobby.enjoymentHistory)
-    var hobby: Hobby?
+    var skill: Hobby?
     
     init(date: Date = Date(), score: Int, note: String? = nil) {
         self.date = date

@@ -6,7 +6,7 @@ struct WidgetCardView: View {
     let config: WidgetConfig
     let isEditing: Bool
     let onRemove: () -> Void
-    let onAddHobby: () -> Void
+    let onAddSkill: () -> Void
     
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -45,20 +45,20 @@ struct WidgetCardView: View {
         switch config.widgetType {
         case .budgetStatus:
             BudgetWidget(size: config.size)
-        case .hobbyCPH:
-            HobbyCPHWidget(size: config.size, boundHobbyTitle: config.boundHobbyTitle)
+        case .skillCPH:
+            SkillCPHWidget(size: config.size, boundSkillTitle: config.boundSkillTitle)
         case .portfolioSummary:
             SummaryWidget(size: config.size)
         case .activeSession:
             ActiveSessionWidget(size: config.size)
-        case .hobbyList:
-            HobbyListWidget(size: config.size)
+        case .skillList:
+            SkillListWidget(size: config.size)
         case .quickAction:
-            QuickActionWidget(size: config.size, onAddHobby: onAddHobby)
-        case .topHobby:
-            TopHobbyWidget(size: config.size)
-        case .hobbyDetail:
-            HobbyDetailWidget(size: config.size, boundHobbyTitle: config.boundHobbyTitle)
+            QuickActionWidget(size: config.size, onAddSkill: onAddSkill)
+        case .topSkill:
+            TopSkillWidget(size: config.size)
+        case .skillDetail:
+            SkillDetailWidget(size: config.size, boundSkillTitle: config.boundSkillTitle)
         }
     }
     

@@ -11,9 +11,9 @@ struct WidgetEditorView: View {
     /// 每个 widget type 当前展示的尺寸 index
     @State private var sizePageIndices: [WidgetType: Int] = [:]
     
-    /// 需要选择爱好的待添加 widget（type + size）
-    @State private var pendingHobbyWidget: (type: WidgetType, size: WidgetSize)?
-    @State private var showingHobbyPicker = false
+    /// 需要选择技能的待添加 widget（type + size）
+    @State private var pendingSkillWidget: (type: WidgetType, size: WidgetSize)?
+    @State private var showingSkillPicker = false
     
     var body: some View {
         NavigationStack {
@@ -53,8 +53,8 @@ struct WidgetEditorView: View {
                     .appleButtonStyle()
                 }
             }
-            .sheet(isPresented: $showingHobbyPicker) {
-                hobbyPickerSheet
+            .sheet(isPresented: $showingSkillPicker) {
+                skillPickerSheet
             }
         }
     }
@@ -178,20 +178,20 @@ struct WidgetEditorView: View {
         switch type {
         case .budgetStatus:
             BudgetWidget(size: size)
-        case .hobbyCPH:
-            HobbyCPHWidget(size: size, boundHobbyTitle: nil)
+        case .skillCPH:
+            SkillCPHWidget(size: size, boundSkillTitle: nil)
         case .portfolioSummary:
             SummaryWidget(size: size)
         case .activeSession:
             ActiveSessionWidget(size: size)
-        case .hobbyList:
-            HobbyListWidget(size: size)
+        case .skillList:
+            SkillListWidget(size: size)
         case .quickAction:
-            QuickActionWidget(size: size, onAddHobby: {})
-        case .topHobby:
-            TopHobbyWidget(size: size)
-        case .hobbyDetail:
-            HobbyDetailWidget(size: size, boundHobbyTitle: nil)
+            QuickActionWidget(size: size, onAddSkill: {})
+        case .topSkill:
+            TopSkillWidget(size: size)
+        case .skillDetail:
+            SkillDetailWidget(size: size, boundSkillTitle: nil)
         }
     }
     
@@ -228,18 +228,18 @@ struct WidgetEditorView: View {
     
     private func addWidget(type: WidgetType, size: WidgetSize) {
         HapticManager.buttonTapped()
-        // For widgets that need a hobby binding, show picker first
-        if type.needsHobbyBinding {
-            pendingHobbyWidget = (type: type, size: size)
-            showingHobbyPicker = true
+        // For widgets that need a skill binding, show picker first
+        if type.needsSkillBinding {
+            pendingSkillWidget = (type: type, size: size)
+            showingSkillPicker = true
         } else {
-            insertWidget(type: type, size: size, hobbyTitle: nil)
+            insertWidget(type: type, size: size, skillTitle: nil)
         }
     }
     
-    private func insertWidget(type: WidgetType, size: WidgetSize, hobbyTitle: String?) {
+    private func insertWidget(type: WidgetType, size: WidgetSize, skillTitle: String?) {
         let nextPosition = (existingWidgets.map(\.position).max() ?? -1) + 1
-        let newWidget = WidgetConfig(type: type, size: size, position: nextPosition, boundHobbyTitle: hobbyTitle)
+        let newWidget = WidgetConfig(type: type, size: size, position: nextPosition, boundSkillTitle: skillTitle)
         modelContext.insert(newWidget)
         try? modelContext.save()
         dismiss()
@@ -247,7 +247,7 @@ struct WidgetEditorView: View {
     
     // MARK: - Hobby Picker Sheet
     
-    private var hobbyPickerSheet: some View {
+    private var skillPickerSheet: some View {
         NavigationStack {
             ZStack {
                 Design.Colors.background
@@ -257,31 +257,31 @@ struct WidgetEditorView: View {
                     VStack(spacing: Design.Spacing.md) {
                         Text("🎯")
                             .font(.system(size: 48))
-                        Text("还没有添加爱好")
+                        Text("还没有添加技能")
                             .font(Design.Fonts.body())
                             .foregroundStyle(Design.Colors.textTertiary)
-                        Text("先添加一个爱好再来使用此组件")
+                        Text("先添加一个技能再来使用此组件")
                             .font(Design.Fonts.label(size: 13))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }
                 } else {
                     List {
-                        ForEach(hobbies) { hobby in
+                        ForEach(hobbies) { skill in
                             Button(action: {
-                                if let pending = pendingHobbyWidget {
-                                    insertWidget(type: pending.type, size: pending.size, hobbyTitle: hobby.title)
+                                if let pending = pendingSkillWidget {
+                                    insertWidget(type: pending.type, size: pending.size, skillTitle: skill.title)
                                 }
-                                showingHobbyPicker = false
+                                showingSkillPicker = false
                             }) {
                                 HStack(spacing: Design.Spacing.md) {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(hobby.title)
+                                        Text(skill.title)
                                             .font(Design.Fonts.cardTitle(size: 15))
                                             .foregroundStyle(Design.Colors.textPrimary)
                                         HStack(spacing: 4) {
-                                            Text(hobby.achievementTier.icon)
+                                            Text(skill.achievementTier.icon)
                                                 .font(.system(size: 11))
-                                            Text(hobby.achievementTier.localizedName)
+                                            Text(skill.achievementTier.localizedName)
                                                 .font(Design.Fonts.label(size: 11))
                                                 .foregroundStyle(Design.Colors.textTertiary)
                                         }
@@ -290,11 +290,11 @@ struct WidgetEditorView: View {
                                     Spacer()
                                     
                                     VStack(alignment: .trailing, spacing: 2) {
-                                        Text(hobby.cph.isInfinite ? "—" : "¥\(String(format: "%.1f", hobby.cph))/h")
+                                        Text(skill.cph.isInfinite ? "—" : "¥\(String(format: "%.1f", skill.cph))/h")
                                             .font(Design.Fonts.delta(size: 14))
                                             .foregroundStyle(Design.Colors.textPrimary)
                                             .monospacedDigit()
-                                        if hobby.isSessionActive {
+                                        if skill.isSessionActive {
                                             HStack(spacing: 3) {
                                                 Circle()
                                                     .fill(Design.Colors.positive)
@@ -317,13 +317,13 @@ struct WidgetEditorView: View {
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle("选择爱好")
+            .navigationTitle("选择技能")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("取消") {
-                        showingHobbyPicker = false
-                        pendingHobbyWidget = nil
+                        showingSkillPicker = false
+                        pendingSkillWidget = nil
                     }
                     .foregroundStyle(Design.Colors.textSecondary)
                 }

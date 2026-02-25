@@ -1,35 +1,35 @@
 import SwiftUI
 import SwiftData
 
-/// 爱好详情 Widget — 展示单个爱好的完整信息卡片
-struct HobbyDetailWidget: View {
+/// 技能详情 Widget — 展示单个技能的完整信息卡片
+struct SkillDetailWidget: View {
     let size: WidgetSize
-    let boundHobbyTitle: String?
+    let boundSkillTitle: String?
     
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     @State private var currentTime = Date()
     
-    private var hobby: Hobby? {
-        if let title = boundHobbyTitle {
+    private var skill: Hobby? {
+        if let title = boundSkillTitle {
             return hobbies.first(where: { $0.title == title })
         }
         return hobbies.first
     }
     
     private var shouldTick: Bool {
-        hobby?.isSessionActive == true
+        skill?.isSessionActive == true
     }
     
     var body: some View {
         Group {
-            if let hobby = hobby {
+            if let skill = skill {
                 switch size {
                 case .small:
-                    smallView(hobby)
+                    smallView(skill)
                 case .medium:
-                    mediumView(hobby)
+                    mediumView(skill)
                 case .large:
-                    largeView(hobby)
+                    largeView(skill)
                 }
             } else {
                 emptyView
@@ -42,18 +42,18 @@ struct HobbyDetailWidget: View {
     
     // MARK: - Small
     
-    private func smallView(_ hobby: Hobby) -> some View {
+    private func smallView(_ skill: Hobby) -> some View {
         VStack(spacing: Design.Spacing.sm) {
             // Title + active indicator
             HStack(spacing: 4) {
-                if hobby.isSessionActive {
+                if skill.isSessionActive {
                     Circle()
                         .fill(Design.Colors.positive)
                         .frame(width: 6, height: 6)
                 }
-                AnimatedEmojiView(emoji: hobby.displayEmoji, size: 24,
-                                  isAnimating: hobby.isSessionActive && !hobby.isPaused)
-                Text(hobby.title)
+                AnimatedEmojiView(emoji: skill.displayEmoji, size: 24,
+                                  isAnimating: skill.isSessionActive && !skill.isPaused)
+                Text(skill.title)
                     .font(Design.Fonts.cardTitle(size: 13))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .lineLimit(1)
@@ -64,7 +64,7 @@ struct HobbyDetailWidget: View {
                 Text("¥")
                     .font(Design.Fonts.label(size: 10))
                     .foregroundStyle(Design.Colors.textSecondary)
-                Text(cphString(hobby))
+                Text(cphString(skill))
                     .font(Design.Fonts.delta(size: 20))
                     .fontWeight(.bold)
                     .foregroundStyle(Design.Colors.textPrimary)
@@ -78,8 +78,8 @@ struct HobbyDetailWidget: View {
             
             // Tier badge
             HStack(spacing: 2) {
-                AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 14, isAnimating: false)
-                Text(hobby.achievementTier.localizedName)
+                AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 14, isAnimating: false)
+                Text(skill.achievementTier.localizedName)
                     .font(Design.Fonts.label(size: 9))
                     .foregroundStyle(Design.Colors.textTertiary)
             }
@@ -89,28 +89,28 @@ struct HobbyDetailWidget: View {
     
     // MARK: - Medium
     
-    private func mediumView(_ hobby: Hobby) -> some View {
+    private func mediumView(_ skill: Hobby) -> some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
             // Header
             HStack(alignment: .top, spacing: Design.Spacing.md) {
                 HStack(alignment: .top, spacing: 8) {
-                    AnimatedEmojiView(emoji: hobby.displayEmoji, size: 22,
-                                      isAnimating: hobby.isSessionActive && !hobby.isPaused)
+                    AnimatedEmojiView(emoji: skill.displayEmoji, size: 22,
+                                      isAnimating: skill.isSessionActive && !skill.isPaused)
                         .frame(width: 24, alignment: .leading)
                     
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(hobby.title)
+                        Text(skill.title)
                             .font(Design.Fonts.cardTitle(size: 15))
                             .foregroundStyle(Design.Colors.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
                         
                         HStack(spacing: 4) {
-                            AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 15, isAnimating: false)
-                            Text(hobby.achievementTier.localizedName)
+                            AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 15, isAnimating: false)
+                            Text(skill.achievementTier.localizedName)
                                 .font(Design.Fonts.label(size: 11))
                                 .foregroundStyle(Design.Colors.textTertiary)
-                            if hobby.isSessionActive {
+                            if skill.isSessionActive {
                                 HStack(spacing: 3) {
                                     Circle()
                                         .fill(Design.Colors.positive)
@@ -136,7 +136,7 @@ struct HobbyDetailWidget: View {
                         Text("¥")
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textSecondary)
-                        Text(cphString(hobby))
+                        Text(cphString(skill))
                             .font(Design.Fonts.delta(size: 22))
                             .fontWeight(.bold)
                             .foregroundStyle(Design.Colors.textPrimary)
@@ -153,13 +153,13 @@ struct HobbyDetailWidget: View {
             
             // Stats row
             HStack(spacing: 0) {
-                statCell(label: "投资", value: "¥\(String(format: "%.0f", hobby.totalCost))")
+                statCell(label: "投资", value: "¥\(String(format: "%.0f", skill.totalCost))")
                 Divider()
                     .frame(height: 28)
-                statCell(label: "时长", value: "\(String(format: "%.1f", hobby.totalHours))h")
+                statCell(label: "时长", value: "\(String(format: "%.1f", skill.totalHours))h")
                 Divider()
                     .frame(height: 28)
-                statCell(label: "爽感", value: "\(hobby.valueIndex)/10")
+                statCell(label: "爽感", value: "\(skill.valueIndex)/10")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -167,18 +167,18 @@ struct HobbyDetailWidget: View {
     
     // MARK: - Large
     
-    private func largeView(_ hobby: Hobby) -> some View {
+    private func largeView(_ skill: Hobby) -> some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
             // Header
             HStack(spacing: Design.Spacing.sm) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        AnimatedEmojiView(emoji: hobby.displayEmoji, size: 26,
-                                          isAnimating: hobby.isSessionActive && !hobby.isPaused)
-                        Text(hobby.title)
+                        AnimatedEmojiView(emoji: skill.displayEmoji, size: 26,
+                                          isAnimating: skill.isSessionActive && !skill.isPaused)
+                        Text(skill.title)
                             .font(Design.Fonts.cardTitle(size: 17))
                             .foregroundStyle(Design.Colors.textPrimary)
-                        if hobby.isSessionActive {
+                        if skill.isSessionActive {
                             HStack(spacing: 3) {
                                 Circle()
                                     .fill(Design.Colors.positive)
@@ -194,13 +194,13 @@ struct HobbyDetailWidget: View {
                         }
                     }
                     HStack(spacing: 2) {
-                        AnimatedEmojiView(emoji: hobby.achievementTier.icon, size: 16, isAnimating: false)
-                        Text(hobby.achievementTier.localizedName)
+                        AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 16, isAnimating: false)
+                        Text(skill.achievementTier.localizedName)
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textTertiary)
                         Text("·")
                             .foregroundStyle(Design.Colors.textTertiary)
-                        Text(hobby.achievementTier.hours)
+                        Text(skill.achievementTier.hours)
                             .font(Design.Fonts.label(size: 11))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }
@@ -214,7 +214,7 @@ struct HobbyDetailWidget: View {
                 Text("¥")
                     .font(Design.Fonts.label(size: 16))
                     .foregroundStyle(Design.Colors.textSecondary)
-                Text(cphString(hobby))
+                Text(cphString(skill))
                     .font(Design.Fonts.zenNumber(size: 38))
                     .fontWeight(.bold)
                     .foregroundStyle(Design.Colors.textPrimary)
@@ -225,19 +225,19 @@ struct HobbyDetailWidget: View {
             }
             
             // Weight indicator
-            WeightIndicator(valueIndex: hobby.valueIndex, dotSize: 5)
+            WeightIndicator(valueIndex: skill.valueIndex, dotSize: 5)
             
             Divider()
             
             // Stats grid
             HStack(spacing: 0) {
-                statCell(label: "总投资", value: "¥\(String(format: "%.0f", hobby.totalCost))")
+                statCell(label: "总费用", value: "¥\(String(format: "%.0f", skill.totalCost))")
                 Divider().frame(height: 24).opacity(0.6)
-                statCell(label: "总时长", value: "\(String(format: "%.1f", hobby.totalHours))h")
+                statCell(label: "总时长", value: "\(String(format: "%.1f", skill.totalHours))h")
                 Divider().frame(height: 24).opacity(0.6)
-                statCell(label: "装备", value: "\(hobby.hardAssets.count)件")
+                statCell(label: "装备", value: "\(skill.hardAssets.count)件")
                 Divider().frame(height: 24).opacity(0.6)
-                statCell(label: "记录", value: "\(hobby.softAssets.count)次")
+                statCell(label: "记录", value: "\(skill.softAssets.count)次")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -248,7 +248,7 @@ struct HobbyDetailWidget: View {
     private var emptyView: some View {
         VStack(spacing: Design.Spacing.sm) {
             AnimatedEmojiView(emoji: "🎯", size: 28)
-            Text("请选择一个爱好")
+            Text("请选择一个技能")
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)
         }
@@ -272,8 +272,8 @@ struct HobbyDetailWidget: View {
         .frame(maxWidth: .infinity)
     }
     
-    private func cphString(_ hobby: Hobby) -> String {
-        let cph = hobby.realtimeCPH(at: currentTime)
+    private func cphString(_ skill: Hobby) -> String {
+        let cph = skill.realtimeCPH(at: currentTime)
         return cph.isInfinite ? "—" : String(format: "%.1f", cph)
     }
     

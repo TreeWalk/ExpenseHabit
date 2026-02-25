@@ -80,7 +80,7 @@ struct AnimatedEmojiView: View {
     /// Maps emoji characters to bundled Lottie JSON filenames.
     /// Codepoints from https://googlefonts.github.io/noto-emoji-animation/
     private static let bundledAnimations: [String: String] = [
-        "🎯": "emoji_1f3af",   // direct hit / target (default hobby emoji)
+        "🎯": "emoji_1f3af",   // direct hit / target (default skill emoji)
         "🔥": "emoji_1f525",   // fire (enthusiast tier)
         "🌱": "emoji_1f331",   // seedling (explorer tier)
         "⚡": "emoji_26a1",    // lightning (practitioner tier)

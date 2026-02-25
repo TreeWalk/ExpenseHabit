@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// 活跃计时 Widget — 显示当前正在计时的爱好
+/// 活跃计时 Widget — 显示当前正在计时的技能
 struct ActiveSessionWidget: View {
     let size: WidgetSize
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
@@ -63,7 +63,7 @@ struct ActiveSessionWidget: View {
     
     private var mediumView: some View {
         Group {
-            if let hobby = activeHobbies.first {
+            if let skill = activeHobbies.first {
                 HStack(spacing: Design.Spacing.md) {
                     // Pulse + info
                     VStack(alignment: .leading, spacing: Design.Spacing.sm) {
@@ -71,16 +71,16 @@ struct ActiveSessionWidget: View {
                             Circle()
                                 .fill(Design.Colors.positive)
                                 .frame(width: 8, height: 8)
-                            AnimatedEmojiView(emoji: hobby.displayEmoji, size: 18,
-                                              isAnimating: !hobby.isPaused)
-                                .activeEmojiBreathe(!hobby.isPaused)
-                            Text(hobby.title)
+                            AnimatedEmojiView(emoji: skill.displayEmoji, size: 18,
+                                              isAnimating: !skill.isPaused)
+                                .activeEmojiBreathe(!skill.isPaused)
+                            Text(skill.title)
                                 .font(Design.Fonts.cardTitle(size: 14))
                                 .foregroundStyle(Design.Colors.textPrimary)
                                 .lineLimit(1)
                         }
                         
-                        Text(formatElapsed(hobby.sessionElapsed(at: currentTime)))
+                        Text(formatElapsed(skill.sessionElapsed(at: currentTime)))
                             .font(Design.Fonts.delta(size: 20))
                             .foregroundStyle(Design.Colors.positive)
                             .monospacedDigit()
@@ -109,7 +109,7 @@ struct ActiveSessionWidget: View {
                         Text("暂无活跃计时")
                             .font(Design.Fonts.label(size: 13))
                             .foregroundStyle(Design.Colors.textSecondary)
-                        Text("从爱好详情页开始计时")
+                        Text("从技能详情页开始计时")
                             .font(Design.Fonts.label(size: 11))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }

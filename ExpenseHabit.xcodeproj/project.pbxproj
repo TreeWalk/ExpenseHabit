@@ -62,6 +62,7 @@
 		AA000051 /* emoji_2b50.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000051 /* emoji_2b50.json */; };
 		AA000052 /* EmojiDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000052 /* EmojiDemoView.swift */; };
 		AA000053 /* NativeEmojiAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000053 /* NativeEmojiAnimations.swift */; };
+		AA000054 /* ExpenseHabitMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000054 /* ExpenseHabitMigrationPlan.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -143,6 +144,7 @@
 		AB000051 /* emoji_2b50.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_2b50.json; sourceTree = "<group>"; };
 		AB000052 /* EmojiDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiDemoView.swift; sourceTree = "<group>"; };
 		AB000053 /* NativeEmojiAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeEmojiAnimations.swift; sourceTree = "<group>"; };
+		AB000054 /* ExpenseHabitMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitMigrationPlan.swift; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -242,6 +244,7 @@
 				AB000035 /* EnjoymentLog.swift */,
 				AB000014 /* BudgetSettings.swift */,
 				AB000022 /* WidgetConfig.swift */,
+				AB000054 /* ExpenseHabitMigrationPlan.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -481,6 +484,7 @@
 				AA000020 /* AddHardAssetView.swift in Sources */,
 				AA000021 /* AddSoftAssetView.swift in Sources */,
 				AA000022 /* WidgetConfig.swift in Sources */,
+				AA000054 /* ExpenseHabitMigrationPlan.swift in Sources */,
 				AA000023 /* WidgetHomeView.swift in Sources */,
 				AA000024 /* WidgetEditorView.swift in Sources */,
 				AA000025 /* ActiveSessionWidget.swift in Sources */,

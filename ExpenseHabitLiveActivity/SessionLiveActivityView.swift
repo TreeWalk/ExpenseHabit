@@ -36,12 +36,12 @@ struct SessionLiveActivity: Widget {
                 }
                 
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(context.state.hobbyEmoji)
+                    Text(context.state.skillEmoji)
                         .font(.system(size: 32))
                 }
                 
                 DynamicIslandExpandedRegion(.center) {
-                    Text(context.state.hobbyTitle)
+                    Text(context.state.skillTitle)
                         .font(.system(size: 20, weight: .semibold, design: .rounded))
                         .foregroundStyle(Color.orange)
                 }
@@ -75,12 +75,12 @@ struct SessionLiveActivity: Widget {
                     .padding(.leading, 4)
             } compactTrailing: {
                 // ===== 紧凑视图 Trailing — Emoji =====
-                Text(context.state.hobbyEmoji)
+                Text(context.state.skillEmoji)
                     .font(.system(size: 14))
                     .padding(.trailing, 4)
             } minimal: {
                 // ===== 最小视图 =====
-                Text(context.state.hobbyEmoji)
+                Text(context.state.skillEmoji)
                     .font(.system(size: 14))
             }
         }
@@ -192,8 +192,8 @@ struct LockScreenBannerView: View {
                     }
                 }
                 
-                // Hobby title
-                Text(context.state.hobbyTitle)
+                // Skill title
+                Text(context.state.skillTitle)
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color.orange)
                 
@@ -205,7 +205,7 @@ struct LockScreenBannerView: View {
             
             // Right: Emoji + Start time
             VStack(alignment: .trailing, spacing: 6) {
-                Text(context.state.hobbyEmoji)
+                Text(context.state.skillEmoji)
                     .font(.system(size: 28))
                 
                 VStack(alignment: .trailing, spacing: 2) {

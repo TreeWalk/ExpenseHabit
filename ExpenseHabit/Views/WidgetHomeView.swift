@@ -11,7 +11,7 @@ struct WidgetHomeView: View {
     @State private var isEditing = false
     @State private var showingAddSheet = false
     @State private var showingWidgetGallery = false
-    @State private var showingAddHobby = false
+    @State private var showingAddSkill = false
     @State private var draggedWidget: WidgetConfig?
     
     private let columns = [
@@ -82,8 +82,8 @@ struct WidgetHomeView: View {
         .sheet(isPresented: $showingWidgetGallery) {
             WidgetEditorView()
         }
-        .sheet(isPresented: $showingAddHobby) {
-            AddHobbyView()
+        .sheet(isPresented: $showingAddSkill) {
+            AddSkillView()
         }
         .onAppear {
             ensureDefaultWidgets()
@@ -174,7 +174,7 @@ struct WidgetHomeView: View {
             config: config,
             isEditing: isEditing,
             onRemove: { removeWidget(config) },
-            onAddHobby: { showingAddHobby = true }
+            onAddSkill: { showingAddSkill = true }
         )
         .onTapGesture {
             if !isEditing {
@@ -324,7 +324,7 @@ struct WidgetHomeView: View {
     
     private func handleWidgetTap(_ config: WidgetConfig) {
         // Widget taps handled by NavigationLink in parent or specific actions
-        // For now, hobby list and hobby CPH widgets could navigate
+        // For now, skill list and skill CPH widgets could navigate
     }
     
     private func ensureDefaultWidgets() {
