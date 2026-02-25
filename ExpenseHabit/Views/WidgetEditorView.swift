@@ -255,8 +255,9 @@ struct WidgetEditorView: View {
                 
                 if hobbies.isEmpty {
                     VStack(spacing: Design.Spacing.md) {
-                        Text("🎯")
-                            .font(.system(size: 48))
+                        Image(systemName: "square.dashed")
+                            .font(.system(size: 36, weight: .light))
+                            .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
                         Text("还没有添加技能")
                             .font(Design.Fonts.body())
                             .foregroundStyle(Design.Colors.textTertiary)
@@ -279,8 +280,9 @@ struct WidgetEditorView: View {
                                             .font(Design.Fonts.cardTitle(size: 15))
                                             .foregroundStyle(Design.Colors.textPrimary)
                                         HStack(spacing: 4) {
-                                            Text(skill.achievementTier.icon)
-                                                .font(.system(size: 11))
+                                            Image(systemName: skill.achievementTier.systemIcon)
+                                                .font(.system(size: 10, weight: .medium))
+                                                .foregroundStyle(Design.Colors.textTertiary)
                                             Text(skill.achievementTier.localizedName)
                                                 .font(Design.Fonts.label(size: 11))
                                                 .foregroundStyle(Design.Colors.textTertiary)

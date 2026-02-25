@@ -173,6 +173,15 @@ enum AchievementTier: String, CaseIterable {
         }
     }
     
+    /// SF Symbol name for the tier — unified icon system
+    var systemIcon: String {
+        switch self {
+        case .explorer: return "leaf"
+        case .practitioner: return "bolt.fill"
+        case .enthusiast: return "flame.fill"
+        }
+    }
+    
     var hours: String {
         switch self {
         case .explorer: return String(localized: "< 10h", bundle: AppLocale.bundle)

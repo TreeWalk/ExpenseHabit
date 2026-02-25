@@ -34,8 +34,9 @@ struct TopSkillWidget: View {
     
     private var smallView: some View {
         VStack(spacing: Design.Spacing.sm) {
-            Text("🏆")
-                .font(.system(size: 20))
+            Image(systemName: "trophy")
+                .font(.system(size: 18, weight: .light))
+                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
             if let top = sortedHobbies.first {
                 Text(top.title)
                     .font(Design.Fonts.label(size: 12))
@@ -59,8 +60,9 @@ struct TopSkillWidget: View {
     private var mediumView: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             HStack {
-                Text("🏆")
-                    .font(.system(size: 14))
+                Image(systemName: "trophy")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Design.Colors.textTertiary)
                 Text("效率排行")
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -75,8 +77,9 @@ struct TopSkillWidget: View {
             } else {
                 ForEach(Array(sortedHobbies.prefix(displayCount).enumerated()), id: \.element.id) { index, skill in
                     HStack(spacing: Design.Spacing.sm) {
-                        Text(rankIcon(index))
-                            .font(.system(size: 12))
+                        Text(rankLabel(index))
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(index == 0 ? Design.Colors.accent : Design.Colors.textTertiary)
                         AnimatedEmojiView(emoji: skill.displayEmoji, size: 16,
                                           isAnimating: skill.isSessionActive && !skill.isPaused)
                             .activeEmojiBreathe(skill.isSessionActive)
@@ -101,8 +104,9 @@ struct TopSkillWidget: View {
     private var largeView: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             HStack {
-                Text("🏆")
-                    .font(.system(size: 16))
+                Image(systemName: "trophy")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(Design.Colors.textTertiary)
                 Text("效率排行")
                     .font(Design.Fonts.cardTitle(size: 14))
                     .foregroundStyle(Design.Colors.textPrimary)
@@ -114,8 +118,9 @@ struct TopSkillWidget: View {
             
             if sortedHobbies.isEmpty {
                 VStack(spacing: Design.Spacing.sm) {
-                    Text("🏆")
-                        .font(.system(size: 32))
+                    Image(systemName: "trophy")
+                        .font(.system(size: 28, weight: .light))
+                        .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
                     Text("添加技能后显示排行")
                         .font(Design.Fonts.body())
                         .foregroundStyle(Design.Colors.textTertiary)
@@ -124,8 +129,9 @@ struct TopSkillWidget: View {
             } else {
                 ForEach(Array(sortedHobbies.prefix(displayCount).enumerated()), id: \.element.id) { index, skill in
                     HStack(spacing: Design.Spacing.sm) {
-                        Text(rankIcon(index))
-                            .font(.system(size: 14))
+                        Text(rankLabel(index))
+                            .font(Design.Fonts.label(size: 13))
+                            .foregroundStyle(index == 0 ? Design.Colors.accent : Design.Colors.textTertiary)
                             .frame(width: 22)
                         
                         VStack(alignment: .leading, spacing: 1) {
@@ -138,7 +144,12 @@ struct TopSkillWidget: View {
                                     .foregroundStyle(Design.Colors.textPrimary)
                                     .lineLimit(1)
                             }
-                            Text("\(String(format: "%.1f", skill.totalHours))h · \(skill.achievementTier.icon)\(skill.achievementTier.localizedName)")
+                            HStack(spacing: 3) {
+                                Image(systemName: skill.achievementTier.systemIcon)
+                                    .font(.system(size: 9, weight: .medium))
+                                    .foregroundStyle(Design.Colors.textTertiary)
+                                Text("\(String(format: "%.1f", skill.totalHours))h · \(skill.achievementTier.localizedName)")
+                            }
                                 .font(Design.Fonts.label(size: 10))
                                 .foregroundStyle(Design.Colors.textTertiary)
                         }
@@ -163,12 +174,12 @@ struct TopSkillWidget: View {
     
     // MARK: - Helpers
     
-    private func rankIcon(_ index: Int) -> String {
+    private func rankLabel(_ index: Int) -> String {
         switch index {
-        case 0: return "🥇"
-        case 1: return "🥈"
-        case 2: return "🥉"
-        default: return "\(index + 1)."
+        case 0: return "1st"
+        case 1: return "2nd"
+        case 2: return "3rd"
+        default: return "\(index + 1)th"
         }
     }
 }

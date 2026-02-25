@@ -123,7 +123,9 @@ struct SkillCPHWidget: View {
                     .foregroundStyle(Design.Colors.textTertiary)
                 
                 HStack(spacing: 4) {
-                    AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 14, isAnimating: false)
+                    Image(systemName: skill.achievementTier.systemIcon)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Design.Colors.textTertiary)
                     Text(skill.achievementTier.localizedName)
                         .font(Design.Fonts.label(size: 10))
                         .foregroundStyle(Design.Colors.textSecondary)
@@ -137,8 +139,9 @@ struct SkillCPHWidget: View {
     
     private var emptyView: some View {
         VStack(spacing: Design.Spacing.sm) {
-            Text("💰")
-                .font(.system(size: 24))
+            Image(systemName: "yensign.circle")
+                .font(.system(size: 24, weight: .light))
+                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
             Text("添加技能后显示")
                 .font(Design.Fonts.label(size: 11))
                 .foregroundStyle(Design.Colors.textTertiary)

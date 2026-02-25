@@ -39,6 +39,12 @@ enum Design {
         /// Dot inactive
         static let dotInactive = Color(red: 220/255, green: 216/255, blue: 208/255)
         
+        /// Elevated card — warm cream, slightly lighter than page background
+        static let cardElevated = Color(red: 247/255, green: 244/255, blue: 236/255)
+        
+        /// Divider line — very subtle warm gray
+        static let divider = Color(red: 220/255, green: 216/255, blue: 208/255).opacity(0.4)
+        
         // MARK: Morandi Theme Palette
         /// Soft muted background tints for skill cards
         static let morandiPalette: [Color] = [

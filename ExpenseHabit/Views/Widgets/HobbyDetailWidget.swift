@@ -77,8 +77,10 @@ struct SkillDetailWidget: View {
             }
             
             // Tier badge
-            HStack(spacing: 2) {
-                AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 14, isAnimating: false)
+            HStack(spacing: 3) {
+                Image(systemName: skill.achievementTier.systemIcon)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(Design.Colors.textTertiary)
                 Text(skill.achievementTier.localizedName)
                     .font(Design.Fonts.label(size: 9))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -106,7 +108,9 @@ struct SkillDetailWidget: View {
                             .minimumScaleFactor(0.85)
                         
                         HStack(spacing: 4) {
-                            AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 15, isAnimating: false)
+                            Image(systemName: skill.achievementTier.systemIcon)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(Design.Colors.textTertiary)
                             Text(skill.achievementTier.localizedName)
                                 .font(Design.Fonts.label(size: 11))
                                 .foregroundStyle(Design.Colors.textTertiary)
@@ -193,8 +197,10 @@ struct SkillDetailWidget: View {
                             .clipShape(Capsule())
                         }
                     }
-                    HStack(spacing: 2) {
-                        AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 16, isAnimating: false)
+                    HStack(spacing: 3) {
+                        Image(systemName: skill.achievementTier.systemIcon)
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Design.Colors.textTertiary)
                         Text(skill.achievementTier.localizedName)
                             .font(Design.Fonts.label(size: 12))
                             .foregroundStyle(Design.Colors.textTertiary)
@@ -247,7 +253,9 @@ struct SkillDetailWidget: View {
     
     private var emptyView: some View {
         VStack(spacing: Design.Spacing.sm) {
-            AnimatedEmojiView(emoji: "🎯", size: 28)
+            Image(systemName: "square.dashed")
+                .font(.system(size: 28))
+                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
             Text("请选择一个技能")
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)

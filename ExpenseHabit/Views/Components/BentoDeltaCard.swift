@@ -3,20 +3,21 @@ import SwiftUI
 /// Bento-style delta card showing session metrics
 struct BentoDeltaCard: View {
     let title: String
-    let icon: String
+    let systemIcon: String
     let content: AnyView
     
-    init<Content: View>(title: String, icon: String, @ViewBuilder content: () -> Content) {
+    init<Content: View>(title: String, systemIcon: String, @ViewBuilder content: () -> Content) {
         self.title = title
-        self.icon = icon
+        self.systemIcon = systemIcon
         self.content = AnyView(content())
     }
     
     var body: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             HStack(spacing: 6) {
-                Text(icon)
-                    .font(.system(size: 12))
+                Image(systemName: systemIcon)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Design.Colors.textSecondary)
                 Text(title)
                     .font(Design.Fonts.label())
                     .foregroundStyle(Design.Colors.textSecondary)
@@ -38,12 +39,12 @@ struct BentoDeltaRow: View {
     var body: some View {
         HStack(spacing: Design.Spacing.sm) {
             // Left: Session drop
-            BentoDeltaCard(title: "本次已降低", icon: "📉") {
+            BentoDeltaCard(title: "本次已降低", systemIcon: "arrow.down.right") {
                 DeltaNumberView(value: sessionDrop, showArrow: true)
             }
             
             // Right: Achievement tier
-            BentoDeltaCard(title: "当前等级", icon: tier.icon) {
+            BentoDeltaCard(title: "当前等级", systemIcon: tier.systemIcon) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(tier.localizedName)
                         .font(Design.Fonts.cardTitle())

@@ -190,7 +190,9 @@ struct SkillListView: View {
     
     private var emptyState: some View {
         VStack(spacing: Design.Spacing.lg) {
-            AnimatedEmojiView(emoji: "✨", size: 72)
+            Image(systemName: "sparkles")
+                .font(.system(size: 72))
+                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
             
             VStack(spacing: Design.Spacing.sm) {
                 Text("还没有记录任何技能")
@@ -302,10 +304,12 @@ struct SkillCard: View {
             
             // 底部：等级 emoji + 图标化资产统计
             HStack(spacing: 6) {
-                // 等级 emoji 胶囊（不播动画，固定徽章）
-                AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 14, isAnimating: false)
+                // 等级 SF Symbol 胶囊（固定徽章）
+                Image(systemName: skill.achievementTier.systemIcon)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(Design.Colors.textTertiary)
                     .padding(.horizontal, 5)
-                    .padding(.vertical, 2)
+                    .padding(.vertical, 3)
                     .background(themeColor.opacity(0.2))
                     .clipShape(Capsule())
                 

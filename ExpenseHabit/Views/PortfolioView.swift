@@ -45,10 +45,10 @@ struct PortfolioView: View {
                         // 排序 — 极简下划线切换
                         sortControls
                         
-                        // 汇总 — Hero CPH + 次要指标
+                        // 汇总 — Hero CPH (内含次要指标)
                         portfolioSummary
                         
-                        // 去表格化列表
+                        // 技能列表
                         skillList
                     }
                     .padding(Design.Spacing.md)
@@ -62,7 +62,9 @@ struct PortfolioView: View {
     
     private var emptyPortfolio: some View {
         VStack(spacing: Design.Spacing.lg) {
-            AnimatedEmojiView(emoji: "🎯", size: 72)
+            Image(systemName: "square.stack.3d.up.fill")
+                .font(.system(size: 48, weight: .light))
+                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
             Text("添加你的第一个技能\n开始构建热爱资产组合")
                 .font(Design.Fonts.body())
                 .foregroundStyle(Design.Colors.textSecondary)
@@ -221,65 +223,92 @@ struct PortfolioView: View {
         .padding(.top, Design.Spacing.xs)
     }
     
-    // MARK: - Portfolio Summary (Hero + 次要)
+    // MARK: - Portfolio Summary (Hero + 内嵌指标)
     
     private var portfolioSummary: some View {
         let totalInvested = hobbies.reduce(0) { $0 + $1.totalCost }
         let totalHrs = hobbies.reduce(0) { $0 + $1.totalHours }
         let avgCPH = totalHrs > 0 ? totalInvested / totalHrs : 0
         
-        return VStack(spacing: Design.Spacing.sm) {
-            // Hero Card: 平均 CPH
-            heroCPHCard(cph: avgCPH)
-            
-            // 三个次要指标
-            HStack(spacing: Design.Spacing.sm) {
-                statCell(label: "总费用", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
-                statCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
-                statCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
-            }
-        }
+        return heroCPHCard(cph: avgCPH, totalCost: totalInvested, totalHours: totalHrs, count: hobbies.count)
     }
     
-    /// Hero CPH Card — 暖色大卡片
-    private func heroCPHCard(cph: Double) -> some View {
-        // 暖奶白：比背景 #f0eee6 略浅，带微暖色调
-        let heroCardBg = Color(red: 247/255, green: 244/255, blue: 236/255)
-        
-        return VStack(spacing: Design.Spacing.sm) {
-            // 标签
-            HStack(spacing: 4) {
-                Text("📈")
-                    .font(.system(size: 14))
-                Text("平均 Cost Per Hour")
-                    .font(Design.Fonts.label(size: 12))
-                    .foregroundStyle(Design.Colors.textTertiary)
-                Spacer()
+    /// Hero CPH Card — 合并了汇总指标
+    private func heroCPHCard(cph: Double, totalCost: Double, totalHours: Double, count: Int) -> some View {
+        VStack(spacing: 0) {
+            // 上部：CPH 核心区
+            VStack(spacing: Design.Spacing.sm) {
+                // 标签
+                HStack(spacing: 6) {
+                    Image(systemName: "chart.line.uptrend.xyaxis")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                    Text("平均 Cost Per Hour")
+                        .font(Design.Fonts.label(size: 12))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                    Spacer()
+                }
+                
+                // 核心数字
+                HStack(alignment: .top, spacing: 0) {
+                    Text("¥")
+                        .font(Design.Fonts.label(size: 18))
+                        .foregroundStyle(Design.Colors.textSecondary)
+                        .padding(.top, 8)
+                    
+                    Text(cph.isInfinite || cph.isNaN ? "—" : String(format: "%.1f", cph))
+                        .font(Design.Fonts.heroNumber())
+                        .foregroundStyle(Design.Colors.textPrimary)
+                        .monospacedDigit()
+                    
+                    Text("/h")
+                        .font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                        .baselineOffset(20)
+                        .padding(.leading, 2)
+                    
+                    Spacer()
+                }
             }
+            .padding(Design.Spacing.md + 4)
             
-            // 核心数字
-            HStack(alignment: .top, spacing: 0) {
-                Text("¥")
-                    .font(Design.Fonts.label(size: 18))
-                    .foregroundStyle(Design.Colors.textSecondary)
-                    .padding(.top, 8)
+            // 分隔线
+            Rectangle()
+                .fill(Design.Colors.divider)
+                .frame(height: 0.5)
+                .padding(.horizontal, Design.Spacing.md)
+            
+            // 下部：三个内嵌指标
+            HStack(spacing: 0) {
+                inlineMetric(
+                    icon: "yensign.circle",
+                    value: "¥\(String(format: "%.0f", totalCost))",
+                    label: "总费用"
+                )
                 
-                Text(cph.isInfinite || cph.isNaN ? "—" : String(format: "%.1f", cph))
-                    .font(Design.Fonts.heroNumber())
-                    .foregroundStyle(Design.Colors.textPrimary)
-                    .monospacedDigit()
+                Rectangle()
+                    .fill(Design.Colors.divider)
+                    .frame(width: 0.5, height: 28)
                 
-                Text("/h")
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Design.Colors.textTertiary)
-                    .baselineOffset(20)
-                    .padding(.leading, 2)
+                inlineMetric(
+                    icon: "clock",
+                    value: "\(String(format: "%.0f", totalHours))h",
+                    label: "总时长"
+                )
                 
-                Spacer()
+                Rectangle()
+                    .fill(Design.Colors.divider)
+                    .frame(width: 0.5, height: 28)
+                
+                inlineMetric(
+                    icon: "target",
+                    value: "\(count)",
+                    label: "项目"
+                )
             }
+            .padding(.vertical, Design.Spacing.sm + 4)
         }
-        .padding(Design.Spacing.md + 4)
-        .background(heroCardBg)
+        .background(Design.Colors.cardElevated)
         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
         .overlay(
             RoundedRectangle(cornerRadius: Design.Radius.md)
@@ -288,32 +317,25 @@ struct PortfolioView: View {
         .shadow(color: .black.opacity(0.04), radius: 12, x: 0, y: 4)
     }
     
-    /// 次要指标卡片
-    private func statCell(label: String, value: String, icon: String) -> some View {
-        VStack(spacing: 6) {
-            Text(icon)
-                .font(.system(size: 14))
-            
-            Text(value)
-                .font(Design.Fonts.statNumber())
-                .foregroundStyle(Design.Colors.textPrimary)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            
+    /// 内嵌指标 cell
+    private func inlineMetric(icon: String, value: String, label: String) -> some View {
+        VStack(spacing: 4) {
+            HStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                Text(value)
+                    .font(Design.Fonts.statNumber(size: 14))
+                    .foregroundStyle(Design.Colors.textPrimary)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
             Text(label)
                 .font(Design.Fonts.label(size: 10))
                 .foregroundStyle(Design.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, Design.Spacing.md)
-        .background(Design.Colors.card)
-        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-        .overlay(
-            RoundedRectangle(cornerRadius: Design.Radius.md)
-                .stroke(Design.Colors.cardBorder.opacity(0.4), lineWidth: 0.5)
-        )
-        .shadow(color: .black.opacity(0.04), radius: 8, x: 0, y: 3)
     }
     
     // MARK: - Hobby List (去表格化)
@@ -326,14 +348,11 @@ struct PortfolioView: View {
         }
     }
     
-    /// 单行技能卡片 — 去表格化设计
+    /// 单行技能卡片 — 简洁统一设计
     private func skillRow(_ skill: Hobby) -> some View {
-        // 暖奶白色行背景 — 跟页面背景同色系但略浅
-        let rowBg = Color(red: 247/255, green: 244/255, blue: 236/255)
-        
-        return HStack(spacing: Design.Spacing.md) {
+        HStack(spacing: Design.Spacing.md) {
             // 左侧：Emoji + 名称 + 等级
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
                     AnimatedEmojiView(emoji: skill.displayEmoji, size: 18,
                                       isAnimating: skill.isSessionActive && !skill.isPaused)
@@ -347,13 +366,19 @@ struct PortfolioView: View {
                         Circle()
                             .fill(Design.Colors.positive)
                             .frame(width: 6, height: 6)
-                            .shadow(color: Design.Colors.positive.opacity(0.6), radius: 3)
                     }
                 }
                 
-                // 等级 + 时长
-                HStack(spacing: 6) {
-                    AnimatedEmojiView(emoji: skill.achievementTier.icon, size: 12, isAnimating: false)
+                // 等级 + 时长 — 统一 SF Symbol
+                HStack(spacing: 4) {
+                    Image(systemName: skill.achievementTier.systemIcon)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                    Text(skill.achievementTier.localizedName)
+                        .font(Design.Fonts.label(size: 11))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                    Text("·")
+                        .foregroundStyle(Design.Colors.textTertiary)
                     Text("\(String(format: "%.1f", skill.totalHours))h")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
@@ -362,7 +387,7 @@ struct PortfolioView: View {
             
             Spacer()
             
-            // 右侧：CPH + 爽感圆点
+            // 右侧：CPH + 爽感文字
             VStack(alignment: .trailing, spacing: 6) {
                 // CPH
                 HStack(alignment: .top, spacing: 0) {
@@ -380,17 +405,14 @@ struct PortfolioView: View {
                         .baselineOffset(10)
                 }
                 
-                // 爽感圆点指示器
-                HStack(spacing: 3) {
-                    Text("爽")
-                        .font(.system(size: 9, weight: .medium, design: .rounded))
-                        .foregroundStyle(Design.Colors.textTertiary)
-                    WeightIndicator(valueIndex: skill.valueIndex, dotSize: 4)
-                }
+                // 爽感 — 纯文字
+                Text("爽 \(skill.valueIndex)/10")
+                    .font(Design.Fonts.label(size: 10))
+                    .foregroundStyle(Design.Colors.textTertiary)
             }
         }
         .padding(Design.Spacing.md)
-        .background(rowBg)
+        .background(Design.Colors.cardElevated)
         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
         .overlay(
             RoundedRectangle(cornerRadius: Design.Radius.md)
@@ -398,8 +420,6 @@ struct PortfolioView: View {
         )
         .shadow(color: .black.opacity(0.03), radius: 6, x: 0, y: 2)
     }
-    
-    // (heatBar and heatGradient removed — now using WeightIndicator dots)
 }
 
 // MARK: - Sort Option
@@ -416,5 +436,3 @@ enum SortOption: String, CaseIterable {
         }
     }
 }
-
-
