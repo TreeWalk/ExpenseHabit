@@ -10,7 +10,6 @@ struct EmojiItem: Identifiable {
     let animationName: String?
 
     var isAnimated: Bool {
-        if emoji.hasSuffix("_native") { return true }
         return animationName != nil && hasAnimation
     }
 
@@ -33,9 +32,6 @@ enum EmojiCatalog {
         EmojiItem(emoji: "🌊", label: "冲浪",  animationName: "emoji_1f30a"),
         EmojiItem(emoji: "🎾", label: "网球",  animationName: "emoji_1f3be"),
         EmojiItem(emoji: "🏕", label: "露营",  animationName: "emoji_1f3d5"),
-        EmojiItem(emoji: "⭐", label: "星星",  animationName: "emoji_2b50"),  // Lottie JSON
-        EmojiItem(emoji: "⭐_native", label: "代码星", animationName: nil),      // Native SwiftUI
-        EmojiItem(emoji: "🔥_native", label: "代码火", animationName: nil),      // Native SwiftUI
     ]
 
     // Common static emojis grouped by category (no Lottie files needed)
@@ -299,10 +295,8 @@ struct AnimatedEmojiPicker: View {
     }
     
     /// Normalize emoji variants (e.g. ⚡ vs ⚡️) for selection matching.
-    /// Keep `_native` suffixed variants distinct from normal emoji.
     private func emojiSelectionKey(_ value: String) -> String {
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.hasSuffix("_native") else { return trimmed }
         let withoutVS16 = trimmed.replacingOccurrences(of: "\u{FE0F}", with: "")
         return withoutVS16.replacingOccurrences(of: "\u{FE0E}", with: "")
     }

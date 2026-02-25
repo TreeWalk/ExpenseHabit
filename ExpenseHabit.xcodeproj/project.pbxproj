@@ -59,9 +59,6 @@
 		AA000048 /* emoji_1f3be.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000048 /* emoji_1f3be.json */; };
 		AA000049 /* emoji_1f3d5.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000049 /* emoji_1f3d5.json */; };
 		AA000050 /* AnimatedEmojiPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000050 /* AnimatedEmojiPicker.swift */; };
-		AA000051 /* emoji_2b50.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000051 /* emoji_2b50.json */; };
-		AA000052 /* EmojiDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000052 /* EmojiDemoView.swift */; };
-		AA000053 /* NativeEmojiAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000053 /* NativeEmojiAnimations.swift */; };
 		AA000054 /* ExpenseHabitMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000054 /* ExpenseHabitMigrationPlan.swift */; };
 /* End PBXBuildFile section */
 
@@ -141,9 +138,6 @@
 		AB000048 /* emoji_1f3be.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3be.json; sourceTree = "<group>"; };
 		AB000049 /* emoji_1f3d5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3d5.json; sourceTree = "<group>"; };
 		AB000050 /* AnimatedEmojiPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedEmojiPicker.swift; sourceTree = "<group>"; };
-		AB000051 /* emoji_2b50.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_2b50.json; sourceTree = "<group>"; };
-		AB000052 /* EmojiDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiDemoView.swift; sourceTree = "<group>"; };
-		AB000053 /* NativeEmojiAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeEmojiAnimations.swift; sourceTree = "<group>"; };
 		AB000054 /* ExpenseHabitMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitMigrationPlan.swift; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -229,7 +223,6 @@
 				AB000047 /* emoji_1f30a.json */,
 				AB000048 /* emoji_1f3be.json */,
 				AB000049 /* emoji_1f3d5.json */,
-				AB000051 /* emoji_2b50.json */,
 			);
 			path = Resources/AnimatedEmoji;
 			sourceTree = "<group>";
@@ -285,8 +278,6 @@
 				AB000010 /* BentoDeltaCard.swift */,
 				AB000040 /* AnimatedEmojiView.swift */,
 				AB000050 /* AnimatedEmojiPicker.swift */,
-				AB000052 /* EmojiDemoView.swift */,
-				AB000053 /* NativeEmojiAnimations.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -445,7 +436,6 @@
 				AA000047 /* emoji_1f30a.json in Resources */,
 				AA000048 /* emoji_1f3be.json in Resources */,
 				AA000049 /* emoji_1f3d5.json in Resources */,
-				AA000051 /* emoji_2b50.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -499,8 +489,6 @@
 				AA000039 /* LiveActivityManager.swift in Sources */,
 				AA000040 /* AnimatedEmojiView.swift in Sources */,
 				AA000050 /* AnimatedEmojiPicker.swift in Sources */,
-				AA000052 /* EmojiDemoView.swift in Sources */,
-				AA000053 /* NativeEmojiAnimations.swift in Sources */,
 				AA000036 /* UpdateEnjoymentSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -109,9 +109,9 @@ struct SkillDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.xl)
                     
-                    // Bento Delta
+                    // Bento Delta — sessionDrop = CPH before session - realtime CPH
                     BentoDeltaRow(
-                        sessionDrop: 0,
+                        sessionDrop: max(0, skill.cph - realtimeCPH),
                         tier: skill.achievementTier,
                         totalHours: skill.totalHours
                     )

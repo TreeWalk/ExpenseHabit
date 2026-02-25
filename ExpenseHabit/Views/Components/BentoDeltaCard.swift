@@ -24,8 +24,10 @@ struct BentoDeltaCard: View {
             }
             
             content
+            
+            Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .bentoCard()
     }
 }
@@ -37,10 +39,19 @@ struct BentoDeltaRow: View {
     let totalHours: Double
     
     var body: some View {
-        HStack(spacing: Design.Spacing.sm) {
+        HStack(alignment: .top, spacing: Design.Spacing.sm) {
             // Left: Session drop
             BentoDeltaCard(title: "本次已降低", systemIcon: "arrow.down.right") {
-                DeltaNumberView(value: sessionDrop, showArrow: true)
+                VStack(alignment: .leading, spacing: 2) {
+                    DeltaNumberView(value: sessionDrop, showArrow: true)
+                    if sessionDrop > 0 {
+                        EquivalenceView(drop: sessionDrop)
+                    } else {
+                        Text("开始计时吧")
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                    }
+                }
             }
             
             // Right: Achievement tier
@@ -55,6 +66,7 @@ struct BentoDeltaRow: View {
                 }
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

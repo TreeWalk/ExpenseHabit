@@ -89,8 +89,6 @@ struct AnimatedEmojiView: View {
         "🌊": "emoji_1f30a",   // water wave (surfing / water sports)
         "🎾": "emoji_1f3be",   // tennis (racket sports)
         "🏕": "emoji_1f3d5",   // camping (outdoor)
-        "⭐": "emoji_2b50",   // star ← handwritten Lottie JSON
-        "⭐️": "emoji_2b50",  // star with variation selector
     ]
 
     private var animationName: String? {
@@ -98,24 +96,18 @@ struct AnimatedEmojiView: View {
     }
 
     var body: some View {
-        if emoji == "⭐_native" {
-            StarEmojiView(size: size, isAnimating: isAnimating)
-        } else if emoji == "🔥_native" {
-            FireEmojiView(size: size, isAnimating: isAnimating)
+        #if canImport(Lottie)
+        if let name = animationName,
+           Bundle.main.url(forResource: name, withExtension: "json") != nil {
+            LottieWrapper(name: name, loopMode: loopMode, isAnimating: isAnimating)
+                .frame(width: size, height: size)
+                .id("\(emoji)|\(name)")
         } else {
-            #if canImport(Lottie)
-            if let name = animationName,
-               Bundle.main.url(forResource: name, withExtension: "json") != nil {
-                LottieWrapper(name: name, loopMode: loopMode, isAnimating: isAnimating)
-                    .frame(width: size, height: size)
-                    .id("\(emoji)|\(name)")
-            } else {
-                fallbackEmoji
-            }
-            #else
             fallbackEmoji
-            #endif
         }
+        #else
+        fallbackEmoji
+        #endif
     }
 
     private var fallbackEmoji: some View {
