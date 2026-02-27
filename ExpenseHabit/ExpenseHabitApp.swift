@@ -89,6 +89,6 @@ struct MainTabView: View {
                 Label("设置", systemImage: "gearshape.fill")
             }
         }
-        .tint(Color(red: 190/255, green: 95/255, blue: 65/255))
+        .tint(Design.Colors.accent)
     }
 }

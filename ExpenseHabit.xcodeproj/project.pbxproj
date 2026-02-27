@@ -13,6 +13,7 @@
 		231D28AC2F488E28000C2006 /* ExpenseHabitLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA000001 /* ExpenseHabitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* ExpenseHabitApp.swift */; };
 		AA000003 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* DesignTokens.swift */; };
+		AA000061 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000061 /* ThemeManager.swift */; };
 		AA000004 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* SessionView.swift */; };
 		AA000005 /* AssetListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* AssetListView.swift */; };
 		AA000006 /* AddAssetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* AddAssetView.swift */; };
@@ -99,6 +100,7 @@
 		231D289E2F488E27000C2006 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AB000001 /* ExpenseHabitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitApp.swift; sourceTree = "<group>"; };
 		AB000003 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		AB000061 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		AB000004 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		AB000005 /* AssetListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetListView.swift; sourceTree = "<group>"; };
 		AB000006 /* AddAssetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAssetView.swift; sourceTree = "<group>"; };
@@ -258,6 +260,7 @@
 			isa = PBXGroup;
 			children = (
 				AB000003 /* DesignTokens.swift */,
+				AB000061 /* ThemeManager.swift */,
 			);
 			path = Design;
 			sourceTree = "<group>";
@@ -477,6 +480,7 @@
 				AA000019 /* SoftAsset.swift in Sources */,
 				AA000035 /* EnjoymentLog.swift in Sources */,
 				AA000003 /* DesignTokens.swift in Sources */,
+				AA000061 /* ThemeManager.swift in Sources */,
 				AA000004 /* SessionView.swift in Sources */,
 				AA000005 /* AssetListView.swift in Sources */,
 				AA000006 /* AddAssetView.swift in Sources */,

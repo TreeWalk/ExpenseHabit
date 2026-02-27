@@ -4,64 +4,56 @@ import SwiftUI
 
 enum Design {
     
-    // MARK: Colors
+    // MARK: Colors — Dynamic (reads from ThemeManager)
     enum Colors {
-        /// #f0eee6 — Claude-inspired warm cream background
-        static let background = Color(red: 240/255, green: 238/255, blue: 230/255)
+        private static var theme: ColorTheme { ThemeManager.shared.current }
         
-        /// #d97757 — Hermès orange, for high-value assets & accents
-        static let accent = Color(red: 217/255, green: 119/255, blue: 87/255)
+        /// Page background
+        static var background: Color { theme.background }
         
-        /// #526D59 — Sage green, for healthy CPH decrease
-        static let positive = Color(red: 82/255, green: 109/255, blue: 89/255)
+        /// Accent / brand color
+        static var accent: Color { theme.accent }
         
-        /// Primary text — warm dark charcoal
-        static let textPrimary = Color(red: 44/255, green: 42/255, blue: 40/255)
+        /// Positive / healthy indicator
+        static var positive: Color { theme.positive }
+        
+        /// Primary text
+        static var textPrimary: Color { theme.textPrimary }
         
         /// Secondary text — muted
-        static let textSecondary = Color(red: 138/255, green: 134/255, blue: 128/255)
+        static var textSecondary: Color { theme.textSecondary }
         
         /// Tertiary text — very subtle
-        static let textTertiary = Color(red: 180/255, green: 176/255, blue: 168/255)
+        static var textTertiary: Color { theme.textTertiary }
         
-        /// Card background — slightly lighter than page
-        static let card = Color.white
+        /// Card background
+        static var card: Color { theme.card }
         
-        /// Card border — subtle warm gray
-        static let cardBorder = Color(red: 220/255, green: 216/255, blue: 208/255)
+        /// Card border
+        static var cardBorder: Color { theme.cardBorder }
         
-        /// Warning — for inefficient spending
-        static let warning = Color(red: 217/255, green: 119/255, blue: 87/255).opacity(0.8)
+        /// Warning — derived from accent
+        static var warning: Color { theme.warning }
         
-        /// Budget warning pulse — warm orange for breathing animation
-        static let budgetWarningPulse = Color(red: 230/255, green: 160/255, blue: 50/255)
+        /// Budget warning pulse
+        static var budgetWarningPulse: Color { theme.budgetWarningPulse }
         
         /// Dot inactive
-        static let dotInactive = Color(red: 220/255, green: 216/255, blue: 208/255)
+        static var dotInactive: Color { theme.dotInactive }
         
-        /// Elevated card — warm cream, slightly lighter than page background
-        static let cardElevated = Color(red: 247/255, green: 244/255, blue: 236/255)
+        /// Elevated card
+        static var cardElevated: Color { theme.cardElevated }
         
-        /// Divider line — very subtle warm gray
-        static let divider = Color(red: 220/255, green: 216/255, blue: 208/255).opacity(0.4)
+        /// Divider line
+        static var divider: Color { theme.divider }
         
         // MARK: Morandi Theme Palette
         /// Soft muted background tints for skill cards
-        static let morandiPalette: [Color] = [
-            Color(red: 192/255, green: 210/255, blue: 195/255), // 淡苔绿
-            Color(red: 183/255, green: 200/255, blue: 216/255), // 雾蓝
-            Color(red: 210/255, green: 190/255, blue: 180/255), // 暖杏
-            Color(red: 200/255, green: 186/255, blue: 210/255), // 淡藤紫
-            Color(red: 215/255, green: 200/255, blue: 182/255), // 奶茶
-            Color(red: 188/255, green: 205/255, blue: 205/255), // 青瓷
-            Color(red: 212/255, green: 195/255, blue: 195/255), // 烟粉
-            Color(red: 195/255, green: 208/255, blue: 185/255), // 豆绿
-        ]
+        static var morandiPalette: [Color] { theme.morandiPalette }
         
         /// Deterministically pick a Morandi color based on skill title
         static func morandiColor(for title: String) -> Color {
-            let hash = abs(title.hashValue)
-            return morandiPalette[hash % morandiPalette.count]
+            theme.morandiColor(for: title)
         }
     }
     
