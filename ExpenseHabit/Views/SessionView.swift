@@ -16,6 +16,7 @@ struct SkillDetailView: View {
     @State private var showEndSessionRating = false
     @State private var showParticles = false
     @State private var showEditInfo = false  // 编辑名称 + emoji
+    @State private var showImmersiveSession = false
     
     private var isOverlayPresented: Bool {
         showEditInfo || showAddHardAsset || showAddSoftAsset || showUpdateEnjoyment || showEndSessionRating
@@ -126,6 +127,30 @@ struct SkillDetailView: View {
                             .font(Design.Fonts.delta(size: 16))
                             .foregroundStyle(Design.Colors.textSecondary)
                             .monospacedDigit()
+                    }
+                    
+                    // 重新进入沉浸式模式按钮（仅在计时中显示）
+                    if skill.isSessionActive {
+                        Spacer().frame(height: Design.Spacing.sm)
+                        Button {
+                            HapticManager.buttonTapped()
+                            showImmersiveSession = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                    .font(.system(size: 11, weight: .medium))
+                                Text("进入沉浸模式")
+                                    .font(Design.Fonts.label(size: 12))
+                            }
+                            .foregroundStyle(Design.Colors.accent)
+                            .padding(.horizontal, Design.Spacing.md)
+                            .padding(.vertical, Design.Spacing.xs + 2)
+                            .background(
+                                Capsule()
+                                    .fill(Design.Colors.accent.opacity(0.1))
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                     
                     Spacer().frame(height: Design.Spacing.xl)
@@ -246,6 +271,9 @@ struct SkillDetailView: View {
                         stopTimer()
                     }
                 }
+        }
+        .fullScreenCover(isPresented: $showImmersiveSession) {
+            ImmersiveSessionView(skill: skill)
         }
         .onAppear {
             updateTimerState()
@@ -374,6 +402,10 @@ struct SkillDetailView: View {
             updateTimerState()
             // Start Live Activity
             LiveActivityManager.shared.startActivity(skill: skill)
+            // Enter immersive mode
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                showImmersiveSession = true
+            }
         }
     }
     

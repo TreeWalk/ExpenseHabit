@@ -50,6 +50,7 @@
 		AA000058 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000058 /* CalendarWidget.swift */; };
 		AA000059 /* QuickRecordWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000059 /* QuickRecordWidget.swift */; };
 		AA000060 /* QuickStartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000060 /* QuickStartWidget.swift */; };
+		AA000062 /* ImmersiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000062 /* ImmersiveSessionView.swift */; };
 		AA000035 /* EnjoymentLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000035 /* EnjoymentLog.swift */; };
 		AA000036 /* UpdateEnjoymentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000036 /* UpdateEnjoymentSheet.swift */; };
 		AA000037 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000037 /* Localizable.xcstrings */; };
@@ -137,6 +138,7 @@
 		AB000058 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
 		AB000059 /* QuickRecordWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordWidget.swift; sourceTree = "<group>"; };
 		AB000060 /* QuickStartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStartWidget.swift; sourceTree = "<group>"; };
+		AB000062 /* ImmersiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveSessionView.swift; sourceTree = "<group>"; };
 		AB000035 /* EnjoymentLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnjoymentLog.swift; sourceTree = "<group>"; };
 		AB000036 /* UpdateEnjoymentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateEnjoymentSheet.swift; sourceTree = "<group>"; };
 		AB000037 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 			isa = PBXGroup;
 			children = (
 				AB000004 /* SessionView.swift */,
+				AB000062 /* ImmersiveSessionView.swift */,
 				AB000005 /* AssetListView.swift */,
 				AB000006 /* AddAssetView.swift */,
 				AB000015 /* SettingsView.swift */,
@@ -482,6 +485,7 @@
 				AA000003 /* DesignTokens.swift in Sources */,
 				AA000061 /* ThemeManager.swift in Sources */,
 				AA000004 /* SessionView.swift in Sources */,
+				AA000062 /* ImmersiveSessionView.swift in Sources */,
 				AA000005 /* AssetListView.swift in Sources */,
 				AA000006 /* AddAssetView.swift in Sources */,
 				AA000007 /* RollingNumberView.swift in Sources */,
