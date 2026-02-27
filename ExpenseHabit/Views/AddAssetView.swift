@@ -92,8 +92,6 @@ struct AddSkillView: View {
                     .padding(Design.Spacing.md)
                 }
             }
-            .navigationTitle("添加技能")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }

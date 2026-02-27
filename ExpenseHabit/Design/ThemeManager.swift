@@ -74,125 +74,280 @@ extension ColorTheme {
         ]
     )
     
-    /// 薄荷清新 — Fresh mint green
-    static let mint = ColorTheme(
-        id: "mint",
-        name: "薄荷清新",
+    // MARK: — 暖色系
+    
+    /// 落日余晖 — 暖橘珊瑚，温暖明亮
+    static let sunsetGlow = ColorTheme(
+        id: "sunsetGlow",
+        name: "落日余晖",
+        icon: "sunset.fill",
+        background: Color(red: 255/255, green: 243/255, blue: 230/255),
+        accent: Color(red: 225/255, green: 95/255, blue: 65/255),
+        positive: Color(red: 76/255, green: 145/255, blue: 95/255),
+        textPrimary: Color(red: 58/255, green: 38/255, blue: 28/255),
+        textSecondary: Color(red: 148/255, green: 118/255, blue: 100/255),
+        textTertiary: Color(red: 190/255, green: 168/255, blue: 152/255),
+        card: Color(red: 255/255, green: 250/255, blue: 244/255),
+        cardBorder: Color(red: 238/255, green: 218/255, blue: 198/255),
+        cardElevated: Color(red: 252/255, green: 245/255, blue: 236/255),
+        divider: Color(red: 238/255, green: 218/255, blue: 198/255).opacity(0.4),
+        dotInactive: Color(red: 238/255, green: 218/255, blue: 198/255),
+        budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
+        morandiPalette: [
+            Color(red: 225/255, green: 190/255, blue: 170/255),
+            Color(red: 210/255, green: 175/255, blue: 155/255),
+            Color(red: 235/255, green: 200/255, blue: 175/255),
+            Color(red: 200/255, green: 170/255, blue: 145/255),
+            Color(red: 220/255, green: 185/255, blue: 160/255),
+            Color(red: 240/255, green: 210/255, blue: 185/255),
+            Color(red: 215/255, green: 180/255, blue: 160/255),
+            Color(red: 230/255, green: 195/255, blue: 170/255),
+        ]
+    )
+    
+    /// 樱花物语 — 柔和粉色，浪漫温柔
+    static let cherryBlossom = ColorTheme(
+        id: "cherryBlossom",
+        name: "樱花物语",
+        icon: "camera.macro",
+        background: Color(red: 252/255, green: 240/255, blue: 245/255),
+        accent: Color(red: 210/255, green: 90/255, blue: 130/255),
+        positive: Color(red: 90/255, green: 155/255, blue: 120/255),
+        textPrimary: Color(red: 55/255, green: 35/255, blue: 42/255),
+        textSecondary: Color(red: 140/255, green: 110/255, blue: 120/255),
+        textTertiary: Color(red: 185/255, green: 162/255, blue: 170/255),
+        card: Color(red: 255/255, green: 248/255, blue: 250/255),
+        cardBorder: Color(red: 235/255, green: 210/255, blue: 220/255),
+        cardElevated: Color(red: 253/255, green: 244/255, blue: 248/255),
+        divider: Color(red: 235/255, green: 210/255, blue: 220/255).opacity(0.4),
+        dotInactive: Color(red: 235/255, green: 210/255, blue: 220/255),
+        budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
+        morandiPalette: [
+            Color(red: 230/255, green: 195/255, blue: 205/255),
+            Color(red: 215/255, green: 185/255, blue: 200/255),
+            Color(red: 240/255, green: 210/255, blue: 218/255),
+            Color(red: 210/255, green: 190/255, blue: 210/255),
+            Color(red: 225/255, green: 200/255, blue: 210/255),
+            Color(red: 235/255, green: 205/255, blue: 215/255),
+            Color(red: 220/255, green: 192/255, blue: 205/255),
+            Color(red: 238/255, green: 215/255, blue: 222/255),
+        ]
+    )
+    
+    /// 秋日森林 — 琥珀棕金，大地暖色
+    static let autumnForest = ColorTheme(
+        id: "autumnForest",
+        name: "秋日森林",
         icon: "leaf.fill",
-        background: Color(red: 232/255, green: 245/255, blue: 233/255),
-        accent: Color(red: 46/255, green: 125/255, blue: 91/255),
-        positive: Color(red: 56/255, green: 142/255, blue: 60/255),
-        textPrimary: Color(red: 33/255, green: 43/255, blue: 35/255),
-        textSecondary: Color(red: 105/255, green: 126/255, blue: 110/255),
-        textTertiary: Color(red: 158/255, green: 176/255, blue: 162/255),
-        card: .white,
-        cardBorder: Color(red: 200/255, green: 224/255, blue: 204/255),
-        cardElevated: Color(red: 241/255, green: 250/255, blue: 242/255),
-        divider: Color(red: 200/255, green: 224/255, blue: 204/255).opacity(0.4),
-        dotInactive: Color(red: 200/255, green: 224/255, blue: 204/255),
-        budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
+        background: Color(red: 245/255, green: 238/255, blue: 225/255),
+        accent: Color(red: 180/255, green: 110/255, blue: 45/255),
+        positive: Color(red: 85/255, green: 130/255, blue: 75/255),
+        textPrimary: Color(red: 50/255, green: 38/255, blue: 25/255),
+        textSecondary: Color(red: 130/255, green: 112/255, blue: 90/255),
+        textTertiary: Color(red: 175/255, green: 160/255, blue: 140/255),
+        card: Color(red: 252/255, green: 248/255, blue: 240/255),
+        cardBorder: Color(red: 225/255, green: 212/255, blue: 192/255),
+        cardElevated: Color(red: 250/255, green: 244/255, blue: 234/255),
+        divider: Color(red: 225/255, green: 212/255, blue: 192/255).opacity(0.4),
+        dotInactive: Color(red: 225/255, green: 212/255, blue: 192/255),
+        budgetWarningPulse: Color(red: 210/255, green: 145/255, blue: 40/255),
         morandiPalette: [
-            Color(red: 165/255, green: 214/255, blue: 167/255),
-            Color(red: 178/255, green: 223/255, blue: 219/255),
-            Color(red: 200/255, green: 230/255, blue: 201/255),
-            Color(red: 185/255, green: 206/255, blue: 172/255),
-            Color(red: 174/255, green: 213/255, blue: 195/255),
-            Color(red: 199/255, green: 226/255, blue: 213/255),
-            Color(red: 188/255, green: 220/255, blue: 190/255),
-            Color(red: 206/255, green: 230/255, blue: 210/255),
+            Color(red: 200/255, green: 180/255, blue: 155/255),
+            Color(red: 185/255, green: 170/255, blue: 148/255),
+            Color(red: 175/255, green: 195/255, blue: 165/255),
+            Color(red: 210/255, green: 190/255, blue: 165/255),
+            Color(red: 190/255, green: 175/255, blue: 155/255),
+            Color(red: 195/255, green: 185/255, blue: 160/255),
+            Color(red: 205/255, green: 185/255, blue: 170/255),
+            Color(red: 180/255, green: 190/255, blue: 170/255),
         ]
     )
     
-    /// 海洋蓝 — Ocean blue, calm & cool
-    static let ocean = ColorTheme(
-        id: "ocean",
-        name: "海洋蓝",
+    // MARK: — 冷色系
+    
+    /// 海风轻拂 — 天际蓝，清新冷色亮调
+    static let oceanBreeze = ColorTheme(
+        id: "oceanBreeze",
+        name: "海风轻拂",
         icon: "water.waves",
-        background: Color(red: 227/255, green: 240/255, blue: 250/255),
-        accent: Color(red: 41/255, green: 118/255, blue: 184/255),
+        background: Color(red: 230/255, green: 242/255, blue: 252/255),
+        accent: Color(red: 30/255, green: 120/255, blue: 200/255),
         positive: Color(red: 56/255, green: 142/255, blue: 60/255),
-        textPrimary: Color(red: 26/255, green: 42/255, blue: 58/255),
-        textSecondary: Color(red: 100/255, green: 120/255, blue: 140/255),
-        textTertiary: Color(red: 150/255, green: 170/255, blue: 188/255),
+        textPrimary: Color(red: 22/255, green: 38/255, blue: 55/255),
+        textSecondary: Color(red: 90/255, green: 115/255, blue: 140/255),
+        textTertiary: Color(red: 145/255, green: 168/255, blue: 188/255),
         card: .white,
-        cardBorder: Color(red: 195/255, green: 218/255, blue: 238/255),
-        cardElevated: Color(red: 238/255, green: 246/255, blue: 252/255),
-        divider: Color(red: 195/255, green: 218/255, blue: 238/255).opacity(0.4),
-        dotInactive: Color(red: 195/255, green: 218/255, blue: 238/255),
+        cardBorder: Color(red: 198/255, green: 220/255, blue: 240/255),
+        cardElevated: Color(red: 240/255, green: 248/255, blue: 255/255),
+        divider: Color(red: 198/255, green: 220/255, blue: 240/255).opacity(0.4),
+        dotInactive: Color(red: 198/255, green: 220/255, blue: 240/255),
         budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
         morandiPalette: [
-            Color(red: 144/255, green: 202/255, blue: 249/255),
-            Color(red: 129/255, green: 212/255, blue: 250/255),
-            Color(red: 179/255, green: 229/255, blue: 252/255),
-            Color(red: 159/255, green: 196/255, blue: 230/255),
-            Color(red: 171/255, green: 205/255, blue: 239/255),
-            Color(red: 187/255, green: 222/255, blue: 251/255),
-            Color(red: 165/255, green: 210/255, blue: 235/255),
-            Color(red: 155/255, green: 195/255, blue: 228/255),
+            Color(red: 155/255, green: 200/255, blue: 235/255),
+            Color(red: 140/255, green: 195/255, blue: 230/255),
+            Color(red: 170/255, green: 210/255, blue: 240/255),
+            Color(red: 150/255, green: 190/255, blue: 225/255),
+            Color(red: 165/255, green: 205/255, blue: 235/255),
+            Color(red: 180/255, green: 215/255, blue: 242/255),
+            Color(red: 145/255, green: 195/255, blue: 228/255),
+            Color(red: 175/255, green: 208/255, blue: 238/255),
         ]
     )
     
-    /// 暗夜模式 — Dark mode with warm accent
-    static let darkNight = ColorTheme(
-        id: "darkNight",
-        name: "暗夜模式",
+    /// 薰衣草梦 — 柔紫淡雅，冷色柔调
+    static let lavenderDream = ColorTheme(
+        id: "lavenderDream",
+        name: "薰衣草梦",
+        icon: "sparkles",
+        background: Color(red: 245/255, green: 240/255, blue: 252/255),
+        accent: Color(red: 130/255, green: 90/255, blue: 200/255),
+        positive: Color(red: 70/255, green: 150/255, blue: 105/255),
+        textPrimary: Color(red: 38/255, green: 30/255, blue: 55/255),
+        textSecondary: Color(red: 110/255, green: 100/255, blue: 135/255),
+        textTertiary: Color(red: 165/255, green: 155/255, blue: 185/255),
+        card: Color(red: 252/255, green: 249/255, blue: 255/255),
+        cardBorder: Color(red: 220/255, green: 210/255, blue: 238/255),
+        cardElevated: Color(red: 248/255, green: 244/255, blue: 254/255),
+        divider: Color(red: 220/255, green: 210/255, blue: 238/255).opacity(0.4),
+        dotInactive: Color(red: 220/255, green: 210/255, blue: 238/255),
+        budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
+        morandiPalette: [
+            Color(red: 200/255, green: 186/255, blue: 225/255),
+            Color(red: 190/255, green: 180/255, blue: 215/255),
+            Color(red: 210/255, green: 195/255, blue: 230/255),
+            Color(red: 185/255, green: 175/255, blue: 210/255),
+            Color(red: 205/255, green: 190/255, blue: 222/255),
+            Color(red: 215/255, green: 200/255, blue: 232/255),
+            Color(red: 195/255, green: 185/255, blue: 218/255),
+            Color(red: 208/255, green: 195/255, blue: 228/255),
+        ]
+    )
+    
+    /// 极光冰原 — 冷色深调，极地感
+    static let arcticAurora = ColorTheme(
+        id: "arcticAurora",
+        name: "极光冰原",
+        icon: "snowflake",
+        background: Color(red: 18/255, green: 30/255, blue: 38/255),
+        accent: Color(red: 50/255, green: 210/255, blue: 170/255),
+        positive: Color(red: 80/255, green: 200/255, blue: 130/255),
+        textPrimary: Color(red: 220/255, green: 235/255, blue: 240/255),
+        textSecondary: Color(red: 140/255, green: 170/255, blue: 185/255),
+        textTertiary: Color(red: 95/255, green: 120/255, blue: 135/255),
+        card: Color(red: 28/255, green: 45/255, blue: 55/255),
+        cardBorder: Color(red: 50/255, green: 72/255, blue: 85/255),
+        cardElevated: Color(red: 35/255, green: 52/255, blue: 65/255),
+        divider: Color(red: 50/255, green: 72/255, blue: 85/255).opacity(0.4),
+        dotInactive: Color(red: 50/255, green: 72/255, blue: 85/255),
+        budgetWarningPulse: Color(red: 230/255, green: 175/255, blue: 60/255),
+        morandiPalette: [
+            Color(red: 55/255, green: 95/255, blue: 100/255),
+            Color(red: 50/255, green: 85/255, blue: 95/255),
+            Color(red: 60/255, green: 100/255, blue: 90/255),
+            Color(red: 48/255, green: 80/255, blue: 105/255),
+            Color(red: 58/255, green: 92/255, blue: 95/255),
+            Color(red: 52/255, green: 88/255, blue: 85/255),
+            Color(red: 62/255, green: 98/255, blue: 105/255),
+            Color(red: 55/255, green: 90/255, blue: 92/255),
+        ]
+    )
+    
+    // MARK: — 暗色系
+    
+    /// 午夜金辉 — 深色暖调，奢华金色
+    static let midnightGold = ColorTheme(
+        id: "midnightGold",
+        name: "午夜金辉",
         icon: "moon.stars.fill",
-        background: Color(red: 26/255, green: 26/255, blue: 46/255),
-        accent: Color(red: 224/255, green: 122/255, blue: 95/255),
-        positive: Color(red: 118/255, green: 185/255, blue: 128/255),
-        textPrimary: Color(red: 230/255, green: 228/255, blue: 240/255),
-        textSecondary: Color(red: 156/255, green: 154/255, blue: 175/255),
-        textTertiary: Color(red: 110/255, green: 108/255, blue: 130/255),
-        card: Color(red: 36/255, green: 36/255, blue: 66/255),
-        cardBorder: Color(red: 60/255, green: 58/255, blue: 90/255),
-        cardElevated: Color(red: 42/255, green: 42/255, blue: 72/255),
-        divider: Color(red: 60/255, green: 58/255, blue: 90/255).opacity(0.4),
-        dotInactive: Color(red: 60/255, green: 58/255, blue: 90/255),
-        budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
+        background: Color(red: 22/255, green: 20/255, blue: 28/255),
+        accent: Color(red: 218/255, green: 175/255, blue: 85/255),
+        positive: Color(red: 115/255, green: 185/255, blue: 120/255),
+        textPrimary: Color(red: 238/255, green: 232/255, blue: 220/255),
+        textSecondary: Color(red: 165/255, green: 155/255, blue: 140/255),
+        textTertiary: Color(red: 115/255, green: 108/255, blue: 98/255),
+        card: Color(red: 32/255, green: 30/255, blue: 42/255),
+        cardBorder: Color(red: 58/255, green: 54/255, blue: 68/255),
+        cardElevated: Color(red: 40/255, green: 38/255, blue: 52/255),
+        divider: Color(red: 58/255, green: 54/255, blue: 68/255).opacity(0.4),
+        dotInactive: Color(red: 58/255, green: 54/255, blue: 68/255),
+        budgetWarningPulse: Color(red: 218/255, green: 175/255, blue: 85/255),
         morandiPalette: [
-            Color(red: 72/255, green: 100/255, blue: 85/255),
-            Color(red: 68/255, green: 90/255, blue: 110/255),
-            Color(red: 100/255, green: 80/255, blue: 75/255),
-            Color(red: 88/255, green: 76/255, blue: 100/255),
-            Color(red: 95/255, green: 85/255, blue: 72/255),
-            Color(red: 70/255, green: 95/255, blue: 95/255),
-            Color(red: 98/255, green: 82/255, blue: 82/255),
-            Color(red: 78/255, green: 96/255, blue: 72/255),
+            Color(red: 95/255, green: 82/255, blue: 60/255),
+            Color(red: 85/255, green: 75/255, blue: 55/255),
+            Color(red: 75/255, green: 88/255, blue: 70/255),
+            Color(red: 100/255, green: 85/255, blue: 65/255),
+            Color(red: 80/255, green: 78/255, blue: 65/255),
+            Color(red: 90/255, green: 80/255, blue: 68/255),
+            Color(red: 88/255, green: 82/255, blue: 72/255),
+            Color(red: 78/255, green: 85/255, blue: 75/255),
         ]
     )
     
-    /// 莫兰迪粉 — Soft Morandi pink
-    static let morandiPink = ColorTheme(
-        id: "morandiPink",
-        name: "莫兰迪粉",
-        icon: "heart.fill",
-        background: Color(red: 245/255, green: 237/255, blue: 228/255),
-        accent: Color(red: 193/255, green: 124/255, blue: 116/255),
-        positive: Color(red: 120/255, green: 149/255, blue: 120/255),
-        textPrimary: Color(red: 62/255, green: 50/255, blue: 48/255),
-        textSecondary: Color(red: 145/255, green: 128/255, blue: 122/255),
-        textTertiary: Color(red: 185/255, green: 172/255, blue: 166/255),
-        card: Color(red: 250/255, green: 246/255, blue: 242/255),
-        cardBorder: Color(red: 225/255, green: 212/255, blue: 205/255),
-        cardElevated: Color(red: 248/255, green: 242/255, blue: 236/255),
-        divider: Color(red: 225/255, green: 212/255, blue: 205/255).opacity(0.4),
-        dotInactive: Color(red: 225/255, green: 212/255, blue: 205/255),
+    /// 深空黑 — 暗色冷调，极客科技风
+    static let deepSpace = ColorTheme(
+        id: "deepSpace",
+        name: "深空黑",
+        icon: "allergens.fill",
+        background: Color(red: 12/255, green: 12/255, blue: 20/255),
+        accent: Color(red: 80/255, green: 140/255, blue: 255/255),
+        positive: Color(red: 60/255, green: 200/255, blue: 150/255),
+        textPrimary: Color(red: 230/255, green: 232/255, blue: 240/255),
+        textSecondary: Color(red: 135/255, green: 140/255, blue: 160/255),
+        textTertiary: Color(red: 85/255, green: 90/255, blue: 110/255),
+        card: Color(red: 22/255, green: 22/255, blue: 35/255),
+        cardBorder: Color(red: 45/255, green: 45/255, blue: 65/255),
+        cardElevated: Color(red: 28/255, green: 28/255, blue: 42/255),
+        divider: Color(red: 45/255, green: 45/255, blue: 65/255).opacity(0.4),
+        dotInactive: Color(red: 45/255, green: 45/255, blue: 65/255),
+        budgetWarningPulse: Color(red: 255/255, green: 180/255, blue: 50/255),
+        morandiPalette: [
+            Color(red: 50/255, green: 60/255, blue: 95/255),
+            Color(red: 45/255, green: 55/255, blue: 85/255),
+            Color(red: 55/255, green: 65/255, blue: 100/255),
+            Color(red: 48/255, green: 58/255, blue: 90/255),
+            Color(red: 52/255, green: 62/255, blue: 92/255),
+            Color(red: 58/255, green: 68/255, blue: 98/255),
+            Color(red: 42/255, green: 52/255, blue: 82/255),
+            Color(red: 55/255, green: 60/255, blue: 88/255),
+        ]
+    )
+    
+    // MARK: — 极亮中性
+    
+    /// 极简白 — 纯白极简，石墨点缀
+    static let pureLight = ColorTheme(
+        id: "pureLight",
+        name: "极简白",
+        icon: "sun.min.fill",
+        background: Color(red: 248/255, green: 248/255, blue: 250/255),
+        accent: Color(red: 55/255, green: 55/255, blue: 65/255),
+        positive: Color(red: 46/255, green: 140/255, blue: 80/255),
+        textPrimary: Color(red: 25/255, green: 25/255, blue: 30/255),
+        textSecondary: Color(red: 105/255, green: 105/255, blue: 115/255),
+        textTertiary: Color(red: 165/255, green: 165/255, blue: 175/255),
+        card: .white,
+        cardBorder: Color(red: 228/255, green: 228/255, blue: 232/255),
+        cardElevated: Color(red: 245/255, green: 245/255, blue: 248/255),
+        divider: Color(red: 228/255, green: 228/255, blue: 232/255).opacity(0.4),
+        dotInactive: Color(red: 228/255, green: 228/255, blue: 232/255),
         budgetWarningPulse: Color(red: 230/255, green: 160/255, blue: 50/255),
         morandiPalette: [
-            Color(red: 210/255, green: 185/255, blue: 180/255),
-            Color(red: 195/255, green: 178/255, blue: 192/255),
-            Color(red: 220/255, green: 195/255, blue: 188/255),
-            Color(red: 205/255, green: 190/255, blue: 200/255),
-            Color(red: 215/255, green: 200/255, blue: 192/255),
-            Color(red: 200/255, green: 188/255, blue: 195/255),
-            Color(red: 225/255, green: 205/255, blue: 198/255),
-            Color(red: 195/255, green: 182/255, blue: 188/255),
+            Color(red: 195/255, green: 195/255, blue: 205/255),
+            Color(red: 205/255, green: 205/255, blue: 212/255),
+            Color(red: 185/255, green: 195/255, blue: 200/255),
+            Color(red: 200/255, green: 200/255, blue: 208/255),
+            Color(red: 190/255, green: 198/255, blue: 205/255),
+            Color(red: 210/255, green: 208/255, blue: 215/255),
+            Color(red: 198/255, green: 200/255, blue: 210/255),
+            Color(red: 188/255, green: 192/255, blue: 202/255),
         ]
     )
     
     /// All available themes in display order
     static let allThemes: [ColorTheme] = [
-        .warmCream, .mint, .ocean, .darkNight, .morandiPink
+        .warmCream, .sunsetGlow, .cherryBlossom, .autumnForest,
+        .oceanBreeze, .lavenderDream, .arcticAurora,
+        .midnightGold, .deepSpace, .pureLight,
     ]
 }
 

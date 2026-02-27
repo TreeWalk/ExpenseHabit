@@ -78,8 +78,6 @@ struct SkillListView: View {
                 }
             }
         }
-        .navigationTitle("SkillCost")
-        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: { 

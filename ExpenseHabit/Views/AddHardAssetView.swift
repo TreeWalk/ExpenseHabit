@@ -113,8 +113,6 @@ struct AddHardAssetView: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
             }
-            .navigationTitle("添加器材")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }

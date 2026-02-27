@@ -197,8 +197,6 @@ struct SkillDetailView: View {
                 }
             }
         }
-        .navigationTitle(skill.title)
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // 左侧：简单编辑按鈕
             ToolbarItem(placement: .topBarLeading) {
@@ -492,8 +490,6 @@ struct HardAssetListView: View {
                 .scrollContentBackground(.hidden)
             }
         }
-        .navigationTitle("器材详情")
-        .navigationBarTitleDisplayMode(.inline)
     }
     
     private var emptyState: some View {
@@ -588,8 +584,6 @@ struct SoftAssetListView: View {
                 .scrollContentBackground(.hidden)
             }
         }
-        .navigationTitle("时间经历")
-        .navigationBarTitleDisplayMode(.inline)
     }
     
     private var emptyState: some View {
@@ -698,8 +692,6 @@ struct SkillEditSheet: View {
                     }
                 }
             }
-            .navigationTitle("编辑技能")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }

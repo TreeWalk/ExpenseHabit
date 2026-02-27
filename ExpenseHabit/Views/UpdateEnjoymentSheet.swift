@@ -35,8 +35,6 @@ struct UpdateEnjoymentSheet: View {
             }
             .padding(Design.Spacing.md)
             .background(Design.Colors.background.ignoresSafeArea())
-            .navigationTitle("调整爽感")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }

@@ -42,8 +42,6 @@ struct WidgetEditorView: View {
                     .padding(Design.Spacing.md)
                 }
             }
-            .navigationTitle("组件画廊")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("关闭") {
@@ -331,8 +329,6 @@ struct WidgetEditorView: View {
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle("选择技能")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("取消") {

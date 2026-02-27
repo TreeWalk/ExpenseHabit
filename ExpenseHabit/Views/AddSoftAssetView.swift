@@ -79,8 +79,6 @@ struct AddSoftAssetView: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
             }
-            .navigationTitle("补录时长")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }

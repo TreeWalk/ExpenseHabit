@@ -58,7 +58,6 @@ struct SettingsView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
-        .navigationTitle("设置")
         .toolbar {
             if isFocused {
                 ToolbarItem(placement: .topBarTrailing) {

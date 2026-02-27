@@ -46,7 +46,6 @@ struct WidgetHomeView: View {
                 }
             }
         }
-        .navigationTitle("首页")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack(spacing: Design.Spacing.sm) {

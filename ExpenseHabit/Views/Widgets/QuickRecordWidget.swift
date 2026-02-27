@@ -217,8 +217,6 @@ private struct QuickRecordSheet: View {
                 }
                 .padding(Design.Spacing.lg)
             }
-            .navigationTitle("快捷记录")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("取消") { dismiss() }

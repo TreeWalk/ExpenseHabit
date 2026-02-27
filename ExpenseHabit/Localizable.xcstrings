@@ -218,6 +218,7 @@
 
     },
     "SkillCost" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -487,9 +488,6 @@
           }
         }
       }
-    },
-    "器材详情" : {
-
     },
     "图标" : {
       "extractionState" : "stale",
@@ -955,9 +953,6 @@
         }
       }
     },
-    "时间经历" : {
-
-    },
     "时间记录" : {
 
     },
@@ -1238,6 +1233,7 @@
       }
     },
     "添加器材" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1434,6 +1430,7 @@
       }
     },
     "组件画廊" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1466,9 +1463,6 @@
     "继续 (Resume)" : {
 
     },
-    "编辑技能" : {
-
-    },
     "自定义你的首页" : {
       "localizations" : {
         "en" : {
@@ -1480,6 +1474,7 @@
       }
     },
     "补录时长" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1556,6 +1551,7 @@
       }
     },
     "调整爽感" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1600,6 +1596,7 @@
       }
     },
     "资产组合" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1695,9 +1692,6 @@
           }
         }
       }
-    },
-    "选择表情" : {
-
     },
     "选择要添加的组件" : {
       "localizations" : {

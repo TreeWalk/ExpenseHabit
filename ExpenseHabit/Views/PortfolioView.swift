@@ -55,7 +55,6 @@ struct PortfolioView: View {
                 }
             }
         }
-        .navigationTitle("资产组合")
     }
     
     // MARK: - Empty State

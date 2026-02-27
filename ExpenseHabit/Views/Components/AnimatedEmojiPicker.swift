@@ -115,8 +115,6 @@ struct AnimatedEmojiPicker: View {
                 }
             }
             .background(Design.Colors.background.ignoresSafeArea())
-            .navigationTitle("选择表情")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
