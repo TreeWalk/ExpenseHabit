@@ -357,22 +357,43 @@ private struct WidgetDropDelegate: DropDelegate {
     }
 }
 
-// MARK: - Wiggle Modifier
+// MARK: - Wiggle Modifier (iOS-style jiggle)
 
 struct WiggleModifier: ViewModifier {
     let isWiggling: Bool
     
-    private let amplitude: Double = 0.7
+    @State private var animating = false
+    
+    // Randomize per-instance for organic feel
+    private let amplitude: Double = Double.random(in: 0.6...1.0)
+    private let duration: Double = Double.random(in: 0.10...0.16)
     
     func body(content: Content) -> some View {
         content
-            .rotationEffect(.degrees(isWiggling ? amplitude : 0))
+            .rotationEffect(.degrees(isWiggling ? (animating ? amplitude : -amplitude) : 0))
+            .offset(y: isWiggling ? (animating ? 0.5 : -0.5) : 0)
             .animation(
                 isWiggling
-                ? .easeInOut(duration: 0.14).repeatForever(autoreverses: true)
-                : .spring(response: 0.3, dampingFraction: 0.7),
+                    ? .easeInOut(duration: duration).repeatForever(autoreverses: true)
+                    : .spring(response: 0.3, dampingFraction: 0.7),
+                value: animating
+            )
+            .animation(
+                .spring(response: 0.3, dampingFraction: 0.7),
                 value: isWiggling
             )
+            .onChange(of: isWiggling) { _, newValue in
+                if newValue {
+                    animating = true
+                } else {
+                    animating = false
+                }
+            }
+            .onAppear {
+                if isWiggling {
+                    animating = true
+                }
+            }
     }
 }
 

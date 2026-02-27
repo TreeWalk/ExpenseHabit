@@ -59,6 +59,18 @@ struct WidgetCardView: View {
             TopSkillWidget(size: config.size)
         case .skillDetail:
             SkillDetailWidget(size: config.size, boundSkillTitle: config.boundSkillTitle)
+        case .pieChart:
+            PieChartWidget(size: config.size)
+        case .barChart:
+            BarChartWidget(size: config.size)
+        case .weekOverview:
+            WeekWidget(size: config.size)
+        case .calendarHeatmap:
+            CalendarWidget(size: config.size)
+        case .quickRecord:
+            QuickRecordWidget(size: config.size)
+        case .quickStart:
+            QuickStartWidget(size: config.size)
         }
     }
     

@@ -91,14 +91,27 @@ struct AnimatedEmojiView: View {
         "🏕": "emoji_1f3d5",   // camping (outdoor)
     ]
 
+    private static let availableAnimationNames: Set<String> = {
+        Set(
+            bundledAnimations.values.filter { name in
+                Bundle.main.url(forResource: name, withExtension: "json") != nil
+            }
+        )
+    }()
+    
+    static func hasBundledAnimation(named name: String) -> Bool {
+        availableAnimationNames.contains(name)
+    }
+    
     private var animationName: String? {
-        Self.bundledAnimations[emoji]
+        guard let name = Self.bundledAnimations[emoji] else { return nil }
+        guard Self.hasBundledAnimation(named: name) else { return nil }
+        return name
     }
 
     var body: some View {
         #if canImport(Lottie)
-        if let name = animationName,
-           Bundle.main.url(forResource: name, withExtension: "json") != nil {
+        if let name = animationName {
             LottieWrapper(name: name, loopMode: loopMode, isAnimating: isAnimating)
                 .frame(width: size, height: size)
                 .id("\(emoji)|\(name)")

@@ -43,6 +43,12 @@
 		AA000031 /* TopHobbyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000031 /* TopHobbyWidget.swift */; };
 		AA000032 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000032 /* WidgetCardView.swift */; };
 		AA000033 /* HobbyDetailWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000033 /* HobbyDetailWidget.swift */; };
+		AA000055 /* PieChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000055 /* PieChartWidget.swift */; };
+		AA000056 /* BarChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000056 /* BarChartWidget.swift */; };
+		AA000057 /* WeekWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000057 /* WeekWidget.swift */; };
+		AA000058 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000058 /* CalendarWidget.swift */; };
+		AA000059 /* QuickRecordWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000059 /* QuickRecordWidget.swift */; };
+		AA000060 /* QuickStartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000060 /* QuickStartWidget.swift */; };
 		AA000035 /* EnjoymentLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000035 /* EnjoymentLog.swift */; };
 		AA000036 /* UpdateEnjoymentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000036 /* UpdateEnjoymentSheet.swift */; };
 		AA000037 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000037 /* Localizable.xcstrings */; };
@@ -123,6 +129,12 @@
 		AB000031 /* TopHobbyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopHobbyWidget.swift; sourceTree = "<group>"; };
 		AB000032 /* WidgetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCardView.swift; sourceTree = "<group>"; };
 		AB000033 /* HobbyDetailWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HobbyDetailWidget.swift; sourceTree = "<group>"; };
+		AB000055 /* PieChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartWidget.swift; sourceTree = "<group>"; };
+		AB000056 /* BarChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarChartWidget.swift; sourceTree = "<group>"; };
+		AB000057 /* WeekWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekWidget.swift; sourceTree = "<group>"; };
+		AB000058 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
+		AB000059 /* QuickRecordWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordWidget.swift; sourceTree = "<group>"; };
+		AB000060 /* QuickStartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStartWidget.swift; sourceTree = "<group>"; };
 		AB000035 /* EnjoymentLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnjoymentLog.swift; sourceTree = "<group>"; };
 		AB000036 /* UpdateEnjoymentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateEnjoymentSheet.swift; sourceTree = "<group>"; };
 		AB000037 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -311,6 +323,12 @@
 				AB000031 /* TopHobbyWidget.swift */,
 				AB000032 /* WidgetCardView.swift */,
 				AB000033 /* HobbyDetailWidget.swift */,
+				AB000055 /* PieChartWidget.swift */,
+				AB000056 /* BarChartWidget.swift */,
+				AB000057 /* WeekWidget.swift */,
+				AB000058 /* CalendarWidget.swift */,
+				AB000059 /* QuickRecordWidget.swift */,
+				AB000060 /* QuickStartWidget.swift */,
 			);
 			path = Widgets;
 			sourceTree = "<group>";
@@ -486,6 +504,12 @@
 				AA000031 /* TopHobbyWidget.swift in Sources */,
 				AA000032 /* WidgetCardView.swift in Sources */,
 				AA000033 /* HobbyDetailWidget.swift in Sources */,
+				AA000055 /* PieChartWidget.swift in Sources */,
+				AA000056 /* BarChartWidget.swift in Sources */,
+				AA000057 /* WeekWidget.swift in Sources */,
+				AA000058 /* CalendarWidget.swift in Sources */,
+				AA000059 /* QuickRecordWidget.swift in Sources */,
+				AA000060 /* QuickStartWidget.swift in Sources */,
 				AA000039 /* LiveActivityManager.swift in Sources */,
 				AA000040 /* AnimatedEmojiView.swift in Sources */,
 				AA000050 /* AnimatedEmojiPicker.swift in Sources */,

@@ -30,7 +30,8 @@ struct AddSkillView: View {
                             VStack(spacing: Design.Spacing.sm) {
                                 AnimatedEmojiView(
                                     emoji: emoji.isEmpty ? Hobby.defaultEmoji : emoji,
-                                    size: 64
+                                    size: 64,
+                                    isAnimating: false
                                 )
                                 .frame(width: 80, height: 80)
                                 .background(Design.Colors.card)

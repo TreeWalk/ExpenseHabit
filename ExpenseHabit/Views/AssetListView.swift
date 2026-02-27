@@ -12,8 +12,18 @@ struct SkillListView: View {
     @State private var timer: Timer?
     @State private var skillToDelete: Hobby?
     
+    // 增加：控制提示词是否显示 (Prompt)
+    @AppStorage("hasSeenSkillListTip") private var hasSeenTip = false
+    
+    // 增加：空状态图标浮动动画
+    @State private var isSparkleFloating = false
+    
     private var budget: BudgetSettings? {
         budgetList.first
+    }
+    
+    private var shouldTick: Bool {
+        hobbies.contains(where: \.isSessionActive)
     }
     
     private let columns = [
@@ -38,6 +48,13 @@ struct SkillListView: View {
                                 .padding(.top, Design.Spacing.xs)
                         }
                         
+                        // 增加：气泡提示词 (Tooltip/Prompt)
+                        if !hasSeenTip {
+                            tipBanner
+                                .padding(.horizontal, Design.Spacing.md)
+                                .transition(.asymmetric(insertion: .scale.combined(with: .opacity), removal: .opacity))
+                        }
+                        
                         LazyVGrid(columns: columns, spacing: Design.Spacing.sm) {
                             ForEach(hobbies) { skill in
                                 NavigationLink(destination: SkillDetailView(skill: skill)) {
@@ -51,6 +68,8 @@ struct SkillListView: View {
                                         Label("删除技能", systemImage: "trash")
                                     }
                                 }
+                                // 添加滚动视差与缩放动效 (iOS 17+)
+                                .scrollTransitionIfAvailable()
                             }
                         }
                         .padding(.horizontal, Design.Spacing.md)
@@ -104,7 +123,10 @@ struct SkillListView: View {
         }
         .onAppear {
             ensureBudgetExists()
-            startTimer()
+            updateTimerState()
+        }
+        .onChange(of: shouldTick) { _, _ in
+            updateTimerState()
         }
         .onDisappear { stopTimer() }
     }
@@ -186,13 +208,63 @@ struct SkillListView: View {
         }
     }
     
+    // MARK: - Prompts & Tooltips
+    
+    private var tipBanner: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "lightbulb.fill")
+                .foregroundStyle(.yellow)
+                .font(.system(size: 16))
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text("快速提示")
+                    .font(Design.Fonts.label(size: 14))
+                    .foregroundStyle(Design.Colors.textPrimary)
+                Text("点击卡片可查看技能详情与记录，长按卡片可以进行删除。")
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer()
+            
+            Button(action: {
+                withAnimation {
+                    hasSeenTip = true
+                }
+            }) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                    .padding(6)
+                    .background(Color.black.opacity(0.05))
+                    .clipShape(Circle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(Design.Spacing.md)
+        .background(Design.Colors.accent.opacity(0.08)) // 微妙的高亮背景
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.accent.opacity(0.2), lineWidth: 1)
+        )
+    }
+    
     // MARK: - Empty State
     
     private var emptyState: some View {
         VStack(spacing: Design.Spacing.lg) {
             Image(systemName: "sparkles")
                 .font(.system(size: 72))
-                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
+                .foregroundStyle(
+                    LinearGradient(colors: [Design.Colors.accent, .yellow], startPoint: .topLeading, endPoint: .bottomTrailing)
+                )
+                .scaleEffect(isSparkleFloating ? 1.05 : 0.95)
+                .offset(y: isSparkleFloating ? -8 : 8)
+                .animation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true), value: isSparkleFloating)
+                .onAppear {
+                    isSparkleFloating = true
+                }
             
             VStack(spacing: Design.Spacing.sm) {
                 Text("还没有记录任何技能")
@@ -224,14 +296,24 @@ struct SkillListView: View {
     // MARK: - Timer
     
     private func startTimer() {
+        guard timer == nil else { return }
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             currentTime = Date()
         }
+        timer?.tolerance = 0.2
     }
     
     private func stopTimer() {
         timer?.invalidate()
         timer = nil
+    }
+    
+    private func updateTimerState() {
+        if shouldTick {
+            startTimer()
+        } else {
+            stopTimer()
+        }
     }
     
     private func ensureBudgetExists() {
@@ -292,6 +374,8 @@ struct SkillCard: View {
                     .font(Design.Fonts.delta(size: 28))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
+                    .contentTransition(.numericText(value: cph)) // 增加：数字滚动动画
+                    .animation(.spring(response: 0.3, dampingFraction: 0.6), value: cph)
                 Text("/h")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -355,4 +439,22 @@ private func blendColor(_ color1: Color, with color2: Color, by fraction: CGFloa
         blue: b1 + (b2 - b1) * fraction,
         opacity: a1 + (a2 - a1) * fraction
     )
+}
+
+// MARK: - View Extensions
+
+extension View {
+    /// 兼容 iOS 17 的滚动视差效果
+    @ViewBuilder
+    func scrollTransitionIfAvailable() -> some View {
+        if #available(iOS 17.0, *) {
+            self.scrollTransition(.animated.threshold(.visible(0.1))) { content, phase in
+                content
+                    .opacity(phase.isIdentity ? 1.0 : 0.8)
+                    .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
+            }
+        } else {
+            self
+        }
+    }
 }

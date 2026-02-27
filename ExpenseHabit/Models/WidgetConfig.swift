@@ -12,6 +12,12 @@ enum WidgetType: String, CaseIterable, Codable {
     case quickAction = "quick_action"
     case topSkill = "top_skill"
     case skillDetail = "skill_detail"
+    case pieChart = "pie_chart"
+    case barChart = "bar_chart"
+    case weekOverview = "week_overview"
+    case calendarHeatmap = "calendar_heatmap"
+    case quickRecord = "quick_record"
+    case quickStart = "quick_start"
     
     var displayName: String {
         switch self {
@@ -23,6 +29,12 @@ enum WidgetType: String, CaseIterable, Codable {
         case .quickAction: return String(localized: "快捷操作", bundle: AppLocale.bundle)
         case .topSkill: return String(localized: "效率排行", bundle: AppLocale.bundle)
         case .skillDetail: return String(localized: "技能详情", bundle: AppLocale.bundle)
+        case .pieChart: return String(localized: "费用分布", bundle: AppLocale.bundle)
+        case .barChart: return String(localized: "活动统计", bundle: AppLocale.bundle)
+        case .weekOverview: return String(localized: "本周概览", bundle: AppLocale.bundle)
+        case .calendarHeatmap: return String(localized: "活动日历", bundle: AppLocale.bundle)
+        case .quickRecord: return String(localized: "快捷记录", bundle: AppLocale.bundle)
+        case .quickStart: return String(localized: "快捷开始", bundle: AppLocale.bundle)
         }
     }
     
@@ -36,6 +48,12 @@ enum WidgetType: String, CaseIterable, Codable {
         case .quickAction: return "⚡️"
         case .topSkill: return "🏆"
         case .skillDetail: return "🎯"
+        case .pieChart: return "🥧"
+        case .barChart: return "📊"
+        case .weekOverview: return "📅"
+        case .calendarHeatmap: return "🗓"
+        case .quickRecord: return "📝"
+        case .quickStart: return "🚀"
         }
     }
     
@@ -49,6 +67,12 @@ enum WidgetType: String, CaseIterable, Codable {
         case .quickAction: return String(localized: "快速添加技能或开始计时", bundle: AppLocale.bundle)
         case .topSkill: return String(localized: "CPH 最优的技能排名", bundle: AppLocale.bundle)
         case .skillDetail: return String(localized: "展示单个技能的完整信息", bundle: AppLocale.bundle)
+        case .pieChart: return String(localized: "各技能费用分布饼状图", bundle: AppLocale.bundle)
+        case .barChart: return String(localized: "最近 7 天活动时长柱状图", bundle: AppLocale.bundle)
+        case .weekOverview: return String(localized: "本周 7 天活动概览", bundle: AppLocale.bundle)
+        case .calendarHeatmap: return String(localized: "月度活动热力日历", bundle: AppLocale.bundle)
+        case .quickRecord: return String(localized: "一键快速记录费用", bundle: AppLocale.bundle)
+        case .quickStart: return String(localized: "快速选择技能开始计时", bundle: AppLocale.bundle)
         }
     }
     
@@ -63,6 +87,12 @@ enum WidgetType: String, CaseIterable, Codable {
         case .quickAction: return [.small, .medium]
         case .topSkill: return [.medium, .large]
         case .skillDetail: return [.small, .medium, .large]
+        case .pieChart: return [.small, .medium, .large]
+        case .barChart: return [.medium, .large]
+        case .weekOverview: return [.medium, .large]
+        case .calendarHeatmap: return [.medium, .large]
+        case .quickRecord: return [.small, .medium]
+        case .quickStart: return [.small, .medium]
         }
     }
     

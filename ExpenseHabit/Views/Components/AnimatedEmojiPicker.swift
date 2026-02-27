@@ -3,19 +3,17 @@ import SwiftUI
 // MARK: - Emoji Data Model
 
 struct EmojiItem: Identifiable {
-    let id = UUID()
     let emoji: String
     let label: String
     /// Lottie JSON filename in bundle (nil = static system emoji only)
     let animationName: String?
-
-    var isAnimated: Bool {
-        return animationName != nil && hasAnimation
+    
+    var id: String {
+        "\(emoji)|\(animationName ?? "static")"
     }
 
-    private var hasAnimation: Bool {
-        guard let name = animationName else { return false }
-        return Bundle.main.url(forResource: name, withExtension: "json") != nil
+    var isAnimated: Bool {
+        animationName != nil
     }
 }
 
@@ -33,6 +31,11 @@ enum EmojiCatalog {
         EmojiItem(emoji: "🎾", label: "网球",  animationName: "emoji_1f3be"),
         EmojiItem(emoji: "🏕", label: "露营",  animationName: "emoji_1f3d5"),
     ]
+    
+    static let availableAnimated: [EmojiItem] = animated.filter { item in
+        guard let name = item.animationName else { return false }
+        return AnimatedEmojiView.hasBundledAnimation(named: name)
+    }
 
     // Common static emojis grouped by category (no Lottie files needed)
     static let staticCategories: [(title: String, items: [EmojiItem])] = [
@@ -161,9 +164,8 @@ struct AnimatedEmojiPicker: View {
     // MARK: - Animated Grid
 
     private var animatedGrid: some View {
-        let available = EmojiCatalog.animated.filter { $0.isAnimated }
         return LazyVGrid(columns: columns, spacing: 10) {
-            ForEach(available) { item in
+            ForEach(EmojiCatalog.availableAnimated) { item in
                 emojiCell(item)
             }
         }
@@ -175,8 +177,8 @@ struct AnimatedEmojiPicker: View {
     private var allEmojiContent: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.lg) {
             // Animated section in "All" tab
-            if !EmojiCatalog.animated.filter({ $0.isAnimated }).isEmpty {
-                categorySection(title: "动态 ⚡", items: EmojiCatalog.animated.filter { $0.isAnimated })
+            if !EmojiCatalog.availableAnimated.isEmpty {
+                categorySection(title: "动态 ⚡", items: EmojiCatalog.availableAnimated)
             }
 
             // Static categories
@@ -260,7 +262,7 @@ struct AnimatedEmojiPicker: View {
         }) {
             ZStack(alignment: .topTrailing) {
                 VStack(spacing: 4) {
-                    AnimatedEmojiView(emoji: item.emoji, size: 40)
+                    AnimatedEmojiView(emoji: item.emoji, size: 40, isAnimating: isSelected)
                         .frame(width: 48, height: 48)
 
                     Text(item.label)

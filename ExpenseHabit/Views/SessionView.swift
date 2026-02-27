@@ -17,6 +17,14 @@ struct SkillDetailView: View {
     @State private var showParticles = false
     @State private var showEditInfo = false  // 编辑名称 + emoji
     
+    private var isOverlayPresented: Bool {
+        showEditInfo || showAddHardAsset || showAddSoftAsset || showUpdateEnjoyment || showEndSessionRating
+    }
+    
+    private var shouldTick: Bool {
+        skill.isSessionActive && !skill.isPaused && !isOverlayPresented
+    }
+    
     private var realtimeCPH: Double {
         skill.realtimeCPH(at: currentTime)
     }
@@ -242,7 +250,10 @@ struct SkillDetailView: View {
                 }
         }
         .onAppear {
-            if skill.isSessionActive { startTimer() }
+            updateTimerState()
+        }
+        .onChange(of: shouldTick) { _, _ in
+            updateTimerState()
         }
         .onDisappear { stopTimer() }
     }
@@ -362,7 +373,7 @@ struct SkillDetailView: View {
             skill.startSession()
             HapticManager.sessionStart()
             showParticles = true
-            startTimer()
+            updateTimerState()
             // Start Live Activity
             LiveActivityManager.shared.startActivity(skill: skill)
         }
@@ -375,6 +386,7 @@ struct SkillDetailView: View {
         } else {
             skill.pauseSession()
         }
+        updateTimerState()
         // Update Live Activity state
         LiveActivityManager.shared.updateActivity(skill: skill)
     }
@@ -390,6 +402,14 @@ struct SkillDetailView: View {
     private func stopTimer() {
         timer?.invalidate()
         timer = nil
+    }
+    
+    private func updateTimerState() {
+        if shouldTick {
+            startTimer()
+        } else {
+            stopTimer()
+        }
     }
     
     private func formatDuration(_ seconds: Double) -> String {
@@ -630,7 +650,7 @@ struct SkillEditSheet: View {
                                 showEmojiPicker = true
                             } label: {
                                 ZStack(alignment: .bottomTrailing) {
-                                    AnimatedEmojiView(emoji: previewEmoji, size: 80)
+                                    AnimatedEmojiView(emoji: previewEmoji, size: 80, isAnimating: false)
                                         .frame(width: 96, height: 96)
                                         .background(Design.Colors.card)
                                         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))

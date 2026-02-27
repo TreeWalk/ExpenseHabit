@@ -192,6 +192,18 @@ struct WidgetEditorView: View {
             TopSkillWidget(size: size)
         case .skillDetail:
             SkillDetailWidget(size: size, boundSkillTitle: nil)
+        case .pieChart:
+            PieChartWidget(size: size)
+        case .barChart:
+            BarChartWidget(size: size)
+        case .weekOverview:
+            WeekWidget(size: size)
+        case .calendarHeatmap:
+            CalendarWidget(size: size)
+        case .quickRecord:
+            QuickRecordWidget(size: size)
+        case .quickStart:
+            QuickStartWidget(size: size)
         }
     }
     
