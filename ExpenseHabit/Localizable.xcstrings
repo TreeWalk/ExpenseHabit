@@ -173,6 +173,9 @@
         }
       }
     },
+    "CPH 冷启动平滑算法" : {
+
+    },
     "CPH 过高警告 · 仍可录入，但请谨慎" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -313,6 +316,9 @@
 
     },
     "关闭后，将不再显示在灵动岛和锁屏实时活动" : {
+
+    },
+    "冷启动平滑中 · 时长样本不足 %lldh" : {
 
     },
     "分钟" : {
@@ -549,7 +555,14 @@
         }
       }
     },
+    "已抵消 %d 杯咖啡 ☕" : {
+
+    },
+    "已抵消 %d%% 杯咖啡" : {
+
+    },
     "已抵消 %lld 杯咖啡 ☕" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -560,6 +573,7 @@
       }
     },
     "已抵消 %lld%% 杯咖啡" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -598,6 +612,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Average Cost Per Hour"
+          }
+        }
+      }
+    },
+    "平滑公式：CPH = (总成本 + 先验成本) / (总时长 + 先验时长)。当前先验约为 ¥%lld/h × %lldh。" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "平滑公式：CPH = (总成本 + 先验成本) / (总时长 + 先验时长)。当前先验约为 ¥%1$lld/h × %2$lldh。"
           }
         }
       }
@@ -674,6 +698,9 @@
           }
         }
       }
+    },
+    "当投入时长很小时，直接用“总成本 / 总时长”会出现极端值。" : {
+
     },
     "快捷操作" : {
       "localizations" : {
@@ -838,6 +865,9 @@
           }
         }
       }
+    },
+    "数据采集中" : {
+
     },
     "无感" : {
       "localizations" : {
@@ -1270,12 +1300,25 @@
     "确认删除" : {
 
     },
+    "稳定期 · 当前为真实 CPH" : {
+
+    },
     "算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Algorithm + Data Structure = Passion Management\nEliminate ambiguity. Quantify value."
+          }
+        }
+      }
+    },
+    "系统分三段显示：< %lldh 为数据采集期；%lld-%lldh 为平滑过渡期；>= %lldh 切换为真实 CPH。" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "系统分三段显示：< %1$lldh 为数据采集期；%2$lld-%3$lldh 为平滑过渡期；>= %4$lldh 切换为真实 CPH。"
           }
         }
       }
@@ -1492,6 +1535,9 @@
       }
     },
     "输入其他表情" : {
+
+    },
+    "过渡期平滑中 · 置信度 %lld%%" : {
 
     },
     "还有 %lld 个..." : {

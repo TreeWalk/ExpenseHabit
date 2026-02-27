@@ -69,6 +69,19 @@ struct SkillDetailView: View {
                         color: Design.Colors.textPrimary
                     )
                     
+                    Group {
+                        if skill.totalHours < Hobby.cphDataCollectionHours {
+                            Text("冷启动平滑中 · 时长样本不足 \(Int(Hobby.cphDataCollectionHours))h")
+                        } else if skill.totalHours < Hobby.cphStableHours {
+                            Text("过渡期平滑中 · 置信度 \(Int((skill.cphConfidence * 100).rounded()))%")
+                        } else {
+                            Text("稳定期 · 当前为真实 CPH")
+                        }
+                    }
+                    .font(Design.Fonts.label(size: 11))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                    .padding(.top, 2)
+                    
                     Spacer().frame(height: Design.Spacing.md)
                     
                     // 爽感点位 (可点击调整)
@@ -111,7 +124,12 @@ struct SkillDetailView: View {
                     
                     // Bento Delta — sessionDrop = CPH before session - realtime CPH
                     BentoDeltaRow(
-                        sessionDrop: max(0, skill.cph - realtimeCPH),
+                        sessionDrop: {
+                            let rawDrop = skill.cph - realtimeCPH
+                            guard rawDrop.isFinite, rawDrop > 0 else { return 0 }
+                            return rawDrop
+                        }(),
+                        cphConfidence: skill.cphConfidence,
                         tier: skill.achievementTier,
                         totalHours: skill.totalHours
                     )
@@ -362,9 +380,11 @@ struct SkillDetailView: View {
     }
     
     private func startTimer() {
-        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
+        guard timer == nil else { return }
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             currentTime = Date()
         }
+        timer?.tolerance = 0.2
     }
     
     private func stopTimer() {
@@ -373,7 +393,8 @@ struct SkillDetailView: View {
     }
     
     private func formatDuration(_ seconds: Double) -> String {
-        let totalSeconds = Int(seconds)
+        let safeSeconds = seconds.isFinite ? max(0, seconds) : 0
+        let totalSeconds = Int(safeSeconds.rounded(.down))
         let h = totalSeconds / 3600
         let m = (totalSeconds % 3600) / 60
         let s = totalSeconds % 60

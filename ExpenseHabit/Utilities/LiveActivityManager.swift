@@ -21,7 +21,7 @@ final class LiveActivityManager {
     static let shared = LiveActivityManager()
     
     // Store multiple activities by stable model id (title can change during edit)
-    private var activeActivities: [PersistentIdentifier: Activity<SessionActivityAttributes>] = [:]
+    private var activeActivities: [String: Activity<SessionActivityAttributes>] = [:]
     
     private init() {}
     
@@ -46,30 +46,37 @@ final class LiveActivityManager {
             Task { await existing.end(nil, dismissalPolicy: .immediate) }
         }
         
-        let attributes = SessionActivityAttributes(
-            startTime: Date()
-        )
+        let title = skill.title
+        let emoji = skill.displayEmoji
+        let now = Date()
         
-        let state = SessionActivityAttributes.ContentState(
-            skillTitle: skill.title,
-            skillEmoji: skill.displayEmoji,
-            accumulatedSeconds: 0,
-            isPaused: false,
-            timerResumeDate: Date()
-        )
-        
-        let content = ActivityContent(state: state, staleDate: nil)
-        
-        do {
-            let activity = try Activity.request(
-                attributes: attributes,
-                content: content,
-                pushType: nil
+        // Avoid blocking the main thread when requesting activity from the system service.
+        Task.detached(priority: .utility) {
+            let attributes = SessionActivityAttributes(startTime: now)
+            let state = SessionActivityAttributes.ContentState(
+                skillTitle: title,
+                skillEmoji: emoji,
+                accumulatedSeconds: 0,
+                isPaused: false,
+                timerResumeDate: now
             )
-            activeActivities[skillKey] = activity
-            print("[LiveActivity] Started: \(activity.id)")
-        } catch {
-            print("[LiveActivity] Failed to start: \(error)")
+            let content = ActivityContent(state: state, staleDate: nil)
+            
+            do {
+                let activity = try Activity.request(
+                    attributes: attributes,
+                    content: content,
+                    pushType: nil
+                )
+                await MainActor.run {
+                    LiveActivityManager.shared.activeActivities[skillKey] = activity
+                    print("[LiveActivity] Started: \(activity.id)")
+                }
+            } catch {
+                await MainActor.run {
+                    print("[LiveActivity] Failed to start: \(error)")
+                }
+            }
         }
     }
     
@@ -84,7 +91,8 @@ final class LiveActivityManager {
 
         guard let activity = activeActivities[key(for: skill)] else { return }
         
-        let accumulated = Int(skill.pausedElapsed)
+        let safePaused = skill.pausedElapsed.isFinite ? max(0, skill.pausedElapsed) : 0
+        let accumulated = Int(min(Double(Int.max), safePaused.rounded(.down)))
         let state = SessionActivityAttributes.ContentState(
             skillTitle: skill.title,
             skillEmoji: skill.displayEmoji,
@@ -137,7 +145,7 @@ final class LiveActivityManager {
         activeActivities.removeAll()
     }
     
-    private func key(for skill: Hobby) -> PersistentIdentifier {
-        skill.persistentModelID
+    private func key(for skill: Hobby) -> String {
+        String(describing: skill.persistentModelID)
     }
 }

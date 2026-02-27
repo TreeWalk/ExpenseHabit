@@ -29,6 +29,16 @@ final class Hobby {
     /// Default emoji shown when user hasn't picked one
     static let defaultEmoji = "🎯"
     
+    // MARK: - CPH Cold-start Strategy
+    
+    /// Below this threshold, CPH should be treated as low-confidence cold-start data.
+    static let cphDataCollectionHours: Double = 2
+    /// Above this threshold, CPH can switch to raw value without smoothing.
+    static let cphStableHours: Double = 10
+    /// Bayesian-style prior to prevent extreme CPH when hours are tiny.
+    static let cphPriorHours: Double = 5
+    static let cphPriorPerHour: Double = 80
+    
     /// The emoji to display — falls back to default if empty
     var displayEmoji: String {
         emoji.isEmpty ? Self.defaultEmoji : emoji
@@ -56,42 +66,82 @@ final class Hobby {
     }
     
     var totalSeconds: Double {
-        softAssets.reduce(0) { $0 + $1.duration }
+        softAssets.reduce(0) { total, asset in
+            let duration = asset.duration
+            guard duration.isFinite, duration > 0 else { return total }
+            return total + duration
+        }
     }
     
     var totalHours: Double {
         totalSeconds / 3600.0
     }
     
+    /// 0.0...1.0 confidence for CPH reliability.
+    var cphConfidence: Double {
+        guard totalHours.isFinite, totalHours > 0 else { return 0 }
+        return min(1, max(0, totalHours / Self.cphStableHours))
+    }
+    
+    var isCPHDataCollecting: Bool {
+        totalHours < Self.cphDataCollectionHours
+    }
+    
+    private func smoothedCPH(forHours hours: Double) -> Double {
+        let safeHours = max(0, hours)
+        let priorCost = Self.cphPriorPerHour * Self.cphPriorHours
+        let denominator = safeHours + Self.cphPriorHours
+        guard denominator > 0 else { return 0 }
+        return (totalCost + priorCost) / denominator
+    }
+    
+    private func effectiveCPH(forHours hours: Double) -> Double {
+        guard totalCost.isFinite, totalCost > 0 else { return 0 }
+        guard hours.isFinite else { return 0 }
+        let safeHours = max(0, hours)
+        // If there's no valid observed time yet, keep a finite prior-based value.
+        guard safeHours > 0 else { return Self.cphPriorPerHour }
+        
+        let raw = totalCost / safeHours
+        let smooth = smoothedCPH(forHours: safeHours)
+        if safeHours >= Self.cphStableHours, raw.isFinite {
+            return raw
+        }
+        return smooth
+    }
+    
     /// Cost Per Hour — the core metric
     var cph: Double {
-        let cost = totalCost
-        let hours = totalHours
-        guard hours > 0 else { return cost > 0 ? .infinity : 0 }
-        return cost / hours
+        effectiveCPH(forHours: totalHours)
     }
     
     /// Realtime CPH including current active session
     func realtimeCPH(at now: Date = Date()) -> Double {
         var seconds = totalSeconds
         if isSessionActive {
-            seconds += sessionElapsed(at: now)
+            let elapsed = sessionElapsed(at: now)
+            if elapsed.isFinite, elapsed > 0 {
+                seconds += elapsed
+            }
         }
+        guard seconds.isFinite else { return 0 }
         let hours = seconds / 3600.0
-        guard hours > 0 else { return totalCost > 0 ? .infinity : 0 }
-        return totalCost / hours
+        return effectiveCPH(forHours: hours)
     }
     
     /// Session elapsed time if active (accounts for pauses)
     func sessionElapsed(at now: Date = Date()) -> TimeInterval {
         guard isSessionActive else { return 0 }
+        let safePaused = pausedElapsed.isFinite ? max(0, pausedElapsed) : 0
         if isPaused {
             // When paused, only return the accumulated time
-            return pausedElapsed
+            return safePaused
         }
         // When running: accumulated paused time + current running segment
-        guard let start = sessionStartDate else { return pausedElapsed }
-        return pausedElapsed + now.timeIntervalSince(start)
+        guard let start = sessionStartDate else { return safePaused }
+        let running = now.timeIntervalSince(start)
+        guard running.isFinite else { return safePaused }
+        return max(0, safePaused + running)
     }
     
     /// Achievement tier based on total hours

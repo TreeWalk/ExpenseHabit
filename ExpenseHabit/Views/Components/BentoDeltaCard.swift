@@ -35,6 +35,7 @@ struct BentoDeltaCard: View {
 /// Two-column bento layout for session delta info
 struct BentoDeltaRow: View {
     let sessionDrop: Double
+    let cphConfidence: Double
     let tier: AchievementTier
     let totalHours: Double
     
@@ -44,7 +45,11 @@ struct BentoDeltaRow: View {
             BentoDeltaCard(title: "本次已降低", systemIcon: "arrow.down.right") {
                 VStack(alignment: .leading, spacing: 2) {
                     DeltaNumberView(value: sessionDrop, showArrow: true)
-                    if sessionDrop > 0 {
+                    if cphConfidence < 0.3 {
+                        Text("数据采集中")
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                    } else if sessionDrop > 0 {
                         EquivalenceView(drop: sessionDrop)
                     } else {
                         Text("开始计时吧")
@@ -75,13 +80,23 @@ struct EquivalenceView: View {
     let drop: Double
     
     private var equivalence: String {
-        if drop <= 0 { return String(localized: "开始计时吧", bundle: AppLocale.bundle) }
+        guard drop.isFinite, drop > 0 else {
+            return String(localized: "开始计时吧", bundle: AppLocale.bundle)
+        }
+
         let coffees = drop / 30.0 // ¥30 per coffee
+        guard coffees.isFinite, coffees > 0 else {
+            return String(localized: "开始计时吧", bundle: AppLocale.bundle)
+        }
+
         if coffees >= 1 {
-            return String(localized: "已抵消 \(Int(coffees)) 杯咖啡 ☕", bundle: AppLocale.bundle)
+            let safeCount = min(Int.max, max(0, Int(coffees.rounded(.down))))
+            let template = String(localized: "已抵消 %d 杯咖啡 ☕", bundle: AppLocale.bundle)
+            return String(format: template, locale: AppLocale.current, safeCount)
         } else {
-            let percentOfCoffee = Int(coffees * 100)
-            return String(localized: "已抵消 \(percentOfCoffee)% 杯咖啡", bundle: AppLocale.bundle)
+            let percentOfCoffee = min(99, max(0, Int((coffees * 100).rounded(.down))))
+            let template = String(localized: "已抵消 %d%% 杯咖啡", bundle: AppLocale.bundle)
+            return String(format: template, locale: AppLocale.current, percentOfCoffee)
         }
     }
     
@@ -95,6 +110,7 @@ struct EquivalenceView: View {
 #Preview {
     BentoDeltaRow(
         sessionDrop: 12.50,
+        cphConfidence: 0.8,
         tier: .enthusiast,
         totalHours: 520
     )
