@@ -17,6 +17,8 @@ struct SkillDetailView: View {
     @State private var showParticles = false
     @State private var showEditInfo = false  // 编辑名称 + emoji
     @State private var showImmersiveSession = false
+    /// CPH drop captured at the moment the session ends (shown after session completes)
+    @State private var lastSessionDrop: Double? = nil
     
     private var isOverlayPresented: Bool {
         showEditInfo || showAddHardAsset || showAddSoftAsset || showUpdateEnjoyment || showEndSessionRating
@@ -93,7 +95,7 @@ struct SkillDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.md)
                     
-                    // 爽感点位 (可点击调整)
+                    // 激情点位 (可点击调整)
                     Button(action: { 
                         HapticManager.buttonTapped()
                         showUpdateEnjoyment = true 
@@ -102,7 +104,7 @@ struct SkillDetailView: View {
                             WeightIndicator(valueIndex: skill.valueIndex)
                             
                             HStack(spacing: 4) {
-                                Text("爽感 \(skill.valueIndex)/10")
+                                Text("激情 \(skill.valueIndex)/10")
                                     .font(Design.Fonts.label(size: 11))
                                     .foregroundStyle(Design.Colors.textTertiary)
                                 Image(systemName: "pencil")
@@ -155,14 +157,8 @@ struct SkillDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.xl)
                     
-                    // Bento Delta — sessionDrop = CPH before session - realtime CPH
+                    // Bento Delta — tier card only; session drop shown in end-session sheet
                     BentoDeltaRow(
-                        sessionDrop: {
-                            let rawDrop = skill.cph - realtimeCPH
-                            guard rawDrop.isFinite, rawDrop > 0 else { return 0 }
-                            return rawDrop
-                        }(),
-                        cphConfidence: skill.cphConfidence,
                         tier: skill.achievementTier,
                         totalHours: skill.totalHours
                     )
@@ -261,16 +257,7 @@ struct SkillDetailView: View {
             UpdateEnjoymentSheet(skill: skill)
         }
         .sheet(isPresented: $showEndSessionRating) {
-            UpdateEnjoymentSheet(skill: skill)
-                .onDisappear {
-                    // When the sheet closes, actually end the session if it's still active
-                    if skill.isSessionActive {
-                        skill.endSession()
-                        HapticManager.sessionEnd(crossedThreshold: false)
-                        LiveActivityManager.shared.endActivity(skill: skill)
-                        stopTimer()
-                    }
-                }
+            UpdateEnjoymentSheet(skill: skill, sessionDrop: lastSessionDrop)
         }
         .fullScreenCover(isPresented: $showImmersiveSession) {
             ImmersiveSessionView(skill: skill)
@@ -393,9 +380,18 @@ struct SkillDetailView: View {
     private func toggleSession() {
         HapticManager.buttonTapped()
         if skill.isSessionActive {
-            // Ask for rating before ending
+            // Capture drop BEFORE ending — realtimeCPH still valid here
+            let rawDrop = skill.cph - realtimeCPH
+            lastSessionDrop = (rawDrop.isFinite && rawDrop > 0) ? rawDrop : nil
+            // End session immediately
+            skill.endSession()
+            HapticManager.sessionEnd(crossedThreshold: false)
+            LiveActivityManager.shared.endActivity(skill: skill)
+            stopTimer()
+            // Show rating sheet
             showEndSessionRating = true
         } else {
+            lastSessionDrop = nil   // Reset for new session
             skill.startSession()
             HapticManager.sessionStart()
             showParticles = true

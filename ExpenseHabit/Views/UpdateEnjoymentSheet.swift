@@ -2,39 +2,70 @@ import SwiftUI
 
 struct UpdateEnjoymentSheet: View {
     let skill: Hobby
+    /// CPH drop from this session — passed only when ending a session
+    var sessionDrop: Double? = nil
     @Environment(\.dismiss) private var dismiss
     
     @State private var score: Double
     @State private var note: String = ""
     
-    init(skill: Hobby) {
+    init(skill: Hobby, sessionDrop: Double? = nil) {
         self.skill = skill
+        self.sessionDrop = sessionDrop
         _score = State(initialValue: Double(skill.valueIndex))
     }
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: Design.Spacing.lg) {
-                EnjoymentSliderView(score: $score)
-                    .padding(.top, Design.Spacing.xl)
-                
-                // 备注
-                VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                    Text("备注 (可选)")
-                        .font(Design.Fonts.label())
-                        .foregroundStyle(Design.Colors.textSecondary)
+            ScrollView {
+                VStack(spacing: Design.Spacing.lg) {
                     
-                    TextField("为什么发生了变化？", text: $note)
-                        .textFieldStyle(.plain)
+                    // Session drop banner — only shown when ending a session
+                    if let drop = sessionDrop, drop > 0 {
+                        HStack(spacing: Design.Spacing.md) {
+                            Image(systemName: "arrow.down.right")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(Design.Colors.positive)
+                            
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("本次已降低")
+                                    .font(Design.Fonts.label(size: 11))
+                                    .foregroundStyle(Design.Colors.textTertiary)
+                                DeltaNumberView(value: drop, showArrow: false)
+                            }
+                            
+                            Spacer()
+                            
+                            if drop > 0 {
+                                EquivalenceView(drop: drop)
+                            }
+                        }
                         .padding(Design.Spacing.md)
-                        .background(Design.Colors.card)
+                        .background(Design.Colors.positive.opacity(0.08))
                         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+                    }
+                    
+                    EnjoymentSliderView(score: $score)
+                        .padding(.top, sessionDrop != nil ? 0 : Design.Spacing.md)
+                    
+                    // 备注
+                    VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                        Text("备注 (可选)")
+                            .font(Design.Fonts.label())
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        
+                        TextField("为什么发生了变化？", text: $note)
+                            .textFieldStyle(.plain)
+                            .padding(Design.Spacing.md)
+                            .background(Design.Colors.card)
+                            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+                    }
                 }
-                
-                Spacer()
+                .padding(Design.Spacing.md)
             }
-            .padding(Design.Spacing.md)
-            .background(Design.Colors.background.ignoresSafeArea())
+            .background(Design.Colors.background)
+            .navigationTitle(sessionDrop != nil ? "练习总结" : "记录心情")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
@@ -51,7 +82,7 @@ struct UpdateEnjoymentSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
     
     private var scoreColor: Color {
@@ -67,3 +98,4 @@ struct UpdateEnjoymentSheet: View {
         dismiss()
     }
 }
+

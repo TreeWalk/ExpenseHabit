@@ -386,7 +386,7 @@ struct PortfolioView: View {
             
             Spacer()
             
-            // 右侧：CPH + 爽感文字
+            // 右侧：CPH + 激情文字
             VStack(alignment: .trailing, spacing: 6) {
                 // CPH
                 HStack(alignment: .top, spacing: 0) {
@@ -404,7 +404,7 @@ struct PortfolioView: View {
                         .baselineOffset(10)
                 }
                 
-                // 爽感 — 纯文字
+                // 激情 — 纯文字
                 Text("爽 \(skill.valueIndex)/10")
                     .font(Design.Fonts.label(size: 10))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -431,7 +431,7 @@ enum SortOption: String, CaseIterable {
         case .cph: return "CPH"
         case .hours: return String(localized: "时长", bundle: AppLocale.bundle)
         case .cost: return String(localized: "费用", bundle: AppLocale.bundle)
-        case .value: return String(localized: "爽感", bundle: AppLocale.bundle)
+        case .value: return String(localized: "激情", bundle: AppLocale.bundle)
         }
     }
 }

@@ -32,46 +32,133 @@ struct BentoDeltaCard: View {
     }
 }
 
-/// Two-column bento layout for session delta info
+/// Single-card bento for achievement tier (session drop is shown in the end-session sheet)
+/// Redesigned bento for achievement tier with progress and next stage info
 struct BentoDeltaRow: View {
-    let sessionDrop: Double
-    let cphConfidence: Double
     let tier: AchievementTier
     let totalHours: Double
     
     var body: some View {
-        HStack(alignment: .top, spacing: Design.Spacing.sm) {
-            // Left: Session drop
-            BentoDeltaCard(title: "本次已降低", systemIcon: "arrow.down.right") {
-                VStack(alignment: .leading, spacing: 2) {
-                    DeltaNumberView(value: sessionDrop, showArrow: true)
-                    if cphConfidence < 0.3 {
-                        Text("数据采集中")
-                            .font(Design.Fonts.label(size: 12))
-                            .foregroundStyle(Design.Colors.textTertiary)
-                    } else if sessionDrop > 0 {
-                        EquivalenceView(drop: sessionDrop)
-                    } else {
-                        Text("开始计时吧")
-                            .font(Design.Fonts.label(size: 12))
-                            .foregroundStyle(Design.Colors.textTertiary)
-                    }
+        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+            // Header: Title + Session Time
+            HStack(spacing: 6) {
+                Image(systemName: tier.systemIcon)
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(Design.Colors.accent)
+                Text(String(localized: "当前等级", bundle: AppLocale.bundle))
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                Spacer()
+                HStack(spacing: 4) {
+                    Image(systemName: "timer")
+                        .font(.system(size: 10))
+                    let investedTemplate = String(localized: "%.1fh 投入", bundle: AppLocale.bundle)
+                    Text(String(format: investedTemplate, locale: AppLocale.current, totalHours))
+                        .monospacedDigit()
+                }
+                .font(Design.Fonts.label(size: 11))
+                .foregroundStyle(Design.Colors.textTertiary)
+            }
+            
+            HStack(alignment: .center, spacing: Design.Spacing.md) {
+                // Left Part: Tier Name and Reason
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(tier.localizedName)
+                        .font(Design.Fonts.headline(size: 26))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                    
+                    Text(tier.description)
+                        .font(Design.Fonts.label(size: 12))
+                        .foregroundStyle(Design.Colors.textSecondary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                
+                Spacer()
+                
+                // Right Part: Visual Badge
+                ZStack {
+                    Circle()
+                        .fill(Design.Colors.accent.opacity(0.1))
+                        .frame(width: 60, height: 60)
+                    
+                    Text(tier.icon)
+                        .font(.system(size: 36))
+                        .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
                 }
             }
             
-            // Right: Achievement tier
-            BentoDeltaCard(title: "当前等级", systemIcon: tier.systemIcon) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(tier.localizedName)
-                        .font(Design.Fonts.cardTitle())
-                        .foregroundStyle(Design.Colors.textPrimary)
-                    Text("\(String(format: "%.1f", totalHours))h 投入")
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textSecondary)
+            Divider()
+                .background(Design.Colors.divider.opacity(0.5))
+            
+            // Progress Section
+            if let nextTier = tier.nextTier {
+                let currentRequired = tier.requiredHours
+                let nextRequired = nextTier.requiredHours
+                let progress = min(1, max(0, (totalHours - currentRequired) / (nextRequired - currentRequired)))
+                let remain = max(0, nextRequired - totalHours)
+                
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        let nextTemplate = String(localized: "下一等级待解锁：%out", bundle: AppLocale.bundle)
+                        let nextText = String(format: nextTemplate.replacingOccurrences(of: "%out", with: "%@"), nextTier.localizedName)
+                        Text(nextText)
+                            .font(Design.Fonts.label(size: 11))
+                            .foregroundStyle(Design.Colors.textTertiary)
+                        Spacer()
+                        let remainTemplate = String(localized: "还需 %.1fh", bundle: AppLocale.bundle)
+                        Text(String(format: remainTemplate, locale: AppLocale.current, remain))
+                            .font(Design.Fonts.label(size: 11))
+                            .foregroundStyle(Design.Colors.accent)
+                            .monospacedDigit()
+                    }
+                    
+                    // Simple progress bar
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule()
+                                .fill(Design.Colors.textTertiary.opacity(0.1))
+                            Capsule()
+                                .fill(Design.Colors.accent.gradient)
+                                .frame(width: geo.size.width * progress)
+                        }
+                    }
+                    .frame(height: 6)
                 }
+            } else {
+                // Max level reached
+                HStack {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(Design.Colors.accent)
+                    Text(String(localized: "你已经达到了这项热爱的巅峰等级！", bundle: AppLocale.bundle))
+                        .font(Design.Fonts.label(size: 11))
+                        .foregroundStyle(Design.Colors.textSecondary)
+                    Spacer()
+                }
+                .padding(.vertical, 4)
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
+        .padding(Design.Spacing.md)
+        .background(
+            ZStack {
+                Design.Colors.card
+                
+                // Subtle Background Decoration
+                GeometryReader { geo in
+                    Image(systemName: tier.systemIcon)
+                        .font(.system(size: 120, weight: .black))
+                        .foregroundStyle(Design.Colors.accent.opacity(0.035))
+                        .rotationEffect(.degrees(-15))
+                        .offset(x: geo.size.width - 80, y: geo.size.height - 60)
+                }
+            }
+        )
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder.opacity(0.5), lineWidth: 0.5)
+        )
+        .shadow(color: .black.opacity(0.06), radius: 12, x: 0, y: 4)
     }
 }
 
@@ -108,12 +195,7 @@ struct EquivalenceView: View {
 }
 
 #Preview {
-    BentoDeltaRow(
-        sessionDrop: 12.50,
-        cphConfidence: 0.8,
-        tier: .enthusiast,
-        totalHours: 520
-    )
-    .padding()
-    .background(Design.Colors.background)
+    BentoDeltaRow(tier: .enthusiast, totalHours: 520)
+        .padding()
+        .background(Design.Colors.background)
 }

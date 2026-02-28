@@ -215,6 +215,14 @@ enum AchievementTier: String, CaseIterable {
         }
     }
     
+    var description: String {
+        switch self {
+        case .explorer: return String(localized: "初次接触，正在探索这份热爱的魅力", bundle: AppLocale.bundle)
+        case .practitioner: return String(localized: "渐入佳境，你已经投入了可观的时间", bundle: AppLocale.bundle)
+        case .enthusiast: return String(localized: "极致热爱，这已经成为你生活的一部分", bundle: AppLocale.bundle)
+        }
+    }
+    
     var icon: String {
         switch self {
         case .explorer: return "🌱"
@@ -226,12 +234,28 @@ enum AchievementTier: String, CaseIterable {
     /// SF Symbol name for the tier — unified icon system
     var systemIcon: String {
         switch self {
-        case .explorer: return "leaf"
+        case .explorer: return "leaf.fill"
         case .practitioner: return "bolt.fill"
         case .enthusiast: return "flame.fill"
         }
     }
     
+    var requiredHours: Double {
+        switch self {
+        case .explorer: return 0
+        case .practitioner: return 10
+        case .enthusiast: return 500
+        }
+    }
+    
+    var nextTier: AchievementTier? {
+        switch self {
+        case .explorer: return .practitioner
+        case .practitioner: return .enthusiast
+        case .enthusiast: return nil
+        }
+    }
+
     var hours: String {
         switch self {
         case .explorer: return String(localized: "< 10h", bundle: AppLocale.bundle)

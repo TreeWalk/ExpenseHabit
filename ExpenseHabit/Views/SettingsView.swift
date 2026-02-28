@@ -174,7 +174,7 @@ struct SettingsView: View {
     
     private var themeCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
-            Text("主题色")
+            Text(String(localized: "主题色", bundle: AppLocale.bundle))
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
             

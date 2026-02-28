@@ -163,7 +163,7 @@ struct SkillDetailWidget: View {
                 statCell(label: "时长", value: "\(String(format: "%.1f", skill.totalHours))h")
                 Divider()
                     .frame(height: 28)
-                statCell(label: "爽感", value: "\(skill.valueIndex)/10")
+                statCell(label: "激情", value: "\(skill.valueIndex)/10")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

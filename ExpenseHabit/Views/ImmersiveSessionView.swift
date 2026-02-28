@@ -12,6 +12,8 @@ struct ImmersiveSessionView: View {
     @State private var showEndRating = false
     @State private var glowPhase: CGFloat = 0
     @State private var appearAnimation = false
+    /// CPH drop captured the moment session ends
+    @State private var lastSessionDrop: Double? = nil
     
     // MARK: - Computed
     
@@ -79,14 +81,8 @@ struct ImmersiveSessionView: View {
             stopTimer()
         }
         .sheet(isPresented: $showEndRating) {
-            UpdateEnjoymentSheet(skill: skill)
+            UpdateEnjoymentSheet(skill: skill, sessionDrop: lastSessionDrop)
                 .onDisappear {
-                    if skill.isSessionActive {
-                        skill.endSession()
-                        HapticManager.sessionEnd(crossedThreshold: false)
-                        LiveActivityManager.shared.endActivity(skill: skill)
-                        stopTimer()
-                    }
                     dismiss()
                 }
         }
@@ -225,7 +221,7 @@ struct ImmersiveSessionView: View {
             // Enjoyment indicator — compact
             HStack(spacing: 8) {
                 WeightIndicator(valueIndex: skill.valueIndex)
-                Text("爽感 \(skill.valueIndex)/10")
+                Text("激情 \(skill.valueIndex)/10")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(.white.opacity(0.4))
             }
@@ -324,6 +320,14 @@ struct ImmersiveSessionView: View {
     
     private func finishSession() {
         HapticManager.buttonTapped()
+        // Capture the drop BEFORE ending (realtimeCPH is still valid at this moment)
+        let rawDrop = skill.cph - realtimeCPH
+        lastSessionDrop = (rawDrop.isFinite && rawDrop > 0) ? rawDrop : nil
+        // End session immediately — stops the timer via shouldTick change
+        skill.endSession()
+        HapticManager.sessionEnd(crossedThreshold: false)
+        LiveActivityManager.shared.endActivity(skill: skill)
+        stopTimer()
         showEndRating = true
     }
     

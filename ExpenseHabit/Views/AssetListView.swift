@@ -381,7 +381,7 @@ struct SkillCard: View {
                     .padding(.leading, 1)
             }
             
-            // 爽感指示
+            // 激情指示
             WeightIndicator(valueIndex: skill.valueIndex, dotSize: 5)
             
             // 底部：等级 emoji + 图标化资产统计

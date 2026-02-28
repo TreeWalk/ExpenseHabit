@@ -5,7 +5,7 @@ import SwiftUI
 /// Defines all semantic colors for a theme
 struct ColorTheme: Identifiable {
     let id: String          // Unique key for AppStorage
-    let name: String        // Display name (中文)
+    let localizedNameKey: String.LocalizationValue // Display name key
     let icon: String        // SF Symbol for preview
     
     // Core colors
@@ -31,6 +31,11 @@ struct ColorTheme: Identifiable {
     // Morandi palette for skill cards
     let morandiPalette: [Color]
     
+    /// Dynamic display name based on current in-app locale
+    var name: String {
+        String(localized: localizedNameKey, bundle: AppLocale.bundle)
+    }
+    
     /// Warning color derived from accent
     var warning: Color { accent.opacity(0.8) }
     
@@ -48,7 +53,7 @@ extension ColorTheme {
     /// 暖奶油 — 当前默认主题 (Claude-inspired warm cream)
     static let warmCream = ColorTheme(
         id: "warmCream",
-        name: "暖奶油",
+        localizedNameKey: "暖奶油",
         icon: "sun.max.fill",
         background: Color(red: 240/255, green: 238/255, blue: 230/255),
         accent: Color(red: 217/255, green: 119/255, blue: 87/255),
@@ -79,7 +84,7 @@ extension ColorTheme {
     /// 落日余晖 — 暖橘珊瑚，温暖明亮
     static let sunsetGlow = ColorTheme(
         id: "sunsetGlow",
-        name: "落日余晖",
+        localizedNameKey: "落日余晖",
         icon: "sunset.fill",
         background: Color(red: 255/255, green: 243/255, blue: 230/255),
         accent: Color(red: 225/255, green: 95/255, blue: 65/255),
@@ -108,7 +113,7 @@ extension ColorTheme {
     /// 樱花物语 — 柔和粉色，浪漫温柔
     static let cherryBlossom = ColorTheme(
         id: "cherryBlossom",
-        name: "樱花物语",
+        localizedNameKey: "樱花物语",
         icon: "camera.macro",
         background: Color(red: 252/255, green: 240/255, blue: 245/255),
         accent: Color(red: 210/255, green: 90/255, blue: 130/255),
@@ -137,7 +142,7 @@ extension ColorTheme {
     /// 秋日森林 — 琥珀棕金，大地暖色
     static let autumnForest = ColorTheme(
         id: "autumnForest",
-        name: "秋日森林",
+        localizedNameKey: "秋日森林",
         icon: "leaf.fill",
         background: Color(red: 245/255, green: 238/255, blue: 225/255),
         accent: Color(red: 180/255, green: 110/255, blue: 45/255),
@@ -168,7 +173,7 @@ extension ColorTheme {
     /// 海风轻拂 — 天际蓝，清新冷色亮调
     static let oceanBreeze = ColorTheme(
         id: "oceanBreeze",
-        name: "海风轻拂",
+        localizedNameKey: "海风轻拂",
         icon: "water.waves",
         background: Color(red: 230/255, green: 242/255, blue: 252/255),
         accent: Color(red: 30/255, green: 120/255, blue: 200/255),
@@ -197,7 +202,7 @@ extension ColorTheme {
     /// 薰衣草梦 — 柔紫淡雅，冷色柔调
     static let lavenderDream = ColorTheme(
         id: "lavenderDream",
-        name: "薰衣草梦",
+        localizedNameKey: "薰衣草梦",
         icon: "sparkles",
         background: Color(red: 245/255, green: 240/255, blue: 252/255),
         accent: Color(red: 130/255, green: 90/255, blue: 200/255),
@@ -226,7 +231,7 @@ extension ColorTheme {
     /// 极光冰原 — 冷色深调，极地感
     static let arcticAurora = ColorTheme(
         id: "arcticAurora",
-        name: "极光冰原",
+        localizedNameKey: "极光冰原",
         icon: "snowflake",
         background: Color(red: 18/255, green: 30/255, blue: 38/255),
         accent: Color(red: 50/255, green: 210/255, blue: 170/255),
@@ -257,7 +262,7 @@ extension ColorTheme {
     /// 午夜金辉 — 深色暖调，奢华金色
     static let midnightGold = ColorTheme(
         id: "midnightGold",
-        name: "午夜金辉",
+        localizedNameKey: "午夜金辉",
         icon: "moon.stars.fill",
         background: Color(red: 22/255, green: 20/255, blue: 28/255),
         accent: Color(red: 218/255, green: 175/255, blue: 85/255),
@@ -286,7 +291,7 @@ extension ColorTheme {
     /// 深空黑 — 暗色冷调，极客科技风
     static let deepSpace = ColorTheme(
         id: "deepSpace",
-        name: "深空黑",
+        localizedNameKey: "深空黑",
         icon: "allergens.fill",
         background: Color(red: 12/255, green: 12/255, blue: 20/255),
         accent: Color(red: 80/255, green: 140/255, blue: 255/255),
@@ -317,7 +322,7 @@ extension ColorTheme {
     /// 极简白 — 纯白极简，石墨点缀
     static let pureLight = ColorTheme(
         id: "pureLight",
-        name: "极简白",
+        localizedNameKey: "极简白",
         icon: "sun.min.fill",
         background: Color(red: 248/255, green: 248/255, blue: 250/255),
         accent: Color(red: 55/255, green: 55/255, blue: 65/255),

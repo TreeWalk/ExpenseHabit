@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 10级爽感评分的线性进度条
+/// 10级激情评分的线性进度条
 struct WeightIndicator: View {
     let valueIndex: Int // 1...10
     let height: CGFloat

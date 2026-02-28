@@ -282,7 +282,7 @@ struct EnjoymentSliderView: View {
         case 7...8:
             return ("🙂", "渐入佳境 / 挺有意思", Design.Colors.positive)
         case 9...10:
-            return ("🤩", "极致心流 / 爽感爆棚", Design.Colors.accent)
+            return ("🤩", "极致心流 / 激情爆棚", Design.Colors.accent)
         default:
             return ("😐", "感觉平平 / 符合预期", Design.Colors.textSecondary)
         }

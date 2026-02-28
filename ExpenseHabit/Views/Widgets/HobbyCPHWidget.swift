@@ -118,7 +118,7 @@ struct SkillCPHWidget: View {
             VStack(alignment: .trailing, spacing: Design.Spacing.xs) {
                 WeightIndicator(valueIndex: skill.valueIndex, dotSize: 4)
                 
-                Text("爽感 \(skill.valueIndex)/10")
+                Text("激情 \(skill.valueIndex)/10")
                     .font(Design.Fonts.label(size: 10))
                     .foregroundStyle(Design.Colors.textTertiary)
                 
