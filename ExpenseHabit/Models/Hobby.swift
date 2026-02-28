@@ -31,13 +31,8 @@ final class Hobby {
     
     // MARK: - CPH Cold-start Strategy
     
-    /// Below this threshold, CPH should be treated as low-confidence cold-start data.
-    static let cphDataCollectionHours: Double = 2
-    /// Above this threshold, CPH can switch to raw value without smoothing.
-    static let cphStableHours: Double = 10
-    /// Bayesian-style prior to prevent extreme CPH when hours are tiny.
-    static let cphPriorHours: Double = 5
-    static let cphPriorPerHour: Double = 80
+    /// Cold-start smoothing threshold. Below this, CPH uses 1h as denominator.
+    static let cphDataCollectionHours: Double = 1
     
     /// The emoji to display — falls back to default if empty
     var displayEmoji: String {
@@ -77,37 +72,17 @@ final class Hobby {
         totalSeconds / 3600.0
     }
     
-    /// 0.0...1.0 confidence for CPH reliability.
-    var cphConfidence: Double {
-        guard totalHours.isFinite, totalHours > 0 else { return 0 }
-        return min(1, max(0, totalHours / Self.cphStableHours))
-    }
-    
     var isCPHDataCollecting: Bool {
         totalHours < Self.cphDataCollectionHours
-    }
-    
-    private func smoothedCPH(forHours hours: Double) -> Double {
-        let safeHours = max(0, hours)
-        let priorCost = Self.cphPriorPerHour * Self.cphPriorHours
-        let denominator = safeHours + Self.cphPriorHours
-        guard denominator > 0 else { return 0 }
-        return (totalCost + priorCost) / denominator
     }
     
     private func effectiveCPH(forHours hours: Double) -> Double {
         guard totalCost.isFinite, totalCost > 0 else { return 0 }
         guard hours.isFinite else { return 0 }
         let safeHours = max(0, hours)
-        // If there's no valid observed time yet, keep a finite prior-based value.
-        guard safeHours > 0 else { return Self.cphPriorPerHour }
-        
-        let raw = totalCost / safeHours
-        let smooth = smoothedCPH(forHours: safeHours)
-        if safeHours >= Self.cphStableHours, raw.isFinite {
-            return raw
-        }
-        return smooth
+        let effectiveHours = max(Self.cphDataCollectionHours, safeHours)
+        let value = totalCost / effectiveHours
+        return value.isFinite ? value : 0
     }
     
     /// Cost Per Hour — the core metric

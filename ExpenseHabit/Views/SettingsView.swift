@@ -402,20 +402,20 @@ struct SettingsView: View {
                 .padding(.vertical, Design.Spacing.xs)
             
             VStack(alignment: .leading, spacing: 6) {
-                Text("CPH 冷启动平滑算法")
+                Text("CPH 计算规则")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .fontWeight(.medium)
                 
-                Text("当投入时长很小时，直接用“总成本 / 总时长”会出现极端值。")
+                Text("CPH 使用真实数据计算：总成本 / 有效时长。")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                 
-                Text("系统分三段显示：< \(Int(Hobby.cphDataCollectionHours))h 为数据采集期；\(Int(Hobby.cphDataCollectionHours))-\(Int(Hobby.cphStableHours))h 为平滑过渡期；>= \(Int(Hobby.cphStableHours))h 切换为真实 CPH。")
+                Text("不使用预设先验（例如 80×5h）。冷启动阶段仅做分母保护：时长不足 \(Int(Hobby.cphDataCollectionHours))h 时，按 \(Int(Hobby.cphDataCollectionHours))h 计算。")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                 
-                Text("平滑公式：CPH = (总成本 + 先验成本) / (总时长 + 先验时长)。当前先验约为 ¥\(Int(Hobby.cphPriorPerHour))/h × \(Int(Hobby.cphPriorHours))h。")
+                Text("超过 \(Int(Hobby.cphDataCollectionHours))h 后，直接按真实时长计算真实 CPH。")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
             }

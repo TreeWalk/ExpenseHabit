@@ -82,11 +82,9 @@ struct SkillDetailView: View {
                     
                     Group {
                         if skill.totalHours < Hobby.cphDataCollectionHours {
-                            Text("冷启动平滑中 · 时长样本不足 \(Int(Hobby.cphDataCollectionHours))h")
-                        } else if skill.totalHours < Hobby.cphStableHours {
-                            Text("过渡期平滑中 · 置信度 \(Int((skill.cphConfidence * 100).rounded()))%")
+                            Text("冷启动平滑中 · 时长不足 \(Int(Hobby.cphDataCollectionHours))h 按 \(Int(Hobby.cphDataCollectionHours))h 计")
                         } else {
-                            Text("稳定期 · 当前为真实 CPH")
+                            Text("已进入真实 CPH 计算阶段")
                         }
                     }
                     .font(Design.Fonts.label(size: 11))
@@ -343,7 +341,11 @@ struct SkillDetailView: View {
                     emptyAssetHint(text: "开始计时或手动补录时间", icon: "clock")
                 } else {
                     ForEach(skill.softAssets.sorted(by: { $0.date > $1.date }).prefix(10)) { asset in
-                        HStack {
+                        HStack(spacing: Design.Spacing.sm) {
+                            // 来源图标
+                            Image(systemName: asset.sourceIcon)
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(asset.isManual ? Design.Colors.accent : Design.Colors.positive)
                             Text(asset.title.isEmpty ? "计时练习" : asset.title)
                                 .font(Design.Fonts.body(size: 14))
                                 .foregroundStyle(Design.Colors.textPrimary)
@@ -597,9 +599,32 @@ struct SoftAssetListView: View {
                                         .monospacedDigit()
                                 }
                                 
-                                Text(asset.date.formatted(date: .abbreviated, time: .shortened))
-                                    .font(Design.Fonts.label(size: 13))
-                                    .foregroundStyle(Design.Colors.textTertiary)
+                                HStack(spacing: 5) {
+                                    // 来源标识徽章
+                                    HStack(spacing: 3) {
+                                        Image(systemName: asset.sourceIcon)
+                                            .font(.system(size: 9, weight: .semibold))
+                                        Text(asset.sourceLabel)
+                                            .font(Design.Fonts.label(size: 10))
+                                    }
+                                    .foregroundStyle(asset.isManual ? Design.Colors.accent : Design.Colors.positive)
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(
+                                        Capsule()
+                                            .fill(asset.isManual
+                                                  ? Design.Colors.accent.opacity(0.1)
+                                                  : Design.Colors.positive.opacity(0.1))
+                                    )
+                                    
+                                    Text("·")
+                                        .foregroundStyle(Design.Colors.textTertiary)
+                                        .font(Design.Fonts.label(size: 11))
+                                    
+                                    Text(asset.date.formatted(date: .abbreviated, time: .shortened))
+                                        .font(Design.Fonts.label(size: 11))
+                                        .foregroundStyle(Design.Colors.textTertiary)
+                                }
                             }
                             .padding(.vertical, Design.Spacing.xs)
                             .listRowBackground(Design.Colors.card)

@@ -11,9 +11,9 @@
 		231D289D2F488E27000C2006 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 231D289C2F488E27000C2006 /* WidgetKit.framework */; };
 		231D289F2F488E27000C2006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 231D289E2F488E27000C2006 /* SwiftUI.framework */; };
 		231D28AC2F488E28000C2006 /* ExpenseHabitLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		23C2C18C2F52D539008C95F6 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = AA000046 /* Lottie */; };
 		AA000001 /* ExpenseHabitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* ExpenseHabitApp.swift */; };
 		AA000003 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* DesignTokens.swift */; };
-		AA000061 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000061 /* ThemeManager.swift */; };
 		AA000004 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* SessionView.swift */; };
 		AA000005 /* AssetListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* AssetListView.swift */; };
 		AA000006 /* AddAssetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* AddAssetView.swift */; };
@@ -44,13 +44,6 @@
 		AA000031 /* TopHobbyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000031 /* TopHobbyWidget.swift */; };
 		AA000032 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000032 /* WidgetCardView.swift */; };
 		AA000033 /* HobbyDetailWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000033 /* HobbyDetailWidget.swift */; };
-		AA000055 /* PieChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000055 /* PieChartWidget.swift */; };
-		AA000056 /* BarChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000056 /* BarChartWidget.swift */; };
-		AA000057 /* WeekWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000057 /* WeekWidget.swift */; };
-		AA000058 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000058 /* CalendarWidget.swift */; };
-		AA000059 /* QuickRecordWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000059 /* QuickRecordWidget.swift */; };
-		AA000060 /* QuickStartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000060 /* QuickStartWidget.swift */; };
-		AA000062 /* ImmersiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000062 /* ImmersiveSessionView.swift */; };
 		AA000035 /* EnjoymentLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000035 /* EnjoymentLog.swift */; };
 		AA000036 /* UpdateEnjoymentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000036 /* UpdateEnjoymentSheet.swift */; };
 		AA000037 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB000037 /* Localizable.xcstrings */; };
@@ -62,12 +55,19 @@
 		AA000043 /* emoji_1f331.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000043 /* emoji_1f331.json */; };
 		AA000044 /* emoji_26a1.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000044 /* emoji_26a1.json */; };
 		AA000045 /* emoji_2728.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000045 /* emoji_2728.json */; };
-		AA000046 /* Lottie */ = {isa = XCSwiftPackageProductDependency; package = 231D28D42F489315000C2006 /* XCRemoteSwiftPackageReference "lottie-ios" */; productName = Lottie; };
 		AA000047 /* emoji_1f30a.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000047 /* emoji_1f30a.json */; };
 		AA000048 /* emoji_1f3be.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000048 /* emoji_1f3be.json */; };
 		AA000049 /* emoji_1f3d5.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000049 /* emoji_1f3d5.json */; };
 		AA000050 /* AnimatedEmojiPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000050 /* AnimatedEmojiPicker.swift */; };
 		AA000054 /* ExpenseHabitMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000054 /* ExpenseHabitMigrationPlan.swift */; };
+		AA000055 /* PieChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000055 /* PieChartWidget.swift */; };
+		AA000056 /* BarChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000056 /* BarChartWidget.swift */; };
+		AA000057 /* WeekWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000057 /* WeekWidget.swift */; };
+		AA000058 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000058 /* CalendarWidget.swift */; };
+		AA000059 /* QuickRecordWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000059 /* QuickRecordWidget.swift */; };
+		AA000060 /* QuickStartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000060 /* QuickStartWidget.swift */; };
+		AA000061 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000061 /* ThemeManager.swift */; };
+		AA000062 /* ImmersiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000062 /* ImmersiveSessionView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,9 +99,9 @@
 		231D289A2F488E27000C2006 /* ExpenseHabitLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExpenseHabitLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		231D289C2F488E27000C2006 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		231D289E2F488E27000C2006 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		23C2C1972F53200E008C95F6 /* ExpenseHabit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ExpenseHabit.entitlements; sourceTree = "<group>"; };
 		AB000001 /* ExpenseHabitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitApp.swift; sourceTree = "<group>"; };
 		AB000003 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
-		AB000061 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		AB000004 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		AB000005 /* AssetListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetListView.swift; sourceTree = "<group>"; };
 		AB000006 /* AddAssetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAssetView.swift; sourceTree = "<group>"; };
@@ -132,13 +132,6 @@
 		AB000031 /* TopHobbyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopHobbyWidget.swift; sourceTree = "<group>"; };
 		AB000032 /* WidgetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCardView.swift; sourceTree = "<group>"; };
 		AB000033 /* HobbyDetailWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HobbyDetailWidget.swift; sourceTree = "<group>"; };
-		AB000055 /* PieChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartWidget.swift; sourceTree = "<group>"; };
-		AB000056 /* BarChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarChartWidget.swift; sourceTree = "<group>"; };
-		AB000057 /* WeekWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekWidget.swift; sourceTree = "<group>"; };
-		AB000058 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
-		AB000059 /* QuickRecordWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordWidget.swift; sourceTree = "<group>"; };
-		AB000060 /* QuickStartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStartWidget.swift; sourceTree = "<group>"; };
-		AB000062 /* ImmersiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveSessionView.swift; sourceTree = "<group>"; };
 		AB000035 /* EnjoymentLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnjoymentLog.swift; sourceTree = "<group>"; };
 		AB000036 /* UpdateEnjoymentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateEnjoymentSheet.swift; sourceTree = "<group>"; };
 		AB000037 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -155,6 +148,14 @@
 		AB000049 /* emoji_1f3d5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3d5.json; sourceTree = "<group>"; };
 		AB000050 /* AnimatedEmojiPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedEmojiPicker.swift; sourceTree = "<group>"; };
 		AB000054 /* ExpenseHabitMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitMigrationPlan.swift; sourceTree = "<group>"; };
+		AB000055 /* PieChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartWidget.swift; sourceTree = "<group>"; };
+		AB000056 /* BarChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarChartWidget.swift; sourceTree = "<group>"; };
+		AB000057 /* WeekWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekWidget.swift; sourceTree = "<group>"; };
+		AB000058 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
+		AB000059 /* QuickRecordWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordWidget.swift; sourceTree = "<group>"; };
+		AB000060 /* QuickStartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStartWidget.swift; sourceTree = "<group>"; };
+		AB000061 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		AB000062 /* ImmersiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveSessionView.swift; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -186,6 +187,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				23C2C18C2F52D539008C95F6 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,33 +216,19 @@
 		AD000002 /* ExpenseHabit */ = {
 			isa = PBXGroup;
 			children = (
+				23C2C1972F53200E008C95F6 /* ExpenseHabit.entitlements */,
 				AB000001 /* ExpenseHabitApp.swift */,
 				AD000003 /* Models */,
 				AD000004 /* Design */,
 				AD000005 /* Views */,
 				AD000007 /* Utilities */,
 				AB000012 /* Assets.xcassets */,
-				AD000010 /* AnimatedEmoji */,
+				AD000010 /* Resources/AnimatedEmoji */,
 				AB000037 /* Localizable.xcstrings */,
 				AB000038 /* InfoPlist.xcstrings */,
 				AD000008 /* Preview Content */,
 			);
 			path = ExpenseHabit;
-			sourceTree = "<group>";
-		};
-		AD000010 /* AnimatedEmoji */ = {
-			isa = PBXGroup;
-			children = (
-				AB000041 /* emoji_1f3af.json */,
-				AB000042 /* emoji_1f525.json */,
-				AB000043 /* emoji_1f331.json */,
-				AB000044 /* emoji_26a1.json */,
-				AB000045 /* emoji_2728.json */,
-				AB000047 /* emoji_1f30a.json */,
-				AB000048 /* emoji_1f3be.json */,
-				AB000049 /* emoji_1f3d5.json */,
-			);
-			path = Resources/AnimatedEmoji;
 			sourceTree = "<group>";
 		};
 		AD000003 /* Models */ = {
@@ -337,6 +325,21 @@
 				AB000060 /* QuickStartWidget.swift */,
 			);
 			path = Widgets;
+			sourceTree = "<group>";
+		};
+		AD000010 /* Resources/AnimatedEmoji */ = {
+			isa = PBXGroup;
+			children = (
+				AB000041 /* emoji_1f3af.json */,
+				AB000042 /* emoji_1f525.json */,
+				AB000043 /* emoji_1f331.json */,
+				AB000044 /* emoji_26a1.json */,
+				AB000045 /* emoji_2728.json */,
+				AB000047 /* emoji_1f30a.json */,
+				AB000048 /* emoji_1f3be.json */,
+				AB000049 /* emoji_1f3d5.json */,
+			);
+			path = Resources/AnimatedEmoji;
 			sourceTree = "<group>";
 		};
 		AD000099 /* Products */ = {
@@ -726,6 +729,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ExpenseHabit/ExpenseHabit.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ExpenseHabit/Preview Content\"";
@@ -756,6 +760,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ExpenseHabit/ExpenseHabit.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ExpenseHabit/Preview Content\"";

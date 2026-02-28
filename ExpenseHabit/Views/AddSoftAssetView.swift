@@ -101,9 +101,10 @@ struct AddSoftAssetView: View {
     private var cphPreview: some View {
         let newTotalSeconds = skill.totalSeconds + totalDuration
         let newHours = newTotalSeconds / 3600.0
-        let newCPH = newHours > 0 ? skill.totalCost / newHours : 0
+        let effectiveHours = max(Hobby.cphDataCollectionHours, max(0, newHours))
+        let newCPH = effectiveHours > 0 ? skill.totalCost / effectiveHours : 0
         let currentCPH = skill.cph
-        let drop = currentCPH.isInfinite ? 0 : max(0, currentCPH - newCPH)
+        let drop = max(0, currentCPH - newCPH)
         
         return HStack(spacing: Design.Spacing.sm) {
             Image(systemName: "arrow.down.right")
@@ -142,7 +143,8 @@ struct AddSoftAssetView: View {
     private func save() {
         let asset = SoftAsset(
             title: title.trimmingCharacters(in: .whitespaces),
-            duration: totalDuration
+            duration: totalDuration,
+            isManual: true  // 手动补录标识
         )
         asset.skill = skill
         skill.softAssets.append(asset)

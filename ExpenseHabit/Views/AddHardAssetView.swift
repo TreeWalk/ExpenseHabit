@@ -145,7 +145,8 @@ struct AddHardAssetView: View {
     private var cphPreview: some View {
         let newTotalCost = skill.totalCost + cost
         let hours = skill.totalHours
-        let newCPH = hours > 0 ? newTotalCost / hours : Double.infinity
+        let effectiveHours = max(Hobby.cphDataCollectionHours, max(0, hours))
+        let newCPH = effectiveHours > 0 ? newTotalCost / effectiveHours : 0
         
         return HStack(spacing: Design.Spacing.sm) {
             Image(systemName: "chart.line.uptrend.xyaxis")
@@ -154,7 +155,7 @@ struct AddHardAssetView: View {
                 Text("添加后 CPH 预估")
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
-                Text(newCPH.isInfinite ? "¥—/h（需要先计时）" : "¥\(String(format: "%.1f", newCPH))/h")
+                Text("¥\(String(format: "%.1f", newCPH))/h")
                     .font(Design.Fonts.delta(size: 16))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
