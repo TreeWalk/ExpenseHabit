@@ -3,32 +3,32 @@ import UIKit
 
 /// Haptic feedback manager for session events
 enum HapticManager {
+    private static let lightImpactGenerator = UIImpactFeedbackGenerator(style: .light)
+    private static let mediumImpactGenerator = UIImpactFeedbackGenerator(style: .medium)
+    private static let selectionGenerator = UISelectionFeedbackGenerator()
+    private static let notificationGenerator = UINotificationFeedbackGenerator()
     
     /// Short tap for session start
     static func sessionStart() {
-        let generator = UIImpactFeedbackGenerator(style: .light)
-        generator.impactOccurred()
+        lightImpactGenerator.impactOccurred()
     }
     
     /// Standard button tap feedback
     static func buttonTapped() {
-        let generator = UIImpactFeedbackGenerator(style: .light)
-        generator.prepare()
-        generator.impactOccurred()
+        lightImpactGenerator.prepare()
+        lightImpactGenerator.impactOccurred()
     }
     
     /// Selection change feedback (e.g., picking an emoji or scrolling a list)
     static func selectionChanged() {
-        let generator = UISelectionFeedbackGenerator()
-        generator.prepare()
-        generator.selectionChanged()
+        selectionGenerator.prepare()
+        selectionGenerator.selectionChanged()
     }
     
     /// Notification feedback (success, warning, error)
     static func notification(type: UINotificationFeedbackGenerator.FeedbackType) {
-        let generator = UINotificationFeedbackGenerator()
-        generator.prepare()
-        generator.notificationOccurred(type)
+        notificationGenerator.prepare()
+        notificationGenerator.notificationOccurred(type)
     }
     
     /// Success notification for session end
@@ -36,9 +36,8 @@ enum HapticManager {
         if crossedThreshold {
             notification(type: .success)
         } else {
-            let generator = UIImpactFeedbackGenerator(style: .medium)
-            generator.prepare()
-            generator.impactOccurred()
+            mediumImpactGenerator.prepare()
+            mediumImpactGenerator.impactOccurred()
         }
     }
     

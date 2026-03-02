@@ -20,22 +20,70 @@ struct EmojiItem: Identifiable {
 // MARK: - Emoji Catalog
 
 enum EmojiCatalog {
-    // Animated Noto emojis — one entry per bundled Lottie JSON
-    static let animated: [EmojiItem] = [
-        EmojiItem(emoji: "🎯", label: "目标",  animationName: "emoji_1f3af"),
-        EmojiItem(emoji: "🔥", label: "热情",  animationName: "emoji_1f525"),
-        EmojiItem(emoji: "🌱", label: "成长",  animationName: "emoji_1f331"),
-        EmojiItem(emoji: "⚡️",label: "能量",  animationName: "emoji_26a1"),
-        EmojiItem(emoji: "✨", label: "闪耀",  animationName: "emoji_2728"),
-        EmojiItem(emoji: "🌊", label: "冲浪",  animationName: "emoji_1f30a"),
-        EmojiItem(emoji: "🎾", label: "网球",  animationName: "emoji_1f3be"),
-        EmojiItem(emoji: "🏕", label: "露营",  animationName: "emoji_1f3d5"),
+    // Animated Noto emojis — grouped by category, matching staticCategories structure
+    static let animatedCategories: [(title: String, items: [EmojiItem])] = [
+        ("运动 ⚡", [
+            EmojiItem(emoji: "⚽", label: "足球",    animationName: "emoji_26bd"),
+            EmojiItem(emoji: "⚾", label: "棒球",    animationName: "emoji_26be"),
+            EmojiItem(emoji: "🥎", label: "垒球",    animationName: "emoji_1f94e"),
+            EmojiItem(emoji: "🏸", label: "羽毛球",  animationName: "emoji_1f3f8"),
+            EmojiItem(emoji: "🥍", label: "长曲棍球", animationName: "emoji_1f94d"),
+            EmojiItem(emoji: "🏏", label: "板球",    animationName: "emoji_1f3cf"),
+            EmojiItem(emoji: "🏑", label: "曲棍球",  animationName: "emoji_1f3d1"),
+            EmojiItem(emoji: "🏒", label: "冰球",    animationName: "emoji_1f3d2"),
+            EmojiItem(emoji: "🛼", label: "轮滑",    animationName: "emoji_1f6fc"),
+            EmojiItem(emoji: "⛳", label: "高尔夫",  animationName: "emoji_26f3"),
+            EmojiItem(emoji: "🥏", label: "飞盘",    animationName: "emoji_1f94f"),
+            EmojiItem(emoji: "🪃", label: "回旋镖",  animationName: "emoji_1fa83"),
+            EmojiItem(emoji: "🪁", label: "风筝",    animationName: "emoji_1fa81"),
+            EmojiItem(emoji: "🎣", label: "钓鱼",    animationName: "emoji_1f3a3"),
+            EmojiItem(emoji: "🥋", label: "武道服",  animationName: "emoji_1f94b"),
+            EmojiItem(emoji: "🎱", label: "台球",    animationName: "emoji_1f3b1"),
+            EmojiItem(emoji: "🏓", label: "乒乓球",  animationName: "emoji_1f3d3"),
+            EmojiItem(emoji: "🎾", label: "网球",    animationName: "emoji_1f3be"),
+            EmojiItem(emoji: "🏕", label: "露营",    animationName: "emoji_1f3d5"),
+            EmojiItem(emoji: "🌊", label: "冲浪",    animationName: "emoji_1f30a"),
+        ]),
+        ("艺术 ⚡", [
+            EmojiItem(emoji: "🎷", label: "萨克斯",  animationName: "emoji_1f3b7"),
+            EmojiItem(emoji: "🎺", label: "小号",    animationName: "emoji_1f3ba"),
+            EmojiItem(emoji: "🎻", label: "小提琴",  animationName: "emoji_1f3bb"),
+            EmojiItem(emoji: "🪉", label: "竖琴",    animationName: "emoji_1fa89"),
+            EmojiItem(emoji: "🥁", label: "鼓",      animationName: "emoji_1f941"),
+            EmojiItem(emoji: "🪇", label: "沙锤",    animationName: "emoji_1fa87"),
+            EmojiItem(emoji: "🎬", label: "场记板",  animationName: "emoji_1f3ac"),
+            EmojiItem(emoji: "📸", label: "相机闪光", animationName: "emoji_1f4f8"),
+        ]),
+        ("其他 ⚡", [
+            EmojiItem(emoji: "🎯", label: "目标",    animationName: "emoji_1f3af"),
+            EmojiItem(emoji: "🔥", label: "热情",    animationName: "emoji_1f525"),
+            EmojiItem(emoji: "🌱", label: "成长",    animationName: "emoji_1f331"),
+            EmojiItem(emoji: "⚡️", label: "能量",   animationName: "emoji_26a1"),
+            EmojiItem(emoji: "✨", label: "闪耀",    animationName: "emoji_2728"),
+            EmojiItem(emoji: "🎳", label: "保龄球",  animationName: "emoji_1f3b3"),
+            EmojiItem(emoji: "🎰", label: "老虎机",  animationName: "emoji_1f3b0"),
+            EmojiItem(emoji: "🪄", label: "魔法棒",  animationName: "emoji_1fa84"),
+        ]),
     ]
-    
-    static let availableAnimated: [EmojiItem] = animated.filter { item in
-        guard let name = item.animationName else { return false }
-        return AnimatedEmojiView.hasBundledAnimation(named: name)
-    }
+
+    /// Flat list of all available animated items (those with a bundled file), for legacy use
+    static let availableAnimated: [EmojiItem] = {
+        animatedCategories.flatMap(\.items).filter { item in
+            guard let name = item.animationName else { return false }
+            return AnimatedEmojiView.hasBundledAnimation(named: name)
+        }
+    }()
+
+    /// Per-category filtered lists — only includes items whose Lottie file actually exists in bundle
+    static let availableAnimatedCategories: [(title: String, items: [EmojiItem])] = {
+        animatedCategories.compactMap { category in
+            let filtered = category.items.filter { item in
+                guard let name = item.animationName else { return false }
+                return AnimatedEmojiView.hasBundledAnimation(named: name)
+            }
+            return filtered.isEmpty ? nil : (title: category.title, items: filtered)
+        }
+    }()
 
     // Common static emojis grouped by category (no Lottie files needed)
     static let staticCategories: [(title: String, items: [EmojiItem])] = [
@@ -49,14 +97,11 @@ enum EmojiCatalog {
             EmojiItem(emoji: "🏏", label: "板球",    animationName: nil),
             EmojiItem(emoji: "🏑", label: "曲棍球",  animationName: nil),
             EmojiItem(emoji: "🏒", label: "冰球",    animationName: nil),
-            EmojiItem(emoji: "⛸️", label: "滑冰",    animationName: nil),
             EmojiItem(emoji: "🛼", label: "轮滑",    animationName: nil),
-            EmojiItem(emoji: "🩰", label: "芭蕾舞鞋", animationName: nil),
             EmojiItem(emoji: "🏓", label: "乒乓球",  animationName: nil),
             EmojiItem(emoji: "🥊", label: "拳击",    animationName: nil),
             EmojiItem(emoji: "🏹", label: "射箭",    animationName: nil),
             EmojiItem(emoji: "🤿", label: "潜水",    animationName: nil),
-            EmojiItem(emoji: "🛹", label: "滑板",    animationName: nil),
             EmojiItem(emoji: "⛳", label: "高尔夫",  animationName: nil),
             EmojiItem(emoji: "🥏", label: "飞盘",    animationName: nil),
             EmojiItem(emoji: "🪃", label: "回旋镖",  animationName: nil),
@@ -90,11 +135,9 @@ enum EmojiCatalog {
             EmojiItem(emoji: "♟", label: "棋类",    animationName: nil),
             EmojiItem(emoji: "🔭", label: "天文",    animationName: nil),
             EmojiItem(emoji: "🎳", label: "保龄球",  animationName: nil),
-            EmojiItem(emoji: "🎲", label: "骰子",    animationName: nil),
             EmojiItem(emoji: "🎰", label: "老虎机",  animationName: nil),
             EmojiItem(emoji: "🪄", label: "魔法棒",  animationName: nil),
             EmojiItem(emoji: "📸", label: "相机闪光", animationName: nil),
-            EmojiItem(emoji: "🫟", label: "飞溅",    animationName: nil),
         ]),
     ]
 }
@@ -108,6 +151,10 @@ struct AnimatedEmojiPicker: View {
     @State private var activeTab: PickerTab = .animated
     @State private var customEmoji: String = ""
     @FocusState private var isInputFocused: Bool
+
+    // Async loading state for available animated categories
+    @State private var resolvedAnimatedCategories: [(title: String, items: [EmojiItem])] = []
+    @State private var isLoadingAnimated: Bool = true
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 5)
 
@@ -135,7 +182,7 @@ struct AnimatedEmojiPicker: View {
                 // Content
                 ScrollView {
                     if activeTab == .animated {
-                        animatedGrid
+                        animatedContent
                     } else {
                         allEmojiContent
                     }
@@ -156,13 +203,25 @@ struct AnimatedEmojiPicker: View {
                 }
             }
         }
+        .task {
+            // Load available animated categories off main thread to avoid blocking UI
+            let categories = await Task.detached(priority: .userInitiated) {
+                EmojiCatalog.availableAnimatedCategories
+            }.value
+            await MainActor.run {
+                resolvedAnimatedCategories = categories
+                isLoadingAnimated = false
+            }
+        }
     }
 
     // MARK: - Preview Bar
 
     private var previewBar: some View {
         HStack(spacing: Design.Spacing.md) {
-            AnimatedEmojiView(emoji: selectedEmoji.isEmpty ? "🎯" : selectedEmoji, size: 56)
+            // Static display only — no Lottie in the picker itself
+            Text(selectedEmoji.isEmpty ? "🎯" : selectedEmoji)
+                .font(.system(size: 38))
                 .frame(width: 64, height: 64)
                 .background(Design.Colors.card)
                 .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
@@ -170,15 +229,33 @@ struct AnimatedEmojiPicker: View {
                     RoundedRectangle(cornerRadius: Design.Radius.md)
                         .stroke(Design.Colors.accent.opacity(0.4), lineWidth: 1.5)
                 )
+                .id(selectedEmoji)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(selectedEmoji.isEmpty ? "未选择" : "已选择")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                 Text(selectedEmoji.isEmpty ? "请从下方选择" : selectedEmoji)
                     .font(Design.Fonts.cardTitle(size: 17))
                     .foregroundStyle(Design.Colors.textPrimary)
+
+                // 当选中的图标有 Lottie 动画时，显示动态角标
+                if !selectedEmoji.isEmpty, AnimatedEmojiView.hasAnimation(for: selectedEmoji) {
+                    HStack(spacing: 3) {
+                        Text("⚡")
+                            .font(.system(size: 9))
+                        Text("动态图标")
+                            .font(.system(size: 10, weight: .medium, design: .rounded))
+                    }
+                    .foregroundStyle(Color.orange)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.orange.opacity(0.12))
+                    .clipShape(Capsule())
+                    .transition(.scale.combined(with: .opacity))
+                }
             }
+            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: selectedEmoji)
 
             Spacer()
         }
@@ -186,26 +263,40 @@ struct AnimatedEmojiPicker: View {
         .background(Design.Colors.card)
     }
 
-    // MARK: - Animated Grid
+    // MARK: - Animated Content (categorized)
 
-    private var animatedGrid: some View {
-        return LazyVGrid(columns: columns, spacing: 10) {
-            ForEach(EmojiCatalog.availableAnimated) { item in
-                emojiCell(item)
+    private var animatedContent: some View {
+        Group {
+            if isLoadingAnimated {
+                VStack(spacing: Design.Spacing.md) {
+                    ProgressView()
+                    Text("加载动态图标…")
+                        .font(Design.Fonts.label(size: 12))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 60)
+            } else if resolvedAnimatedCategories.isEmpty {
+                Text("没有可用的动态图标")
+                    .font(Design.Fonts.label(size: 13))
+                    .foregroundStyle(Design.Colors.textTertiary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 60)
+            } else {
+                VStack(alignment: .leading, spacing: Design.Spacing.lg) {
+                    ForEach(resolvedAnimatedCategories, id: \.title) { category in
+                        categorySection(title: category.title, items: category.items)
+                    }
+                }
+                .padding(Design.Spacing.md)
             }
         }
-        .padding(Design.Spacing.md)
     }
 
     // MARK: - All Emoji Content
 
     private var allEmojiContent: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.lg) {
-            // Animated section in "All" tab
-            if !EmojiCatalog.availableAnimated.isEmpty {
-                categorySection(title: "动态 ⚡", items: EmojiCatalog.availableAnimated)
-            }
-
             // Static categories
             ForEach(EmojiCatalog.staticCategories, id: \.title) { category in
                 categorySection(title: category.title, items: category.items)
@@ -217,7 +308,10 @@ struct AnimatedEmojiPicker: View {
         .padding(Design.Spacing.md)
     }
 
-    private func categorySection(title: String, items: [EmojiItem]) -> some View {
+    private func categorySection(
+        title: String,
+        items: [EmojiItem]
+    ) -> some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             Text(title)
                 .font(Design.Fonts.label(size: 12))
@@ -287,7 +381,9 @@ struct AnimatedEmojiPicker: View {
         }) {
             ZStack(alignment: .topTrailing) {
                 VStack(spacing: 4) {
-                    AnimatedEmojiView(emoji: item.emoji, size: 40, isAnimating: isSelected)
+                    // Always static Text — no Lottie in grid for performance
+                    Text(item.emoji)
+                        .font(.system(size: 34))
                         .frame(width: 48, height: 48)
 
                     Text(item.label)

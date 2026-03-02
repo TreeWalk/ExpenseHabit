@@ -18,6 +18,7 @@ enum WidgetType: String, CaseIterable, Codable {
     case calendarHeatmap = "calendar_heatmap"
     case quickRecord = "quick_record"
     case quickStart = "quick_start"
+    case monthlyExpense = "monthly_expense"
     
     var displayName: String {
         switch self {
@@ -35,6 +36,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .calendarHeatmap: return String(localized: "活动日历", bundle: AppLocale.bundle)
         case .quickRecord: return String(localized: "快捷记录", bundle: AppLocale.bundle)
         case .quickStart: return String(localized: "快捷开始", bundle: AppLocale.bundle)
+        case .monthlyExpense: return String(localized: "月度花费", bundle: AppLocale.bundle)
         }
     }
     
@@ -54,6 +56,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .calendarHeatmap: return "🗓"
         case .quickRecord: return "📝"
         case .quickStart: return "🚀"
+        case .monthlyExpense: return "💳"
         }
     }
     
@@ -73,6 +76,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .calendarHeatmap: return String(localized: "月度活动热力日历", bundle: AppLocale.bundle)
         case .quickRecord: return String(localized: "一键快速记录费用", bundle: AppLocale.bundle)
         case .quickStart: return String(localized: "快速选择技能开始计时", bundle: AppLocale.bundle)
+        case .monthlyExpense: return String(localized: "当月花费与近7个月趋势", bundle: AppLocale.bundle)
         }
     }
     
@@ -93,6 +97,7 @@ enum WidgetType: String, CaseIterable, Codable {
         case .calendarHeatmap: return [.medium, .large]
         case .quickRecord: return [.small, .medium]
         case .quickStart: return [.small, .medium]
+        case .monthlyExpense: return [.small, .medium]
         }
     }
     
@@ -104,6 +109,7 @@ enum WidgetType: String, CaseIterable, Codable {
         }
     }
 }
+
 
 // MARK: - Widget Size
 

@@ -71,6 +71,8 @@ struct WidgetCardView: View {
             QuickRecordWidget(size: config.size)
         case .quickStart:
             QuickStartWidget(size: config.size)
+        case .monthlyExpense:
+            MonthlyExpenseWidget(size: config.size)
         }
     }
     

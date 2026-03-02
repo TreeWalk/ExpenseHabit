@@ -1,6 +1,17 @@
 import SwiftUI
 import SwiftData
 
+// MARK: - Environment Key: suppress background Lottie animations while a sheet is on screen
+private struct SuppressBackgroundAnimationsKey: EnvironmentKey {
+    static let defaultValue = false
+}
+extension EnvironmentValues {
+    var suppressBackgroundAnimations: Bool {
+        get { self[SuppressBackgroundAnimationsKey.self] }
+        set { self[SuppressBackgroundAnimationsKey.self] = newValue }
+    }
+}
+
 /// 技能列表 — Bento Grid 布局 + 预算红绿灯
 struct SkillListView: View {
     @Environment(\.modelContext) private var modelContext
@@ -76,6 +87,8 @@ struct SkillListView: View {
                         .padding(.bottom, Design.Spacing.md)
                     }
                 }
+                // 弹出 sheet 时暂停背景所有卡片的 Lottie 动画，减少 CPU/GPU 竞争
+                .environment(\.suppressBackgroundAnimations, showingAddSheet)
             }
         }
         .toolbar {
@@ -327,6 +340,8 @@ struct SkillCard: View {
     let skill: Hobby
     let currentTime: Date
     
+    @Environment(\.suppressBackgroundAnimations) private var suppressAnimations
+    
     private var cph: Double {
         skill.realtimeCPH(at: currentTime)
     }
@@ -345,7 +360,12 @@ struct SkillCard: View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
             // 标题行：emoji + 名称 + 在线指示
             HStack(spacing: 6) {
-                AnimatedEmojiView(emoji: skill.displayEmoji, size: 20, isAnimating: skill.isSessionActive && !skill.isPaused)
+                AnimatedEmojiView(
+                    emoji: skill.displayEmoji,
+                    size: 20,
+                    // 停止背景动画：sheet 打开时停止所有卡片的 Lottie，节省 CPU/GPU
+                    isAnimating: skill.isSessionActive && !skill.isPaused && !suppressAnimations
+                )
                     .activeEmojiBreathe(skill.isSessionActive)
                 Text(skill.title)
                     .font(Design.Fonts.cardTitle())

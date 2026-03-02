@@ -202,6 +202,8 @@ struct WidgetEditorView: View {
             QuickRecordWidget(size: size)
         case .quickStart:
             QuickStartWidget(size: size)
+        case .monthlyExpense:
+            MonthlyExpenseWidget(size: size)
         }
     }
     

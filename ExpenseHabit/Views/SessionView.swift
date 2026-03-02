@@ -59,7 +59,7 @@ struct SkillDetailView: View {
                         showEditInfo = true
                     } label: {
                         AnimatedEmojiView(emoji: skill.displayEmoji, size: 72,
-                                          isAnimating: skill.isSessionActive && !skill.isPaused)
+                                          isAnimating: skill.isSessionActive && !skill.isPaused && !isOverlayPresented)
                             .activeEmojiBreathe(skill.isSessionActive)
                     }
                     .buttonStyle(.plain)
@@ -233,7 +233,7 @@ struct SkillDetailView: View {
                     Button("添加器材 (硬资产)", systemImage: "cube.fill") {
                         showAddHardAsset = true
                     }
-                    Button("补录时长 (软资产)", systemImage: "clock.badge.plus") {
+                    Button("补录时长 (软资产)", systemImage: "plus.circle") {
                         showAddSoftAsset = true
                     }
                 } label: {

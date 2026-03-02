@@ -58,6 +58,34 @@
 		AA000047 /* emoji_1f30a.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000047 /* emoji_1f30a.json */; };
 		AA000048 /* emoji_1f3be.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000048 /* emoji_1f3be.json */; };
 		AA000049 /* emoji_1f3d5.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000049 /* emoji_1f3d5.json */; };
+		AA000063 /* emoji_1f3a3.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000063 /* emoji_1f3a3.json */; };
+		AA000064 /* emoji_1f3ac.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000064 /* emoji_1f3ac.json */; };
+		AA000065 /* emoji_1f3b0.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000065 /* emoji_1f3b0.json */; };
+		AA000066 /* emoji_1f3b1.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000066 /* emoji_1f3b1.json */; };
+		AA000068 /* emoji_1f3b3.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000068 /* emoji_1f3b3.json */; };
+		AA000069 /* emoji_1f3b7.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000069 /* emoji_1f3b7.json */; };
+		AA000070 /* emoji_1f3ba.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000070 /* emoji_1f3ba.json */; };
+		AA000071 /* emoji_1f3bb.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000071 /* emoji_1f3bb.json */; };
+		AA000072 /* emoji_1f3cf.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000072 /* emoji_1f3cf.json */; };
+		AA000073 /* emoji_1f3d1.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000073 /* emoji_1f3d1.json */; };
+		AA000074 /* emoji_1f3d2.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000074 /* emoji_1f3d2.json */; };
+		AA000075 /* emoji_1f3d3.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000075 /* emoji_1f3d3.json */; };
+		AA000076 /* emoji_1f3f8.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000076 /* emoji_1f3f8.json */; };
+		AA000077 /* emoji_1f4f8.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000077 /* emoji_1f4f8.json */; };
+		AA000079 /* emoji_1f6fc.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000079 /* emoji_1f6fc.json */; };
+		AA000080 /* emoji_1f941.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000080 /* emoji_1f941.json */; };
+		AA000081 /* emoji_1f94b.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000081 /* emoji_1f94b.json */; };
+		AA000082 /* emoji_1f94d.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000082 /* emoji_1f94d.json */; };
+		AA000083 /* emoji_1f94e.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000083 /* emoji_1f94e.json */; };
+		AA000084 /* emoji_1f94f.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000084 /* emoji_1f94f.json */; };
+		AA000086 /* emoji_1fa81.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000086 /* emoji_1fa81.json */; };
+		AA000087 /* emoji_1fa83.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000087 /* emoji_1fa83.json */; };
+		AA000088 /* emoji_1fa84.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000088 /* emoji_1fa84.json */; };
+		AA000089 /* emoji_1fa87.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000089 /* emoji_1fa87.json */; };
+		AA000090 /* emoji_1fa89.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000090 /* emoji_1fa89.json */; };
+		AA000092 /* emoji_26bd.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000092 /* emoji_26bd.json */; };
+		AA000093 /* emoji_26be.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000093 /* emoji_26be.json */; };
+		AA000094 /* emoji_26f3.json in Resources */ = {isa = PBXBuildFile; fileRef = AB000094 /* emoji_26f3.json */; };
 		AA000050 /* AnimatedEmojiPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000050 /* AnimatedEmojiPicker.swift */; };
 		AA000054 /* ExpenseHabitMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000054 /* ExpenseHabitMigrationPlan.swift */; };
 		AA000055 /* PieChartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000055 /* PieChartWidget.swift */; };
@@ -66,6 +94,7 @@
 		AA000058 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000058 /* CalendarWidget.swift */; };
 		AA000059 /* QuickRecordWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000059 /* QuickRecordWidget.swift */; };
 		AA000060 /* QuickStartWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000060 /* QuickStartWidget.swift */; };
+		AA000095 /* MonthlyExpenseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000095 /* MonthlyExpenseWidget.swift */; };
 		AA000061 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000061 /* ThemeManager.swift */; };
 		AA000062 /* ImmersiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000062 /* ImmersiveSessionView.swift */; };
 /* End PBXBuildFile section */
@@ -146,6 +175,34 @@
 		AB000047 /* emoji_1f30a.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f30a.json; sourceTree = "<group>"; };
 		AB000048 /* emoji_1f3be.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3be.json; sourceTree = "<group>"; };
 		AB000049 /* emoji_1f3d5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3d5.json; sourceTree = "<group>"; };
+		AB000063 /* emoji_1f3a3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3a3.json; sourceTree = "<group>"; };
+		AB000064 /* emoji_1f3ac.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3ac.json; sourceTree = "<group>"; };
+		AB000065 /* emoji_1f3b0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3b0.json; sourceTree = "<group>"; };
+		AB000066 /* emoji_1f3b1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3b1.json; sourceTree = "<group>"; };
+		AB000068 /* emoji_1f3b3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3b3.json; sourceTree = "<group>"; };
+		AB000069 /* emoji_1f3b7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3b7.json; sourceTree = "<group>"; };
+		AB000070 /* emoji_1f3ba.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3ba.json; sourceTree = "<group>"; };
+		AB000071 /* emoji_1f3bb.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3bb.json; sourceTree = "<group>"; };
+		AB000072 /* emoji_1f3cf.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3cf.json; sourceTree = "<group>"; };
+		AB000073 /* emoji_1f3d1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3d1.json; sourceTree = "<group>"; };
+		AB000074 /* emoji_1f3d2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3d2.json; sourceTree = "<group>"; };
+		AB000075 /* emoji_1f3d3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3d3.json; sourceTree = "<group>"; };
+		AB000076 /* emoji_1f3f8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f3f8.json; sourceTree = "<group>"; };
+		AB000077 /* emoji_1f4f8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f4f8.json; sourceTree = "<group>"; };
+		AB000079 /* emoji_1f6fc.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f6fc.json; sourceTree = "<group>"; };
+		AB000080 /* emoji_1f941.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f941.json; sourceTree = "<group>"; };
+		AB000081 /* emoji_1f94b.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f94b.json; sourceTree = "<group>"; };
+		AB000082 /* emoji_1f94d.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f94d.json; sourceTree = "<group>"; };
+		AB000083 /* emoji_1f94e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f94e.json; sourceTree = "<group>"; };
+		AB000084 /* emoji_1f94f.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1f94f.json; sourceTree = "<group>"; };
+		AB000086 /* emoji_1fa81.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1fa81.json; sourceTree = "<group>"; };
+		AB000087 /* emoji_1fa83.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1fa83.json; sourceTree = "<group>"; };
+		AB000088 /* emoji_1fa84.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1fa84.json; sourceTree = "<group>"; };
+		AB000089 /* emoji_1fa87.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1fa87.json; sourceTree = "<group>"; };
+		AB000090 /* emoji_1fa89.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_1fa89.json; sourceTree = "<group>"; };
+		AB000092 /* emoji_26bd.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_26bd.json; sourceTree = "<group>"; };
+		AB000093 /* emoji_26be.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_26be.json; sourceTree = "<group>"; };
+		AB000094 /* emoji_26f3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emoji_26f3.json; sourceTree = "<group>"; };
 		AB000050 /* AnimatedEmojiPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedEmojiPicker.swift; sourceTree = "<group>"; };
 		AB000054 /* ExpenseHabitMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHabitMigrationPlan.swift; sourceTree = "<group>"; };
 		AB000055 /* PieChartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartWidget.swift; sourceTree = "<group>"; };
@@ -154,6 +211,7 @@
 		AB000058 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
 		AB000059 /* QuickRecordWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordWidget.swift; sourceTree = "<group>"; };
 		AB000060 /* QuickStartWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStartWidget.swift; sourceTree = "<group>"; };
+		AB000095 /* MonthlyExpenseWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyExpenseWidget.swift; sourceTree = "<group>"; };
 		AB000061 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		AB000062 /* ImmersiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveSessionView.swift; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -323,6 +381,7 @@
 				AB000058 /* CalendarWidget.swift */,
 				AB000059 /* QuickRecordWidget.swift */,
 				AB000060 /* QuickStartWidget.swift */,
+				AB000095 /* MonthlyExpenseWidget.swift */,
 			);
 			path = Widgets;
 			sourceTree = "<group>";
@@ -338,6 +397,34 @@
 				AB000047 /* emoji_1f30a.json */,
 				AB000048 /* emoji_1f3be.json */,
 				AB000049 /* emoji_1f3d5.json */,
+				AB000063 /* emoji_1f3a3.json */,
+				AB000064 /* emoji_1f3ac.json */,
+				AB000065 /* emoji_1f3b0.json */,
+				AB000066 /* emoji_1f3b1.json */,
+				AB000068 /* emoji_1f3b3.json */,
+				AB000069 /* emoji_1f3b7.json */,
+				AB000070 /* emoji_1f3ba.json */,
+				AB000071 /* emoji_1f3bb.json */,
+				AB000072 /* emoji_1f3cf.json */,
+				AB000073 /* emoji_1f3d1.json */,
+				AB000074 /* emoji_1f3d2.json */,
+				AB000075 /* emoji_1f3d3.json */,
+				AB000076 /* emoji_1f3f8.json */,
+				AB000077 /* emoji_1f4f8.json */,
+				AB000079 /* emoji_1f6fc.json */,
+				AB000080 /* emoji_1f941.json */,
+				AB000081 /* emoji_1f94b.json */,
+				AB000082 /* emoji_1f94d.json */,
+				AB000083 /* emoji_1f94e.json */,
+				AB000084 /* emoji_1f94f.json */,
+				AB000086 /* emoji_1fa81.json */,
+				AB000087 /* emoji_1fa83.json */,
+				AB000088 /* emoji_1fa84.json */,
+				AB000089 /* emoji_1fa87.json */,
+				AB000090 /* emoji_1fa89.json */,
+				AB000092 /* emoji_26bd.json */,
+				AB000093 /* emoji_26be.json */,
+				AB000094 /* emoji_26f3.json */,
 			);
 			path = Resources/AnimatedEmoji;
 			sourceTree = "<group>";
@@ -463,6 +550,34 @@
 				AA000047 /* emoji_1f30a.json in Resources */,
 				AA000048 /* emoji_1f3be.json in Resources */,
 				AA000049 /* emoji_1f3d5.json in Resources */,
+				AA000063 /* emoji_1f3a3.json in Resources */,
+				AA000064 /* emoji_1f3ac.json in Resources */,
+				AA000065 /* emoji_1f3b0.json in Resources */,
+				AA000066 /* emoji_1f3b1.json in Resources */,
+				AA000068 /* emoji_1f3b3.json in Resources */,
+				AA000069 /* emoji_1f3b7.json in Resources */,
+				AA000070 /* emoji_1f3ba.json in Resources */,
+				AA000071 /* emoji_1f3bb.json in Resources */,
+				AA000072 /* emoji_1f3cf.json in Resources */,
+				AA000073 /* emoji_1f3d1.json in Resources */,
+				AA000074 /* emoji_1f3d2.json in Resources */,
+				AA000075 /* emoji_1f3d3.json in Resources */,
+				AA000076 /* emoji_1f3f8.json in Resources */,
+				AA000077 /* emoji_1f4f8.json in Resources */,
+				AA000079 /* emoji_1f6fc.json in Resources */,
+				AA000080 /* emoji_1f941.json in Resources */,
+				AA000081 /* emoji_1f94b.json in Resources */,
+				AA000082 /* emoji_1f94d.json in Resources */,
+				AA000083 /* emoji_1f94e.json in Resources */,
+				AA000084 /* emoji_1f94f.json in Resources */,
+				AA000086 /* emoji_1fa81.json in Resources */,
+				AA000087 /* emoji_1fa83.json in Resources */,
+				AA000088 /* emoji_1fa84.json in Resources */,
+				AA000089 /* emoji_1fa87.json in Resources */,
+				AA000090 /* emoji_1fa89.json in Resources */,
+				AA000092 /* emoji_26bd.json in Resources */,
+				AA000093 /* emoji_26be.json in Resources */,
+				AA000094 /* emoji_26f3.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -521,6 +636,7 @@
 				AA000058 /* CalendarWidget.swift in Sources */,
 				AA000059 /* QuickRecordWidget.swift in Sources */,
 				AA000060 /* QuickStartWidget.swift in Sources */,
+				AA000095 /* MonthlyExpenseWidget.swift in Sources */,
 				AA000039 /* LiveActivityManager.swift in Sources */,
 				AA000040 /* AnimatedEmojiView.swift in Sources */,
 				AA000050 /* AnimatedEmojiPicker.swift in Sources */,
