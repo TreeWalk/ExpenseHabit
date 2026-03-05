@@ -97,6 +97,7 @@
 		AA000095 /* MonthlyExpenseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000095 /* MonthlyExpenseWidget.swift */; };
 		AA000061 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000061 /* ThemeManager.swift */; };
 		AA000062 /* ImmersiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000062 /* ImmersiveSessionView.swift */; };
+		AA000100 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000100 /* OnboardingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -214,6 +215,7 @@
 		AB000095 /* MonthlyExpenseWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyExpenseWidget.swift; sourceTree = "<group>"; };
 		AB000061 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		AB000062 /* ImmersiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveSessionView.swift; sourceTree = "<group>"; };
+		AB000100 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AB000099 /* ExpenseHabit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseHabit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -327,6 +329,7 @@
 				AB000023 /* WidgetHomeView.swift */,
 				AB000024 /* WidgetEditorView.swift */,
 				AB000036 /* UpdateEnjoymentSheet.swift */,
+				AB000100 /* OnboardingView.swift */,
 				AD000009 /* Widgets */,
 				AD000006 /* Components */,
 			);
@@ -641,6 +644,7 @@
 				AA000040 /* AnimatedEmojiView.swift in Sources */,
 				AA000050 /* AnimatedEmojiPicker.swift in Sources */,
 				AA000036 /* UpdateEnjoymentSheet.swift in Sources */,
+				AA000100 /* OnboardingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

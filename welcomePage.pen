@@ -1,0 +1,2644 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "EXNhb",
+      "x": 0,
+      "y": 0,
+      "name": "CN-1 欢迎页",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 32,
+      "padding": [
+        0,
+        24,
+        40,
+        24
+      ],
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "RbdZC",
+          "name": "emoji1",
+          "content": "💰🎯",
+          "fontFamily": "Inter",
+          "fontSize": 72,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "LbOOu",
+          "name": "titleWrap1",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "35sNx",
+              "name": "t1",
+              "fill": "$text-primary",
+              "content": "SkillCost",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "800",
+              "letterSpacing": -1
+            },
+            {
+              "type": "text",
+              "id": "ESCx8",
+              "name": "t2",
+              "fill": "$text-secondary",
+              "content": "量化热爱，理性消费",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "3DTpf",
+          "name": "desc1",
+          "fill": "$text-tertiary",
+          "textGrowth": "fixed-width",
+          "width": 320,
+          "content": "追踪你的爱好投入，用 CPH（每小时成本）衡量每一份热爱的价值",
+          "lineHeight": 1.5,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 15
+        },
+        {
+          "type": "frame",
+          "id": "LGhRB",
+          "name": "dotsWrap1",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "wOgNP",
+              "name": "dot1a",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "6UV2n",
+              "name": "dot1b",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "JiBDe",
+              "name": "dot1c",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "PsgVh",
+              "name": "dot1d",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "k45pL",
+              "name": "dot1e",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ZlDnL",
+          "name": "btnWrap1",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "$accent",
+          "cornerRadius": 14,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "9kyFU",
+              "name": "btnText1",
+              "fill": "#FFFFFF",
+              "content": "开始体验",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "G85Bx",
+      "x": 450,
+      "y": 0,
+      "name": "CN-2 功能介绍",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 24,
+      "padding": [
+        80,
+        24,
+        40,
+        24
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "etx47",
+          "name": "headerCn2",
+          "fill": "$text-primary",
+          "content": "核心功能",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "Sa33A",
+          "name": "subCn2",
+          "fill": "$text-secondary",
+          "content": "三大维度，全面掌控",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "14xJH",
+          "name": "card2a",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "sbew1",
+              "name": "icon2a",
+              "content": "📊",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "cI2dI",
+              "name": "cardText2a",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KihJH",
+                  "name": "cardTitle2a",
+                  "fill": "$text-primary",
+                  "content": "CPH · 每小时成本",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Pc2XK",
+                  "name": "cardDesc2a",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": 260,
+                  "content": "花了多少钱 ÷ 玩了多少小时 = CPH。数值越低，说明这个爱好越「划算」",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Inter",
+                  "fontSize": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "GYqmM",
+          "name": "card2b",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "kcyAw",
+              "name": "icon2b",
+              "content": "⏱️",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "SwNUq",
+              "name": "cardText2b",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "h17JV",
+                  "name": "cardTitle2b",
+                  "fill": "$text-primary",
+                  "content": "计时练习",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "b2n5C",
+                  "name": "cardDesc2b",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": 260,
+                  "content": "一键开始计时，记录每次练习时长。支持灵动岛实时显示，随时暂停和恢复",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Inter",
+                  "fontSize": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "F6pdW",
+          "name": "card2c",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "rvpkZ",
+              "name": "icon2c",
+              "content": "🚦",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "X2cHw",
+              "name": "cardText2c",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sXlLe",
+                  "name": "cardTitle2c",
+                  "fill": "$text-primary",
+                  "content": "月度预算",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "ZhYlL",
+                  "name": "cardDesc2c",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": 260,
+                  "content": "设定每月消费上限，红绿灯直观显示预算状态，帮你控制消费节奏",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Inter",
+                  "fontSize": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "AWjd6",
+          "name": "dotsWrap2",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "ABmVI",
+              "name": "dot2a",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "CbN9j",
+              "name": "dot2b",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "JbFaj",
+              "name": "dot2c",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "kgrp3",
+              "name": "dot2d",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "yCN6b",
+              "name": "dot2e",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "azCoA",
+          "name": "btnWrap2",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "$accent",
+          "cornerRadius": 14,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "PLjQG",
+              "name": "btnText2",
+              "fill": "#FFFFFF",
+              "content": "继续",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "N8cua",
+      "x": 900,
+      "y": 0,
+      "name": "CN-3 设置预算",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 24,
+      "padding": [
+        80,
+        24,
+        40,
+        24
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "tQf46",
+          "name": "headerCn3",
+          "content": "💳",
+          "fontFamily": "Inter",
+          "fontSize": 56,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "t68eC",
+          "name": "titleCn3",
+          "fill": "$text-primary",
+          "content": "设置月度预算",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "gFOQP",
+          "name": "subCn3",
+          "fill": "$text-secondary",
+          "content": "每月打算在爱好上投入多少？",
+          "fontFamily": "Inter",
+          "fontSize": 15
+        },
+        {
+          "type": "frame",
+          "id": "CdjpL",
+          "name": "inputWrap3",
+          "width": "fill_container",
+          "height": 60,
+          "fill": "$bg-card",
+          "cornerRadius": 14,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 8,
+          "padding": [
+            0,
+            20
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "8YZvc",
+              "name": "inputLabel3",
+              "fill": "$accent",
+              "content": "¥",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "FHNEI",
+              "name": "inputVal3",
+              "fill": "$text-primary",
+              "content": "5,000",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nesZr",
+          "name": "presetWrap3",
+          "width": "fill_container",
+          "gap": 10,
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "P1Km9",
+              "name": "preset3a",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$card-elevated",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "0g7zM",
+                  "name": "preset3aT",
+                  "fill": "$text-secondary",
+                  "content": "¥1,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ntomK",
+              "name": "preset3b",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$card-elevated",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "I5Z5E",
+                  "name": "preset3bT",
+                  "fill": "$text-secondary",
+                  "content": "¥3,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MmjRY",
+              "name": "preset3c",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$accent",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "LdJq3",
+                  "name": "preset3cT",
+                  "fill": "#FFFFFF",
+                  "content": "¥5,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "0aXRB",
+              "name": "preset3d",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$card-elevated",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "oLRds",
+                  "name": "preset3dT",
+                  "fill": "$text-secondary",
+                  "content": "¥10,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "IUdY8",
+          "name": "hint3",
+          "fill": "$text-tertiary",
+          "textGrowth": "fixed-width",
+          "width": 300,
+          "content": "超出额度后将显示红色警告，帮你理性消费",
+          "lineHeight": 1.4,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 13
+        },
+        {
+          "type": "frame",
+          "id": "xPGwM",
+          "name": "dotsWrap3",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "RY343",
+              "name": "d3a",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "K9QjQ",
+              "name": "d3b",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "rrRLy",
+              "name": "d3c",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "SHeP7",
+              "name": "d3d",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "tTzfK",
+              "name": "d3e",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FDzc0",
+          "name": "btnRow3",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "D1zyo",
+              "name": "btn3main",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$accent",
+              "cornerRadius": 14,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "8Aezr",
+                  "name": "btn3mainT",
+                  "fill": "#FFFFFF",
+                  "content": "确认预算",
+                  "fontFamily": "Inter",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ukp89",
+              "name": "btn3skip",
+              "width": "fill_container",
+              "height": 44,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "yvzuj",
+                  "name": "btn3skipT",
+                  "fill": "$text-tertiary",
+                  "content": "跳过，稍后设置",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "q8kvx",
+      "x": 1350,
+      "y": 0,
+      "name": "CN-4 添加爱好",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 20,
+      "padding": [
+        80,
+        24,
+        40,
+        24
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "NKwJ4",
+          "name": "emojicn4",
+          "content": "🎯",
+          "fontFamily": "Inter",
+          "fontSize": 56,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "o3YXf",
+          "name": "titleCn4",
+          "fill": "$text-primary",
+          "content": "添加你的第一个爱好",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "UkgdD",
+          "name": "subCn4",
+          "fill": "$text-secondary",
+          "content": "选个表情，给你的爱好起个名字",
+          "fontFamily": "Inter",
+          "fontSize": 15
+        },
+        {
+          "type": "frame",
+          "id": "RMjZL",
+          "name": "emojiBtn4",
+          "width": 80,
+          "height": 80,
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 1,
+            "fill": "$card-border"
+          },
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "yIebA",
+              "name": "emojiBtnIcon4",
+              "content": "🎸",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "gWm5h",
+          "name": "emojiBtnHint4",
+          "fill": "$accent",
+          "content": "点击更换表情",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "cFTIN",
+          "name": "nameField4",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "S9akb",
+              "name": "nameLabel4",
+              "fill": "$text-secondary",
+              "content": "爱好名称",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "M7tdK",
+              "name": "nameInput4",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$bg-card",
+              "cornerRadius": 12,
+              "stroke": {
+                "thickness": 1,
+                "fill": "$card-border"
+              },
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "CLGQu",
+                  "name": "nameInputT4",
+                  "fill": "$text-tertiary",
+                  "content": "例如：吉他、摄影、滑雪",
+                  "fontFamily": "Inter",
+                  "fontSize": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "aTDVI",
+          "name": "valueField4",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "fpmKp",
+              "name": "valueLabel4",
+              "fill": "$text-secondary",
+              "content": "初始期待值",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "wJS2q",
+              "name": "valueBar4",
+              "width": "fill_container",
+              "height": 32,
+              "fill": "$card-elevated",
+              "cornerRadius": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "XFkxD",
+                  "name": "valueFill4",
+                  "width": 200,
+                  "height": 32,
+                  "fill": "$positive",
+                  "cornerRadius": 16
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tpY5l",
+              "name": "valueScore4",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "U8gf5",
+                  "name": "valueLow4",
+                  "fill": "$text-tertiary",
+                  "content": "无感",
+                  "fontFamily": "Inter",
+                  "fontSize": 11
+                },
+                {
+                  "type": "text",
+                  "id": "C9Ptj",
+                  "name": "valueHigh4",
+                  "fill": "$text-tertiary",
+                  "content": "极度热爱",
+                  "fontFamily": "Inter",
+                  "fontSize": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cWDiJ",
+          "name": "dotsWrap4",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "P42d7",
+              "name": "d4a",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "VHJke",
+              "name": "d4b",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "uxq5p",
+              "name": "d4c",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "fBZcq",
+              "name": "d4d",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "ZBCyw",
+              "name": "d4e",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wKKZl",
+          "name": "btnRow4",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "zuFfk",
+              "name": "btn4main",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$accent",
+              "cornerRadius": 14,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "0LWzz",
+                  "name": "btn4mainT",
+                  "fill": "#FFFFFF",
+                  "content": "添加爱好",
+                  "fontFamily": "Inter",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WmEAP",
+              "name": "btn4skip",
+              "width": "fill_container",
+              "height": 44,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wB5ly",
+                  "name": "btn4skipT",
+                  "fill": "$text-tertiary",
+                  "content": "跳过，稍后添加",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "hWxvp",
+      "x": 1800,
+      "y": 0,
+      "name": "CN-5 完成",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 32,
+      "padding": [
+        0,
+        24,
+        40,
+        24
+      ],
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "a1c4Q",
+          "name": "emoji5",
+          "content": "🎉",
+          "fontFamily": "Inter",
+          "fontSize": 80,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "RNm4J",
+          "name": "titleWrap5",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "GNUBv",
+              "name": "t5a",
+              "fill": "$text-primary",
+              "content": "一切就绪！",
+              "fontFamily": "Inter",
+              "fontSize": 32,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "bNotD",
+              "name": "t5b",
+              "fill": "$text-secondary",
+              "content": "开始追踪你的热爱之旅",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "5Hd3s",
+          "name": "tips5",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "MigPl",
+              "name": "tip5a",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "v7U1Q",
+                  "name": "tip5aIcon",
+                  "fill": "$text-secondary",
+                  "content": "🎯",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "dJHz7",
+                  "name": "tip5aText",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 270,
+                  "content": "记录器材花费，跟踪投入成本",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DTHL1",
+              "name": "tip5b",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vs6Fs",
+                  "name": "tip5bIcon",
+                  "fill": "$text-secondary",
+                  "content": "⏱️",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "IGyPH",
+                  "name": "tip5bText",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 270,
+                  "content": "开始计时练习，积累练习时长",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qA849",
+              "name": "tip5c",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "GafXI",
+                  "name": "tip5cIcon",
+                  "fill": "$text-secondary",
+                  "content": "📉",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "vjjGx",
+                  "name": "tip5cText",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 270,
+                  "content": "练得越多，CPH 越低，越「划算」",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XYwYP",
+          "name": "dotsWrap5",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "iltXf",
+              "name": "d5a",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "Eyzpx",
+              "name": "d5b",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "bfLJJ",
+              "name": "d5c",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "OZkvj",
+              "name": "d5d",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "UvbyD",
+              "name": "d5e",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xnMOf",
+          "name": "btn5",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "$positive",
+          "cornerRadius": 14,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "OYLbJ",
+              "name": "btn5T",
+              "fill": "#FFFFFF",
+              "content": "开始使用 🚀",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "F0bZq",
+      "x": 0,
+      "y": 950,
+      "name": "EN-1 Welcome",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 32,
+      "padding": [
+        0,
+        24,
+        40,
+        24
+      ],
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "VxBEs",
+          "name": "emjEn1",
+          "content": "💰🎯",
+          "fontFamily": "Inter",
+          "fontSize": 72,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "ZfNj8",
+          "name": "titleEn1w",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "leuMa",
+              "name": "en1t1",
+              "fill": "$text-primary",
+              "content": "SkillCost",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "800",
+              "letterSpacing": -1
+            },
+            {
+              "type": "text",
+              "id": "fSpog",
+              "name": "en1t2",
+              "fill": "$text-secondary",
+              "content": "Quantify Passion, Spend Wisely",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "GUTp8",
+          "name": "en1desc",
+          "fill": "$text-tertiary",
+          "textGrowth": "fixed-width",
+          "width": 320,
+          "content": "Track your hobby investments and measure the value of every passion with CPH (Cost Per Hour)",
+          "lineHeight": 1.5,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 15
+        },
+        {
+          "type": "frame",
+          "id": "vDu5x",
+          "name": "en1dots",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "UIOT3",
+              "name": "en1d1",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "Rnagm",
+              "name": "en1d2",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "iiDLt",
+              "name": "en1d3",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "2MzqK",
+              "name": "en1d4",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "sCMpw",
+              "name": "en1d5",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "1BnSw",
+          "name": "en1btn",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "$accent",
+          "cornerRadius": 14,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "x4bqJ",
+              "name": "en1btnT",
+              "fill": "#FFFFFF",
+              "content": "Get Started",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "w023h",
+      "x": 450,
+      "y": 950,
+      "name": "EN-2 Features",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 24,
+      "padding": [
+        80,
+        24,
+        40,
+        24
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "CLq8g",
+          "name": "en2h",
+          "fill": "$text-primary",
+          "content": "Core Features",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "JziCH",
+          "name": "en2sub",
+          "fill": "$text-secondary",
+          "content": "Three dimensions, full control",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "2cFTr",
+          "name": "en2ca",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "8EKu1",
+              "name": "en2cai",
+              "content": "📊",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "gAUYr",
+              "name": "en2catw",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ckOMg",
+                  "name": "en2cat",
+                  "fill": "$text-primary",
+                  "content": "CPH · Cost Per Hour",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "6U4ot",
+                  "name": "en2cad",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": 260,
+                  "content": "Total spent ÷ total hours = CPH. The lower it gets, the more value you&apos;re getting from your hobby",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Inter",
+                  "fontSize": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "RdtpW",
+          "name": "en2cb",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "urBI7",
+              "name": "en2cbi",
+              "content": "⏱️",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "qJ2sM",
+              "name": "en2cbtw",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vCV3V",
+                  "name": "en2cbt",
+                  "fill": "$text-primary",
+                  "content": "Session Timer",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "2U0BE",
+                  "name": "en2cbd",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": 260,
+                  "content": "One-tap timer for every practice session. Supports Dynamic Island display, pause and resume",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Inter",
+                  "fontSize": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "zmNX1",
+          "name": "en2cc",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "FEPii",
+              "name": "en2cci",
+              "content": "🚦",
+              "fontFamily": "Inter",
+              "fontSize": 36,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "ocVH6",
+              "name": "en2cctw",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "S3BQv",
+                  "name": "en2cct",
+                  "fill": "$text-primary",
+                  "content": "Monthly Budget",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "JE6Uq",
+                  "name": "en2ccd",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": 260,
+                  "content": "Set a monthly spending limit. Traffic lights show budget status to help you stay on track",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Inter",
+                  "fontSize": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pi42n",
+          "name": "en2dots",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "zhi0C",
+              "name": "en2da",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "0tPh9",
+              "name": "en2db",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "L1oq4",
+              "name": "en2dc",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "gq842",
+              "name": "en2dd",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "6DyRk",
+              "name": "en2de",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "K6rBO",
+          "name": "en2btn",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "$accent",
+          "cornerRadius": 14,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "5Y6xx",
+              "name": "en2btnT",
+              "fill": "#FFFFFF",
+              "content": "Continue",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "hNQes",
+      "x": 900,
+      "y": 950,
+      "name": "EN-3 Set Budget",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 24,
+      "padding": [
+        80,
+        24,
+        40,
+        24
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "lrbym",
+          "name": "en3e",
+          "content": "💳",
+          "fontFamily": "Inter",
+          "fontSize": 56,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "wPMZy",
+          "name": "en3t",
+          "fill": "$text-primary",
+          "content": "Set Monthly Budget",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "moUL0",
+          "name": "en3s",
+          "fill": "$text-secondary",
+          "textGrowth": "fixed-width",
+          "width": 320,
+          "content": "How much do you plan to spend on hobbies each month?",
+          "lineHeight": 1.4,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 15
+        },
+        {
+          "type": "frame",
+          "id": "sLVGX",
+          "name": "en3iw",
+          "width": "fill_container",
+          "height": 60,
+          "fill": "$bg-card",
+          "cornerRadius": 14,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "gap": 8,
+          "padding": [
+            0,
+            20
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Ib41B",
+              "name": "en3il",
+              "fill": "$accent",
+              "content": "¥",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "aQTCl",
+              "name": "en3iv",
+              "fill": "$text-primary",
+              "content": "5,000",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MDYHl",
+          "name": "en3pw",
+          "width": "fill_container",
+          "gap": 10,
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "WsoDV",
+              "name": "en3pa",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$card-elevated",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ioS1c",
+                  "name": "en3paT",
+                  "fill": "$text-secondary",
+                  "content": "¥1,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "o7TuS",
+              "name": "en3pb",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$card-elevated",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Qs6Fs",
+                  "name": "en3pbT",
+                  "fill": "$text-secondary",
+                  "content": "¥3,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SXrsb",
+              "name": "en3pc",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$accent",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Xj6Fy",
+                  "name": "en3pcT",
+                  "fill": "#FFFFFF",
+                  "content": "¥5,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YUiyy",
+              "name": "en3pd",
+              "width": "fill_container",
+              "height": 42,
+              "fill": "$card-elevated",
+              "cornerRadius": 12,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zC1E7",
+                  "name": "en3pdT",
+                  "fill": "$text-secondary",
+                  "content": "¥10,000",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "bwAKG",
+          "name": "en3hint",
+          "fill": "$text-tertiary",
+          "textGrowth": "fixed-width",
+          "width": 300,
+          "content": "A red warning will appear when you exceed your budget",
+          "lineHeight": 1.4,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 13
+        },
+        {
+          "type": "frame",
+          "id": "RAWuE",
+          "name": "en3dots",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "jW0Oc",
+              "name": "en3da",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "asEiJ",
+              "name": "en3db",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "MbdA3",
+              "name": "en3dc",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "ka8VN",
+              "name": "en3dd",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "qfZEd",
+              "name": "en3de",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O8ssf",
+          "name": "en3br",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "dEZxY",
+              "name": "en3bm",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$accent",
+              "cornerRadius": 14,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "3HtsI",
+                  "name": "en3bmT",
+                  "fill": "#FFFFFF",
+                  "content": "Confirm Budget",
+                  "fontFamily": "Inter",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "e5t7F",
+              "name": "en3bs",
+              "width": "fill_container",
+              "height": 44,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gzUel",
+                  "name": "en3bsT",
+                  "fill": "$text-tertiary",
+                  "content": "Skip, set later",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "MQBVA",
+      "x": 1350,
+      "y": 950,
+      "name": "EN-4 Add Hobby",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 20,
+      "padding": [
+        80,
+        24,
+        40,
+        24
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "pJjWY",
+          "name": "en4e",
+          "content": "🎯",
+          "fontFamily": "Inter",
+          "fontSize": 56,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "r9KHn",
+          "name": "en4t",
+          "fill": "$text-primary",
+          "content": "Add Your First Hobby",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "iuVeE",
+          "name": "en4s",
+          "fill": "$text-secondary",
+          "content": "Pick an emoji and name your hobby",
+          "fontFamily": "Inter",
+          "fontSize": 15
+        },
+        {
+          "type": "frame",
+          "id": "I9vIA",
+          "name": "en4eb",
+          "width": 80,
+          "height": 80,
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 1,
+            "fill": "$card-border"
+          },
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "KKYvq",
+              "name": "en4ebi",
+              "content": "🎸",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "G5N9Z",
+          "name": "en4ebh",
+          "fill": "$accent",
+          "content": "Tap to change emoji",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "EgAW8",
+          "name": "en4nf",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "uxtDD",
+              "name": "en4nl",
+              "fill": "$text-secondary",
+              "content": "Hobby Name",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "4Ru2Z",
+              "name": "en4ni",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$bg-card",
+              "cornerRadius": 12,
+              "stroke": {
+                "thickness": 1,
+                "fill": "$card-border"
+              },
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "7ehMO",
+                  "name": "en4niT",
+                  "fill": "$text-tertiary",
+                  "content": "e.g. Guitar, Photography, Skiing",
+                  "fontFamily": "Inter",
+                  "fontSize": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "9HKsM",
+          "name": "en4vf",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "wRfr3",
+              "name": "en4vl",
+              "fill": "$text-secondary",
+              "content": "Initial Expectation",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "VvQlv",
+              "name": "en4vb",
+              "width": "fill_container",
+              "height": 32,
+              "fill": "$card-elevated",
+              "cornerRadius": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "k4Col",
+                  "name": "en4vbf",
+                  "width": 200,
+                  "height": 32,
+                  "fill": "$positive",
+                  "cornerRadius": 16
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "6jNKN",
+              "name": "en4vs",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NF4r2",
+                  "name": "en4vl2",
+                  "fill": "$text-tertiary",
+                  "content": "Meh",
+                  "fontFamily": "Inter",
+                  "fontSize": 11
+                },
+                {
+                  "type": "text",
+                  "id": "4cmR1",
+                  "name": "en4vh2",
+                  "fill": "$text-tertiary",
+                  "content": "Absolutely Love It",
+                  "fontFamily": "Inter",
+                  "fontSize": 11
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xgJws",
+          "name": "en4dots",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "ntfOv",
+              "name": "en4da",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "Lpj7r",
+              "name": "en4db",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "zoXDV",
+              "name": "en4dc",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "lzYlc",
+              "name": "en4dd",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "eHyD0",
+              "name": "en4de",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IGelN",
+          "name": "en4br",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "27BBz",
+              "name": "en4bm",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$accent",
+              "cornerRadius": 14,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "rcHY9",
+                  "name": "en4bmT",
+                  "fill": "#FFFFFF",
+                  "content": "Add Hobby",
+                  "fontFamily": "Inter",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ommv4",
+              "name": "en4bs",
+              "width": "fill_container",
+              "height": 44,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "GffAo",
+                  "name": "en4bsT",
+                  "fill": "$text-tertiary",
+                  "content": "Skip, add later",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Ex4eg",
+      "x": 1800,
+      "y": 950,
+      "name": "EN-5 Complete",
+      "width": 393,
+      "height": 852,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 32,
+      "padding": [
+        0,
+        24,
+        40,
+        24
+      ],
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "HfHON",
+          "name": "en5e",
+          "content": "🎉",
+          "fontFamily": "Inter",
+          "fontSize": 80,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "Y3Czb",
+          "name": "en5tw",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "t7THu",
+              "name": "en5t1",
+              "fill": "$text-primary",
+              "content": "All Set!",
+              "fontFamily": "Inter",
+              "fontSize": 32,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "XHPK1",
+              "name": "en5t2",
+              "fill": "$text-secondary",
+              "content": "Start tracking your passion journey",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "QhvSx",
+          "name": "en5tips",
+          "width": "fill_container",
+          "fill": "$bg-card",
+          "cornerRadius": 16,
+          "stroke": {
+            "thickness": 0.5,
+            "fill": "$card-border"
+          },
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "jq9Cs",
+              "name": "en5ta",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qz4ep",
+                  "name": "en5tai",
+                  "content": "🎯",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "viiId",
+                  "name": "en5tat",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 270,
+                  "content": "Record gear expenses, track your investment",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "R00uA",
+              "name": "en5tb",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vh8Sf",
+                  "name": "en5tbi",
+                  "content": "⏱️",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "KZyq3",
+                  "name": "en5tbt",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 270,
+                  "content": "Start timing sessions, accumulate practice hours",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OrhF1",
+              "name": "en5tc",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "4OdkR",
+                  "name": "en5tci",
+                  "content": "📉",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "fswYb",
+                  "name": "en5tct",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 270,
+                  "content": "More practice = lower CPH = better value",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "y8QSt",
+          "name": "en5dots",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "3lTox",
+              "name": "en5da",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "AGByu",
+              "name": "en5db",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "HrH6a",
+              "name": "en5dc",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "iHXun",
+              "name": "en5dd",
+              "fill": "$dot-inactive",
+              "width": 6,
+              "height": 6
+            },
+            {
+              "type": "ellipse",
+              "id": "0m3ao",
+              "name": "en5de",
+              "fill": "#FF6B35",
+              "width": 8,
+              "height": 8
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "2dfkR",
+          "name": "en5btn",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "$positive",
+          "cornerRadius": 14,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Xw6JG",
+              "name": "en5btnT",
+              "fill": "#FFFFFF",
+              "content": "Let's Go! 🚀",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "accent": {
+      "type": "color",
+      "value": "#D97757"
+    },
+    "bg": {
+      "type": "color",
+      "value": "#F0EEE6"
+    },
+    "bg-card": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "card-border": {
+      "type": "color",
+      "value": "#DCD8D0"
+    },
+    "card-elevated": {
+      "type": "color",
+      "value": "#F7F4EC"
+    },
+    "dot-inactive": {
+      "type": "color",
+      "value": "#DCD8D0"
+    },
+    "input-bg": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "positive": {
+      "type": "color",
+      "value": "#526D59"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#2C2A28"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#8A8680"
+    },
+    "text-tertiary": {
+      "type": "color",
+      "value": "#B4B0A8"
+    }
+  }
+}

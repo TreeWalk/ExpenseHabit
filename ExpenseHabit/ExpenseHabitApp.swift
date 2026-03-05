@@ -25,6 +25,8 @@ enum AppLocale {
 @main
 struct ExpenseHabitApp: App {
     @AppStorage("appLanguage") private var appLanguage: String = ""
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    
     private let sharedModelContainer: ModelContainer = {
         do {
             return try ModelContainer(
@@ -43,12 +45,18 @@ struct ExpenseHabitApp: App {
     
     var body: some Scene {
         WindowGroup {
-            MainTabView()
-                .environment(\.locale, appLanguage.isEmpty ? .autoupdatingCurrent : Locale(identifier: appLanguage))
-                .onAppear {
-                    // Clean up any stale Live Activities from previous app sessions
-                    LiveActivityManager.shared.cleanupStaleActivities()
+            Group {
+                if hasCompletedOnboarding {
+                    MainTabView()
+                } else {
+                    OnboardingView()
                 }
+            }
+            .environment(\.locale, appLanguage.isEmpty ? .autoupdatingCurrent : Locale(identifier: appLanguage))
+            .onAppear {
+                // Clean up any stale Live Activities from previous app sessions
+                LiveActivityManager.shared.cleanupStaleActivities()
+            }
         }
         .modelContainer(sharedModelContainer)
     }
