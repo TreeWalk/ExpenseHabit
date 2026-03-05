@@ -69,8 +69,11 @@ struct OnboardingView: View {
         VStack(spacing: Design.Spacing.xl) {
             Spacer()
             
-            Text("💰🎯")
-                .font(.system(size: 72))
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 120, height: 120)
+                .clipShape(RoundedRectangle(cornerRadius: 24))
                 .opacity(appeared ? 1 : 0)
                 .offset(y: appeared ? 0 : 20)
             
@@ -328,8 +331,11 @@ struct OnboardingView: View {
         VStack(spacing: Design.Spacing.xl) {
             Spacer()
             
-            Text("🎉")
-                .font(.system(size: 64))
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 80, height: 80)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
             
             VStack(spacing: Design.Spacing.md) {
                 Text(String(localized: "一切就绪！", bundle: AppLocale.bundle))

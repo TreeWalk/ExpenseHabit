@@ -390,9 +390,22 @@ struct SettingsView: View {
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
             
-            Text("SkillCost v1.0")
-                .font(Design.Fonts.body())
-                .foregroundStyle(Design.Colors.textPrimary)
+            HStack(spacing: Design.Spacing.md) {
+                Image("LogoMono")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 40, height: 40)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("SkillCost")
+                        .font(Design.Fonts.cardTitle(size: 16))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                    Text("v1.0")
+                        .font(Design.Fonts.label(size: 12))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                }
+            }
             
             Text("算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。")
                 .font(Design.Fonts.label(size: 12))

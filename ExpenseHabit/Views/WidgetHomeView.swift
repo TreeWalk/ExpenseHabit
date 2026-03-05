@@ -239,8 +239,12 @@ struct WidgetHomeView: View {
     
     private var emptyState: some View {
         VStack(spacing: Design.Spacing.lg) {
-            Text("🏠")
-                .font(.system(size: 64))
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 80, height: 80)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .opacity(0.8)
             
             VStack(spacing: Design.Spacing.sm) {
                 Text("自定义你的首页")

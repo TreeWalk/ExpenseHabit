@@ -10,16 +10,28 @@ struct WidgetCardView: View {
     
     var body: some View {
         ZStack(alignment: .topLeading) {
-            // Widget content
-            widgetContent
-                .padding(Design.Spacing.md)
-                .frame(maxWidth: .infinity, minHeight: minHeight, maxHeight: maxHeight)
-                .background(Design.Colors.card)
-                .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Design.Radius.md)
-                        .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                )
+            // Widget content with watermark
+            ZStack(alignment: .bottomTrailing) {
+                // Skill node watermark
+                Image("SkillNode")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 80, height: 80)
+                    .foregroundStyle(Design.Colors.textTertiary)
+                    .opacity(0.15)
+                    .offset(x: 10, y: 10)
+                
+                // Main content
+                widgetContent
+                    .padding(Design.Spacing.md)
+            }
+            .frame(maxWidth: .infinity, minHeight: minHeight, maxHeight: maxHeight)
+            .background(Design.Colors.card)
+            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+            .overlay(
+                RoundedRectangle(cornerRadius: Design.Radius.md)
+                    .stroke(Design.Colors.cardBorder, lineWidth: 1)
+            )
             
             // Remove button in edit mode
             if isEditing {

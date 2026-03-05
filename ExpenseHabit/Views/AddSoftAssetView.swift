@@ -22,9 +22,18 @@ struct AddSoftAssetView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
+            ZStack(alignment: .bottomTrailing) {
                 Design.Colors.background
                     .ignoresSafeArea()
+                
+                // Premium background watermark
+                Image("SkillNode")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 300, height: 300)
+                    .foregroundStyle(Design.Colors.textTertiary)
+                    .opacity(0.04)
+                    .offset(x: 50, y: 50)
                 
                 ScrollView {
                     VStack(spacing: Design.Spacing.lg) {

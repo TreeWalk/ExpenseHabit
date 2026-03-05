@@ -41,9 +41,18 @@ struct SkillDetailView: View {
     }
     
     var body: some View {
-        ZStack {
+        ZStack(alignment: .bottomTrailing) {
             Design.Colors.background
                 .ignoresSafeArea()
+            
+            // Premium background watermark
+            Image("LogoMono")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 400, height: 400)
+                .foregroundStyle(Design.Colors.textTertiary)
+                .opacity(0.03)
+                .offset(x: 100, y: 100)
             
             ScrollView {
                 VStack(spacing: 0) {
