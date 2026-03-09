@@ -92,6 +92,20 @@ struct SkillListView: View {
             }
         }
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                HStack(spacing: 8) {
+                    Image("LogoMono")
+                        .resizable()
+                        .renderingMode(.template)
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                        .foregroundStyle(Design.Colors.textTertiary)
+                    
+                    Text("Skills")
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: { 
                     HapticManager.buttonTapped()

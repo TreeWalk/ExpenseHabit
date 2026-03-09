@@ -248,6 +248,9 @@
         }
       }
     },
+    "SkillCost Pro" : {
+
+    },
     "SkillCost v1.0" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -258,6 +261,12 @@
           }
         }
       }
+    },
+    "Skills" : {
+
+    },
+    "Unlock all features & analytics." : {
+
     },
     "v1.0" : {
 
@@ -2004,6 +2013,9 @@
           }
         }
       }
+    },
+    "重发引导页 (测试)" : {
+
     },
     "量化热爱，理性消费" : {
 

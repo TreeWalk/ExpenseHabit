@@ -74,6 +74,7 @@ struct OnboardingView: View {
                 .scaledToFit()
                 .frame(width: 120, height: 120)
                 .clipShape(RoundedRectangle(cornerRadius: 24))
+                .shadow(color: Color.black.opacity(0.1), radius: 15, x: 0, y: 8)
                 .opacity(appeared ? 1 : 0)
                 .offset(y: appeared ? 0 : 20)
             
@@ -246,62 +247,67 @@ struct OnboardingView: View {
                 .font(Design.Fonts.body(size: 15))
                 .foregroundStyle(Design.Colors.textSecondary)
             
-            // Emoji picker button
-            Button { showEmojiPicker = true } label: {
-                VStack(spacing: Design.Spacing.sm) {
-                    AnimatedEmojiView(
-                        emoji: hobbyEmoji.isEmpty ? Hobby.defaultEmoji : hobbyEmoji,
-                        size: 48,
-                        isAnimating: false
-                    )
-                    .frame(width: 72, height: 72)
-                    .background(Design.Colors.cardElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: Design.Radius.md)
-                            .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                    )
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: Design.Spacing.lg) {
+                    // Emoji picker button
+                    Button { showEmojiPicker = true } label: {
+                        VStack(spacing: Design.Spacing.sm) {
+                            AnimatedEmojiView(
+                                emoji: hobbyEmoji.isEmpty ? Hobby.defaultEmoji : hobbyEmoji,
+                                size: 48,
+                                isAnimating: false
+                            )
+                            .frame(width: 72, height: 72)
+                            .background(Design.Colors.cardElevated)
+                            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: Design.Radius.md)
+                                    .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                            )
+                            
+                            Text(String(localized: "点击更换表情", bundle: AppLocale.bundle))
+                                .font(Design.Fonts.label(size: 12))
+                                .foregroundStyle(Design.Colors.accent)
+                        }
+                    }
+                    .appleButtonStyle()
+                    .sheet(isPresented: $showEmojiPicker) {
+                        AnimatedEmojiPicker(selectedEmoji: $hobbyEmoji)
+                            .presentationDetents([.large])
+                            .presentationDragIndicator(.visible)
+                    }
                     
-                    Text(String(localized: "点击更换表情", bundle: AppLocale.bundle))
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.accent)
+                    // Hobby name input
+                    VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                        Text(String(localized: "爱好名称", bundle: AppLocale.bundle))
+                            .font(Design.Fonts.label())
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        
+                        TextField(String(localized: "例如：吉他、摄影、滑雪", bundle: AppLocale.bundle), text: $hobbyName)
+                            .textFieldStyle(.plain)
+                            .font(Design.Fonts.body(size: 17))
+                            .padding(Design.Spacing.md)
+                            .background(Design.Colors.cardElevated)
+                            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: Design.Radius.sm)
+                                    .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                            )
+                    }
+                    
+                    // Expectation slider
+                    VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                        Text(String(localized: "初始期待值", bundle: AppLocale.bundle))
+                            .font(Design.Fonts.label())
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        
+                        EnjoymentSliderView(score: $hobbyValue)
+                    }
                 }
+                .padding(.vertical, Design.Spacing.md)
             }
-            .appleButtonStyle()
-            .sheet(isPresented: $showEmojiPicker) {
-                AnimatedEmojiPicker(selectedEmoji: $hobbyEmoji)
-                    .presentationDetents([.large])
-                    .presentationDragIndicator(.visible)
-            }
-            
-            // Hobby name input
-            VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                Text(String(localized: "爱好名称", bundle: AppLocale.bundle))
-                    .font(Design.Fonts.label())
-                    .foregroundStyle(Design.Colors.textSecondary)
-                
-                TextField(String(localized: "例如：吉他、摄影、滑雪", bundle: AppLocale.bundle), text: $hobbyName)
-                    .textFieldStyle(.plain)
-                    .font(Design.Fonts.body(size: 17))
-                    .padding(Design.Spacing.md)
-                    .background(Design.Colors.cardElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: Design.Radius.sm)
-                            .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                    )
-            }
-            
-            // Expectation slider
-            VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                Text(String(localized: "初始期待值", bundle: AppLocale.bundle))
-                    .font(Design.Fonts.label())
-                    .foregroundStyle(Design.Colors.textSecondary)
-                
-                EnjoymentSliderView(score: $hobbyValue)
-            }
-            
-            Spacer()
+            // By replacing Spacer() with the ScrollView, elements can expand properly.
+            // Bottom section remains anchored.
             
             pageDots(current: 3)
             
@@ -336,6 +342,7 @@ struct OnboardingView: View {
                 .scaledToFit()
                 .frame(width: 80, height: 80)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
+                .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 5)
             
             VStack(spacing: Design.Spacing.md) {
                 Text(String(localized: "一切就绪！", bundle: AppLocale.bundle))

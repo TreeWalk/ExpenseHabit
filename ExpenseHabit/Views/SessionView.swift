@@ -650,9 +650,14 @@ struct SoftAssetListView: View {
     
     private var emptyState: some View {
         VStack(spacing: Design.Spacing.md) {
-            Image(systemName: "clock")
-                .font(.system(size: 48))
-                .foregroundStyle(Design.Colors.textTertiary)
+            Image("LogoMono")
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: 80, height: 80)
+                .padding(24)
+                .background(Circle().fill(Design.Colors.cardBorder.opacity(0.3)))
+                .foregroundStyle(Design.Colors.textTertiary.opacity(0.4))
             Text("暂无记录")
                 .font(Design.Fonts.cardTitle(size: 16))
                 .foregroundStyle(Design.Colors.textSecondary)
