@@ -4,14 +4,17 @@ struct UpdateEnjoymentSheet: View {
     let skill: Hobby
     /// CPH drop from this session — passed only when ending a session
     var sessionDrop: Double? = nil
+    /// Called when user confirms ending the session (taps Update)
+    var onEndSession: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     
     @State private var score: Double
     @State private var note: String = ""
     
-    init(skill: Hobby, sessionDrop: Double? = nil) {
+    init(skill: Hobby, sessionDrop: Double? = nil, onEndSession: (() -> Void)? = nil) {
         self.skill = skill
         self.sessionDrop = sessionDrop
+        self.onEndSession = onEndSession
         _score = State(initialValue: Double(skill.valueIndex))
     }
     
@@ -94,6 +97,8 @@ struct UpdateEnjoymentSheet: View {
     }
     
     private func save() {
+        // Finalize session end if this is the end-session flow
+        onEndSession?()
         skill.updateEnjoyment(score: Int(score), note: note.trimmingCharacters(in: .whitespaces).isEmpty ? nil : note)
         dismiss()
     }

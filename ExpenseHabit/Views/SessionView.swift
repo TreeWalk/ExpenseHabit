@@ -263,8 +263,23 @@ struct SkillDetailView: View {
         .sheet(isPresented: $showUpdateEnjoyment) {
             UpdateEnjoymentSheet(skill: skill)
         }
-        .sheet(isPresented: $showEndSessionRating) {
-            UpdateEnjoymentSheet(skill: skill, sessionDrop: lastSessionDrop)
+        .sheet(isPresented: $showEndSessionRating, onDismiss: {
+            // If user cancelled (session still active), resume timing
+            if skill.isSessionActive {
+                if skill.isPaused {
+                    skill.resumeSession()
+                }
+                updateTimerState()
+                LiveActivityManager.shared.startActivity(skill: skill)
+            }
+        }) {
+            UpdateEnjoymentSheet(skill: skill, sessionDrop: lastSessionDrop) {
+                // onEndSession: finalize the session
+                skill.endSession()
+                HapticManager.sessionEnd(crossedThreshold: false)
+                LiveActivityManager.shared.endActivity(skill: skill)
+                stopTimer()
+            }
         }
         .fullScreenCover(isPresented: $showImmersiveSession) {
             ImmersiveSessionView(skill: skill)
@@ -394,12 +409,10 @@ struct SkillDetailView: View {
             // Capture drop BEFORE ending — realtimeCPH still valid here
             let rawDrop = skill.cph - realtimeCPH
             lastSessionDrop = (rawDrop.isFinite && rawDrop > 0) ? rawDrop : nil
-            // End session immediately
-            skill.endSession()
-            HapticManager.sessionEnd(crossedThreshold: false)
+            // Pause session and show rating sheet (session finalized on confirm)
+            skill.pauseSession()
             LiveActivityManager.shared.endActivity(skill: skill)
             stopTimer()
-            // Show rating sheet
             showEndSessionRating = true
         } else {
             lastSessionDrop = nil   // Reset for new session

@@ -10,6 +10,7 @@ struct ImmersiveSessionView: View {
     @State private var currentTime = Date()
     @State private var timer: Timer?
     @State private var showEndRating = false
+    @State private var sessionConfirmed = false
     @State private var glowPhase: CGFloat = 0
     @State private var appearAnimation = false
     /// CPH drop captured the moment session ends
@@ -80,11 +81,27 @@ struct ImmersiveSessionView: View {
         .onDisappear {
             stopTimer()
         }
-        .sheet(isPresented: $showEndRating) {
-            UpdateEnjoymentSheet(skill: skill, sessionDrop: lastSessionDrop)
-                .onDisappear {
-                    dismiss()
+        .sheet(isPresented: $showEndRating, onDismiss: {
+            if sessionConfirmed {
+                // User confirmed — session already ended, dismiss immersive view
+                dismiss()
+            } else {
+                // User cancelled — resume session
+                if skill.isSessionActive && skill.isPaused {
+                    skill.resumeSession()
                 }
+                updateTimerState()
+            }
+            sessionConfirmed = false
+        }) {
+            UpdateEnjoymentSheet(skill: skill, sessionDrop: lastSessionDrop) {
+                // onEndSession: finalize the session
+                self.sessionConfirmed = true
+                skill.endSession()
+                HapticManager.sessionEnd(crossedThreshold: false)
+                LiveActivityManager.shared.endActivity(skill: skill)
+                stopTimer()
+            }
         }
     }
     
@@ -323,11 +340,10 @@ struct ImmersiveSessionView: View {
         // Capture the drop BEFORE ending (realtimeCPH is still valid at this moment)
         let rawDrop = skill.cph - realtimeCPH
         lastSessionDrop = (rawDrop.isFinite && rawDrop > 0) ? rawDrop : nil
-        // End session immediately — stops the timer via shouldTick change
-        skill.endSession()
-        HapticManager.sessionEnd(crossedThreshold: false)
-        LiveActivityManager.shared.endActivity(skill: skill)
+        // Pause session — finalized only when user confirms on the rating sheet
+        skill.pauseSession()
         stopTimer()
+        sessionConfirmed = false
         showEndRating = true
     }
     

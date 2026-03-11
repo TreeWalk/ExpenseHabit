@@ -20,6 +20,7 @@ struct OnboardingView: View {
     @State private var hobbyEmoji: String = ""
     @State private var hobbyValue: Double = 5
     @State private var showEmojiPicker = false
+    @FocusState private var hobbyNameFocused: Bool
     
     private let totalPages = 5
     private let budgetPresets = [1000, 3000, 5000, 10000]
@@ -236,99 +237,111 @@ struct OnboardingView: View {
     // MARK: - Hobby Page
     
     private var hobbyPage: some View {
-        VStack(spacing: Design.Spacing.lg) {
-            Spacer().frame(height: 60)
-            
-            Text(String(localized: "添加你的第一个爱好", bundle: AppLocale.bundle))
-                .font(.system(size: 24, weight: .bold, design: .rounded))
-                .foregroundStyle(Design.Colors.textPrimary)
-            
-            Text(String(localized: "选个表情，给你的爱好起个名字", bundle: AppLocale.bundle))
-                .font(Design.Fonts.body(size: 15))
-                .foregroundStyle(Design.Colors.textSecondary)
-            
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: Design.Spacing.lg) {
-                    // Emoji picker button
-                    Button { showEmojiPicker = true } label: {
-                        VStack(spacing: Design.Spacing.sm) {
-                            AnimatedEmojiView(
-                                emoji: hobbyEmoji.isEmpty ? Hobby.defaultEmoji : hobbyEmoji,
-                                size: 48,
-                                isAnimating: false
-                            )
-                            .frame(width: 72, height: 72)
-                            .background(Design.Colors.cardElevated)
-                            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: Design.Radius.md)
-                                    .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                            )
-                            
-                            Text(String(localized: "点击更换表情", bundle: AppLocale.bundle))
-                                .font(Design.Fonts.label(size: 12))
-                                .foregroundStyle(Design.Colors.accent)
-                        }
-                    }
-                    .appleButtonStyle()
-                    .sheet(isPresented: $showEmojiPicker) {
-                        AnimatedEmojiPicker(selectedEmoji: $hobbyEmoji)
-                            .presentationDetents([.large])
-                            .presentationDragIndicator(.visible)
-                    }
-                    
-                    // Hobby name input
-                    VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                        Text(String(localized: "爱好名称", bundle: AppLocale.bundle))
-                            .font(Design.Fonts.label())
-                            .foregroundStyle(Design.Colors.textSecondary)
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: Design.Spacing.lg) {
+                Spacer().frame(height: 60)
+                
+                Text(String(localized: "添加你的第一个爱好", bundle: AppLocale.bundle))
+                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .foregroundStyle(Design.Colors.textPrimary)
+                
+                Text(String(localized: "选个表情，给你的爱好起个名字", bundle: AppLocale.bundle))
+                    .font(Design.Fonts.body(size: 15))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                
+                // Emoji picker button
+                Button { showEmojiPicker = true } label: {
+                    VStack(spacing: Design.Spacing.sm) {
+                        AnimatedEmojiView(
+                            emoji: hobbyEmoji.isEmpty ? Hobby.defaultEmoji : hobbyEmoji,
+                            size: 48,
+                            isAnimating: false
+                        )
+                        .frame(width: 72, height: 72)
+                        .background(Design.Colors.cardElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Design.Radius.md)
+                                .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                        )
                         
-                        TextField(String(localized: "例如：吉他、摄影、滑雪", bundle: AppLocale.bundle), text: $hobbyName)
-                            .textFieldStyle(.plain)
-                            .font(Design.Fonts.body(size: 17))
-                            .padding(Design.Spacing.md)
-                            .background(Design.Colors.cardElevated)
-                            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: Design.Radius.sm)
-                                    .stroke(Design.Colors.cardBorder, lineWidth: 1)
-                            )
-                    }
-                    
-                    // Expectation slider
-                    VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                        Text(String(localized: "初始期待值", bundle: AppLocale.bundle))
-                            .font(Design.Fonts.label())
-                            .foregroundStyle(Design.Colors.textSecondary)
-                        
-                        EnjoymentSliderView(score: $hobbyValue)
+                        Text(String(localized: "点击更换表情", bundle: AppLocale.bundle))
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.accent)
                     }
                 }
-                .padding(.vertical, Design.Spacing.md)
+                .appleButtonStyle()
+                .sheet(isPresented: $showEmojiPicker) {
+                    AnimatedEmojiPicker(selectedEmoji: $hobbyEmoji)
+                        .presentationDetents([.large])
+                        .presentationDragIndicator(.visible)
+                }
+                
+                // Hobby name input
+                VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                    Text(String(localized: "爱好名称", bundle: AppLocale.bundle))
+                        .font(Design.Fonts.label())
+                        .foregroundStyle(Design.Colors.textSecondary)
+                    
+                    TextField(String(localized: "例如：吉他、摄影、滑雪", bundle: AppLocale.bundle), text: $hobbyName)
+                        .textFieldStyle(.plain)
+                        .font(Design.Fonts.body(size: 17))
+                        .padding(Design.Spacing.md)
+                        .background(Design.Colors.cardElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Design.Radius.sm)
+                                .stroke(Design.Colors.cardBorder, lineWidth: 1)
+                        )
+                        .focused($hobbyNameFocused)
+                        .submitLabel(.done)
+                        .onSubmit { hobbyNameFocused = false }
+                }
+                
+                // Expectation slider
+                VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+                    Text(String(localized: "初始期待值", bundle: AppLocale.bundle))
+                        .font(Design.Fonts.label())
+                        .foregroundStyle(Design.Colors.textSecondary)
+                    
+                    EnjoymentSliderView(score: $hobbyValue)
+                }
+                
+                pageDots(current: 3)
+                
+                primaryButton(String(localized: "添加爱好", bundle: AppLocale.bundle)) {
+                    hobbyNameFocused = false
+                    saveHobby()
+                    withAnimation { currentPage = 4 }
+                }
+                .opacity(hobbyName.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
+                .disabled(hobbyName.trimmingCharacters(in: .whitespaces).isEmpty)
+                
+                Button {
+                    hobbyNameFocused = false
+                    withAnimation { currentPage = 4 }
+                } label: {
+                    Text(String(localized: "跳过，稍后添加", bundle: AppLocale.bundle))
+                        .font(Design.Fonts.body(size: 14))
+                        .foregroundStyle(Design.Colors.textTertiary)
+                }
+                .appleButtonStyle()
+                .padding(.bottom, 40)
             }
-            // By replacing Spacer() with the ScrollView, elements can expand properly.
-            // Bottom section remains anchored.
-            
-            pageDots(current: 3)
-            
-            primaryButton(String(localized: "添加爱好", bundle: AppLocale.bundle)) {
-                saveHobby()
-                withAnimation { currentPage = 4 }
-            }
-            .opacity(hobbyName.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
-            .disabled(hobbyName.trimmingCharacters(in: .whitespaces).isEmpty)
-            
-            Button {
-                withAnimation { currentPage = 4 }
-            } label: {
-                Text(String(localized: "跳过，稍后添加", bundle: AppLocale.bundle))
-                    .font(Design.Fonts.body(size: 14))
-                    .foregroundStyle(Design.Colors.textTertiary)
-            }
-            .appleButtonStyle()
-            .padding(.bottom, 40)
+            .padding(.horizontal, Design.Spacing.lg)
         }
-        .padding(.horizontal, Design.Spacing.lg)
+        .scrollDismissesKeyboard(.interactively)
+        .onTapGesture { hobbyNameFocused = false }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button(String(localized: "完成", bundle: AppLocale.bundle)) {
+                    hobbyNameFocused = false
+                }
+                .fontWeight(.semibold)
+                .foregroundStyle(Design.Colors.accent)
+            }
+        }
     }
     
     // MARK: - Complete Page
