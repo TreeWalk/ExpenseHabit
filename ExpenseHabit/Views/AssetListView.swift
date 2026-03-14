@@ -29,10 +29,6 @@ struct SkillListView: View {
     // 增加：空状态图标浮动动画
     @State private var isSparkleFloating = false
     
-    private var budget: BudgetSettings? {
-        budgetList.first
-    }
-    
     private var shouldTick: Bool {
         hobbies.contains(where: \.isSessionActive)
     }
@@ -47,18 +43,22 @@ struct SkillListView: View {
             Design.Colors.background
                 .ignoresSafeArea()
             
+            GeometryReader { proxy in
+                Image("skillicon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: min(proxy.size.width * 0.56, 290))
+                    .opacity(0.055)
+                    .position(x: proxy.size.width * 0.5, y: proxy.size.height * 0.48)
+                    .allowsHitTesting(false)
+            }
+            .ignoresSafeArea()
+            
             if hobbies.isEmpty {
                 emptyState
             } else {
                 ScrollView {
                     VStack(spacing: Design.Spacing.md) {
-                        // 预算精美卡片
-                        if let budget = budget {
-                            budgetCard(budget)
-                                .padding(.horizontal, Design.Spacing.md)
-                                .padding(.top, Design.Spacing.xs)
-                        }
-                        
                         // 增加：气泡提示词 (Tooltip/Prompt)
                         if !hasSeenTip {
                             tipBanner
@@ -142,83 +142,6 @@ struct SkillListView: View {
             updateTimerState()
         }
         .onDisappear { stopTimer() }
-    }
-    
-    // MARK: - Budget Card (Redesigned)
-    
-    private func budgetCard(_ budget: BudgetSettings) -> some View {
-        VStack(spacing: Design.Spacing.md) {
-            // 顶行：状态灯 + 状态文字 + 余额
-            HStack(spacing: Design.Spacing.sm) {
-                TrafficLightView(status: budget.trafficLight, size: 8)
-                
-                Text(budget.statusMessage)
-                    .font(Design.Fonts.label(size: 13))
-                    .foregroundStyle(budgetStatusColor(for: budget.trafficLight))
-                
-                Spacer()
-                
-                Text("¥\(String(format: "%.0f", budget.remaining))")
-                    .font(Design.Fonts.delta(size: 16))
-                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
-                    .monospacedDigit()
-            }
-            
-            // 渐变进度条
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(Design.Colors.dotInactive.opacity(0.5))
-                        .frame(height: 6)
-                    
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: budgetGradientColors(for: budget.trafficLight),
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .frame(
-                            width: min(geo.size.width * budget.usageRatio, geo.size.width),
-                            height: 6
-                        )
-                        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: budget.usageRatio)
-                }
-            }
-            .frame(height: 6)
-            
-            // 底部统计
-            HStack {
-                Text("已花费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textTertiary)
-                Spacer()
-                Text("额度 ¥\(String(format: "%.0f", budget.monthlyBudget))")
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textTertiary)
-            }
-        }
-        .bentoCard()
-    }
-    
-    private func budgetStatusColor(for light: TrafficLight) -> Color {
-        switch light {
-        case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 180/255, green: 155/255, blue: 60/255)
-        case .red: return Design.Colors.accent
-        }
-    }
-    
-    private func budgetGradientColors(for light: TrafficLight) -> [Color] {
-        switch light {
-        case .green:
-            return [Design.Colors.positive.opacity(0.7), Design.Colors.positive]
-        case .yellow:
-            return [Design.Colors.positive.opacity(0.6), Color(red: 220/255, green: 180/255, blue: 60/255)]
-        case .red:
-            return [Color(red: 220/255, green: 180/255, blue: 60/255), Design.Colors.accent]
-        }
     }
     
     // MARK: - Prompts & Tooltips

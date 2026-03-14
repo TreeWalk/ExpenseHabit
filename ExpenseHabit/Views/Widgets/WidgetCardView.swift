@@ -13,7 +13,7 @@ struct WidgetCardView: View {
             // Widget content with watermark
             ZStack(alignment: .bottomTrailing) {
                 // Skill node watermark
-                Image("SkillNode")
+                Image("skillicon")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 80, height: 80)

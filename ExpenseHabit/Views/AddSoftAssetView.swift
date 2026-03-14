@@ -27,7 +27,7 @@ struct AddSoftAssetView: View {
                     .ignoresSafeArea()
                 
                 // Premium background watermark
-                Image("SkillNode")
+                Image("skillicon")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 300, height: 300)
