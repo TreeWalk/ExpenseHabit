@@ -167,24 +167,30 @@ final class Hobby {
     
     func startSession() {
         guard !isSessionActive else { return }
+        let now = Date()
         isSessionActive = true
         isPaused = false
         pausedElapsed = 0
-        sessionStartDate = Date()
+        sessionStartDate = now
+        SessionRecoveryManager.saveCheckpoint(for: self, at: now)
     }
     
     func pauseSession() {
         guard isSessionActive, !isPaused, let start = sessionStartDate else { return }
+        let now = Date()
         // Accumulate the running segment into pausedElapsed
-        pausedElapsed += Date().timeIntervalSince(start)
+        pausedElapsed += now.timeIntervalSince(start)
         isPaused = true
         sessionStartDate = nil  // Clear; will be set again on resume
+        SessionRecoveryManager.saveCheckpoint(for: self, at: now)
     }
     
     func resumeSession() {
         guard isSessionActive, isPaused else { return }
+        let now = Date()
         isPaused = false
-        sessionStartDate = Date()  // New running segment starts now
+        sessionStartDate = now  // New running segment starts now
+        SessionRecoveryManager.saveCheckpoint(for: self, at: now)
     }
     
     func endSession(title: String? = nil) {
@@ -199,6 +205,40 @@ final class Hobby {
         isPaused = false
         pausedElapsed = 0
         sessionStartDate = nil
+        SessionRecoveryManager.clearCheckpoint(for: self)
+    }
+    
+    /// Ends an in-flight session during cold start recovery and saves it as an auto-closed record.
+    /// Uses the last persisted checkpoint to avoid counting time after an unexpected termination.
+    @discardableResult
+    func endSessionDueToUnexpectedExit() -> Bool {
+        guard isSessionActive else { return false }
+        
+        let checkpoint = SessionRecoveryManager.checkpointDate(for: self) ?? sessionStartDate ?? Date()
+        let safePaused = pausedElapsed.isFinite ? max(0, pausedElapsed) : 0
+        
+        let runningSegment: TimeInterval
+        if isPaused {
+            runningSegment = 0
+        } else if let start = sessionStartDate {
+            let raw = checkpoint.timeIntervalSince(start)
+            runningSegment = raw.isFinite ? max(0, raw) : 0
+        } else {
+            runningSegment = 0
+        }
+        
+        let duration = max(0, safePaused + runningSegment)
+        let sessionTitle = String(localized: "异常退出自动结束", bundle: AppLocale.bundle)
+        let newSoftAsset = SoftAsset(title: sessionTitle, duration: duration, date: checkpoint)
+        newSoftAsset.skill = self
+        softAssets.append(newSoftAsset)
+        
+        isSessionActive = false
+        isPaused = false
+        pausedElapsed = 0
+        sessionStartDate = nil
+        SessionRecoveryManager.clearCheckpoint(for: self)
+        return true
     }
     
     /// Dynamic Enjoyment Update
