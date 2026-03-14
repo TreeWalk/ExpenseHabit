@@ -20,6 +20,9 @@ struct SkillDetailView: View {
     /// CPH drop captured at the moment the session ends (shown after session completes)
     @State private var lastSessionDrop: Double? = nil
     
+    // 页面入场连贯动画控制状态
+    @State private var appearStagger = false
+    
     private var isOverlayPresented: Bool {
         showEditInfo || showAddHardAsset || showAddSoftAsset || showUpdateEnjoyment || showEndSessionRating
     }
@@ -30,6 +33,10 @@ struct SkillDetailView: View {
     
     private var realtimeCPH: Double {
         skill.realtimeCPH(at: currentTime)
+    }
+    
+    private var themeColor: Color {
+        Design.Colors.morandiColor(for: skill.title)
     }
     
     private var elapsedString: String {
@@ -61,24 +68,25 @@ struct SkillDetailView: View {
                     
                     Spacer().frame(height: Design.Spacing.xl)
                     
-                    // 主 Emoji (伴随呼吸脉冲) — Noto Animated Emoji
-                    // 点击可以更换图标
-                    Button {
-                        HapticManager.buttonTapped()
-                        showEditInfo = true
-                    } label: {
-                        AnimatedEmojiView(emoji: skill.displayEmoji, size: 72,
-                                          isAnimating: skill.isSessionActive && !skill.isPaused && !isOverlayPresented)
-                            .activeEmojiBreathe(skill.isSessionActive)
-                    }
-                    .buttonStyle(.plain)
+                    // 重新设计的主流体图标容器 (高级 3D 与 光晕悬浮)
+                    FluidIconContainer(
+                        emoji: skill.displayEmoji,
+                        isActive: skill.isSessionActive,
+                        isPaused: skill.isPaused,
+                        themeColor: themeColor,
+                        size: 110, // 放大图标，增强英雄视觉感
+                        onTap: { showEditInfo = true }
+                    )
                     .padding(.bottom, Design.Spacing.md)
+                    // (可选) 搭配 iOS 18 Zoom 过渡更连贯：.navigationTransitionIfAvailableIf18(id: skill.id)
                     
                     // CPH 标签
                     Text("COST PER HOUR")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
                         .tracking(3)
+                        .opacity(appearStagger ? 1 : 0)
+                        .offset(y: appearStagger ? 0 : 25)
                     
                     Spacer().frame(height: Design.Spacing.sm)
                     
@@ -88,6 +96,8 @@ struct SkillDetailView: View {
                         font: Design.Fonts.zenNumber(size: 52),
                         color: Design.Colors.textPrimary
                     )
+                    .opacity(appearStagger ? 1 : 0)
+                    .offset(y: appearStagger ? 0 : 25)
                     
                     Group {
                         if skill.totalHours < Hobby.cphDataCollectionHours {
@@ -137,6 +147,8 @@ struct SkillDetailView: View {
                             .foregroundStyle(Design.Colors.textSecondary)
                             .monospacedDigit()
                     }
+                    .opacity(appearStagger ? 1 : 0)
+                    .offset(y: appearStagger ? 0 : 25)
                     
                     // 重新进入沉浸式模式按钮（仅在计时中显示）
                     if skill.isSessionActive {
@@ -222,6 +234,8 @@ struct SkillDetailView: View {
                     
                     // ===== 资产板块 =====
                     assetSection
+                        .opacity(appearStagger ? 1 : 0)
+                        .offset(y: appearStagger ? 0 : 35)
                 }
             }
         }
@@ -286,6 +300,9 @@ struct SkillDetailView: View {
         }
         .onAppear {
             updateTimerState()
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.75, blendDuration: 0).delay(0.05)) {
+                appearStagger = true
+            }
         }
         .onChange(of: shouldTick) { _, _ in
             updateTimerState()
@@ -559,14 +576,21 @@ struct HardAssetListView: View {
     }
     
     private func deleteAssets(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                let asset = sortedAssets[index]
-                if let idx = skill.hardAssets.firstIndex(where: { $0.id == asset.id }) {
-                    let removedAsset = skill.hardAssets.remove(at: idx)
-                    modelContext.delete(removedAsset)
-                }
-            }
+        let snapshot = sortedAssets
+        let targets = offsets.compactMap { index in
+            snapshot.indices.contains(index) ? snapshot[index] : nil
+        }
+        guard !targets.isEmpty else { return }
+        
+        let targetIDs = Set(targets.map(\.id))
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
+            skill.hardAssets.removeAll { targetIDs.contains($0.id) }
+        }
+        for asset in targets {
+            modelContext.delete(asset)
+        }
+        Task { @MainActor in
+            try? modelContext.save()
         }
     }
 }
@@ -681,14 +705,21 @@ struct SoftAssetListView: View {
     }
     
     private func deleteAssets(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                let asset = sortedAssets[index]
-                if let idx = skill.softAssets.firstIndex(where: { $0.id == asset.id }) {
-                    let removedAsset = skill.softAssets.remove(at: idx)
-                    modelContext.delete(removedAsset)
-                }
-            }
+        let snapshot = sortedAssets
+        let targets = offsets.compactMap { index in
+            snapshot.indices.contains(index) ? snapshot[index] : nil
+        }
+        guard !targets.isEmpty else { return }
+        
+        let targetIDs = Set(targets.map(\.id))
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
+            skill.softAssets.removeAll { targetIDs.contains($0.id) }
+        }
+        for asset in targets {
+            modelContext.delete(asset)
+        }
+        Task { @MainActor in
+            try? modelContext.save()
         }
     }
 }

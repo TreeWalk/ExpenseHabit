@@ -56,6 +56,14 @@ struct ExpenseHabitApp: App {
             .onAppear {
                 // Clean up any stale Live Activities from previous app sessions
                 LiveActivityManager.shared.cleanupStaleActivities()
+                
+                // ── 冷启动预热 ──
+                // 1) 后台预解析所有 Lottie JSON，消除首次进入详情页的卡顿
+                #if canImport(Lottie)
+                LottieAnimationCache.preheatAll()
+                #endif
+                // 2) 仅预热触感引擎，避免任何可见 UI 副作用（如键盘闪现）
+                HapticManager.warmUp()
             }
         }
         .modelContainer(sharedModelContainer)

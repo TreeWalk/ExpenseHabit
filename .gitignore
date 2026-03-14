@@ -6,6 +6,7 @@ xcuserdata/
 ## Build results
 build/
 DerivedData/
+build_output.txt
 
 ## Testing
 *.hmap

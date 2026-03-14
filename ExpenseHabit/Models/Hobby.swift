@@ -1,6 +1,12 @@
 import Foundation
 import SwiftData
 
+struct HobbyCardMetrics {
+    let cph: Double
+    let totalHours: Double
+    let hardAssetCount: Int
+}
+
 @Model
 final class Hobby {
     var title: String
@@ -77,12 +83,42 @@ final class Hobby {
     }
     
     private func effectiveCPH(forHours hours: Double) -> Double {
+        effectiveCPH(totalCost: totalCost, forHours: hours)
+    }
+    
+    private func effectiveCPH(totalCost: Double, forHours hours: Double) -> Double {
         guard totalCost.isFinite, totalCost > 0 else { return 0 }
         guard hours.isFinite else { return 0 }
         let safeHours = max(0, hours)
         let effectiveHours = max(Self.cphDataCollectionHours, safeHours)
         let value = totalCost / effectiveHours
         return value.isFinite ? value : 0
+    }
+    
+    /// Lightweight aggregate for list cards to avoid redundant per-frame recomputation.
+    func cardMetrics(at now: Date = Date()) -> HobbyCardMetrics {
+        let safeTotalCost = hardAssets.reduce(0) { $0 + $1.cost }
+        let baseSeconds = softAssets.reduce(0) { total, asset in
+            let duration = asset.duration
+            guard duration.isFinite, duration > 0 else { return total }
+            return total + duration
+        }
+        let safeBaseSeconds = baseSeconds.isFinite ? max(0, baseSeconds) : 0
+        
+        var realtimeSeconds = safeBaseSeconds
+        if isSessionActive {
+            let elapsed = sessionElapsed(at: now)
+            if elapsed.isFinite, elapsed > 0 {
+                realtimeSeconds += elapsed
+            }
+        }
+        
+        let realtimeHours = realtimeSeconds / 3600.0
+        return HobbyCardMetrics(
+            cph: effectiveCPH(totalCost: safeTotalCost, forHours: realtimeHours),
+            totalHours: safeBaseSeconds / 3600.0,
+            hardAssetCount: hardAssets.count
+        )
     }
     
     /// Cost Per Hour — the core metric

@@ -117,8 +117,10 @@ struct SkillListView: View {
         )) {
             Button("删除", role: .destructive) {
                 if let skill = skillToDelete {
-                    withAnimation {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                         modelContext.delete(skill)
+                    }
+                    Task { @MainActor in
                         try? modelContext.save()
                     }
                 }
@@ -342,10 +344,6 @@ struct SkillCard: View {
     
     @Environment(\.suppressBackgroundAnimations) private var suppressAnimations
     
-    private var cph: Double {
-        skill.realtimeCPH(at: currentTime)
-    }
-    
     /// Theme color derived from skill title
     private var themeColor: Color {
         Design.Colors.morandiColor(for: skill.title)
@@ -357,6 +355,8 @@ struct SkillCard: View {
     }
     
     var body: some View {
+        let metrics = skill.cardMetrics(at: currentTime)
+        
         VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
             // 标题行：emoji + 名称 + 在线指示
             HStack(spacing: 6) {
@@ -388,12 +388,10 @@ struct SkillCard: View {
                     .font(Design.Fonts.label(size: 14))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .padding(.top, 6)
-                Text(cph.isInfinite ? "—" : String(format: "%.1f", cph))
+                Text(metrics.cph.isInfinite ? "—" : String(format: "%.1f", metrics.cph))
                     .font(Design.Fonts.delta(size: 28))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
-                    .contentTransition(.numericText(value: cph)) // 增加：数字滚动动画
-                    .animation(.spring(response: 0.3, dampingFraction: 0.6), value: cph)
                 Text("/h")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -423,7 +421,7 @@ struct SkillCard: View {
                         Image(systemName: "cube.fill")
                             .font(.system(size: 9))
                             .foregroundStyle(Design.Colors.textTertiary)
-                        Text("\(skill.hardAssets.count)")
+                        Text("\(metrics.hardAssetCount)")
                             .font(Design.Fonts.label(size: 11))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }
@@ -431,7 +429,7 @@ struct SkillCard: View {
                         Image(systemName: "clock.fill")
                             .font(.system(size: 9))
                             .foregroundStyle(Design.Colors.textTertiary)
-                        Text("\(String(format: "%.1f", skill.totalHours))h")
+                        Text("\(String(format: "%.1f", metrics.totalHours))h")
                             .font(Design.Fonts.label(size: 11))
                             .foregroundStyle(Design.Colors.textTertiary)
                     }

@@ -34,9 +34,6 @@ struct SettingsView: View {
             
             ScrollView {
                 VStack(spacing: Design.Spacing.lg) {
-                    // Premium Banner
-                    premiumBannerCard
-                    
                     // Budget Status Card
                     budgetStatusCard
                     
@@ -86,40 +83,6 @@ struct SettingsView: View {
         .onAppear {
             budgetText = String(format: "%.0f", budget.monthlyBudget)
         }
-    }
-    
-    // MARK: - Premium Banner Card
-    
-    private var premiumBannerCard: some View {
-        HStack(spacing: Design.Spacing.md) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("SkillCost Pro")
-                    .font(Design.Fonts.cardTitle(size: 20))
-                    .foregroundStyle(.white)
-                Text("Unlock all features & analytics.")
-                    .font(Design.Fonts.label(size: 13))
-                    .foregroundStyle(.white.opacity(0.8))
-            }
-            Spacer()
-            Image("Logo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 44, height: 44)
-                .background(Circle().fill(Color.white.opacity(0.15)))
-                .clipShape(Circle())
-        }
-        .padding(Design.Spacing.lg)
-        .background(
-            RoundedRectangle(cornerRadius: Design.Radius.lg)
-                .fill(
-                    LinearGradient(
-                        colors: [Color(red: 44/255, green: 44/255, blue: 46/255), Color(red: 28/255, green: 28/255, blue: 30/255)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-        )
-        .shadow(color: Color.black.opacity(0.15), radius: 10, x: 0, y: 5)
     }
     
     // MARK: - Budget Status Card
