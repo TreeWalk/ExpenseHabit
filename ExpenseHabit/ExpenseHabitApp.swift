@@ -110,14 +110,14 @@ struct MainTabView: View {
                 SkillListView()
             }
             .tabItem {
-                Label("技能", systemImage: "heart.fill")
+                Label("技能", systemImage: "brain.fill")
             }
             
             NavigationStack {
                 PortfolioView()
             }
             .tabItem {
-                Label("组合", systemImage: "square.grid.2x2.fill")
+                Label("统计", systemImage: "chart.bar.fill")
             }
             
             NavigationStack {
