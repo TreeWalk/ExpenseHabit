@@ -362,24 +362,10 @@ extension ColorTheme {
 final class ThemeManager {
     static let shared = ThemeManager()
     
-    /// The selected theme key, persisted via UserDefaults
-    var selectedThemeId: String {
-        didSet {
-            UserDefaults.standard.set(selectedThemeId, forKey: "selectedTheme")
-        }
-    }
-    
-    /// The currently active theme
+    /// 当前版本固定主题：暖奶油
     var current: ColorTheme {
-        ColorTheme.allThemes.first(where: { $0.id == selectedThemeId }) ?? .warmCream
+        .warmCream
     }
     
-    private init() {
-        self.selectedThemeId = UserDefaults.standard.string(forKey: "selectedTheme") ?? "warmCream"
-    }
-    
-    /// Switch to a new theme
-    func setTheme(_ theme: ColorTheme) {
-        selectedThemeId = theme.id
-    }
+    private init() {}
 }

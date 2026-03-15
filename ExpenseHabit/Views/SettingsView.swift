@@ -40,7 +40,7 @@ struct SettingsView: View {
                     // Budget Configuration
                     budgetConfigCard
                     
-                    // Theme Switcher
+                    // Theme (Fixed)
                     themeCard
                     
                     // Monthly Stats
@@ -179,72 +179,29 @@ struct SettingsView: View {
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
             
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Design.Spacing.sm) {
-                    ForEach(ColorTheme.allThemes) { theme in
-                        themeButton(theme: theme)
-                    }
+            HStack(spacing: Design.Spacing.sm) {
+                Image(systemName: "sun.max.fill")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Design.Colors.accent)
+                    .frame(width: 28, height: 28)
+                    .background(
+                        Circle()
+                            .fill(Design.Colors.accent.opacity(0.12))
+                    )
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("暖奶油")
+                        .font(Design.Fonts.cardTitle(size: 14))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                    Text("当前版本固定主题，不支持切换")
+                        .font(Design.Fonts.label(size: 11))
+                        .foregroundStyle(Design.Colors.textTertiary)
                 }
-                .padding(.horizontal, 2)
-                .padding(.vertical, 2)
+                
+                Spacer()
             }
         }
         .bentoCard()
-    }
-    
-    private func themeButton(theme: ColorTheme) -> some View {
-        let isSelected = ThemeManager.shared.selectedThemeId == theme.id
-        
-        return Button(action: {
-            HapticManager.selectionChanged()
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                ThemeManager.shared.setTheme(theme)
-            }
-        }) {
-            VStack(spacing: 8) {
-                // Color preview circle
-                ZStack {
-                    // Background color circle
-                    Circle()
-                        .fill(theme.background)
-                        .frame(width: 44, height: 44)
-                        .overlay(
-                            Circle()
-                                .stroke(theme.cardBorder, lineWidth: 1)
-                        )
-                    
-                    // Accent dot
-                    Circle()
-                        .fill(theme.accent)
-                        .frame(width: 16, height: 16)
-                    
-                    // Selection checkmark
-                    if isSelected {
-                        Circle()
-                            .stroke(theme.accent, lineWidth: 2.5)
-                            .frame(width: 52, height: 52)
-                    }
-                }
-                .frame(width: 56, height: 56)
-                
-                // Theme name
-                Text(theme.name)
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(isSelected ? Design.Colors.textPrimary : Design.Colors.textTertiary)
-                    .lineLimit(1)
-            }
-            .frame(width: 68)
-            .padding(.vertical, Design.Spacing.sm)
-            .background(
-                RoundedRectangle(cornerRadius: Design.Radius.sm)
-                    .fill(isSelected ? Design.Colors.accent.opacity(0.08) : .clear)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: Design.Radius.sm)
-                    .stroke(isSelected ? Design.Colors.accent.opacity(0.3) : .clear, lineWidth: 1)
-            )
-        }
-        .appleButtonStyle()
     }
     
     // MARK: - Live Activity Card
