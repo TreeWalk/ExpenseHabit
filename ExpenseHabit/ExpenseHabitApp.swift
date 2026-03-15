@@ -124,7 +124,7 @@ struct MainTabView: View {
                 SettingsView()
             }
             .tabItem {
-                Label("设置", systemImage: "gearshape.fill")
+                Label("个人", systemImage: "sharedwithyou")
             }
         }
         .tint(Design.Colors.accent)

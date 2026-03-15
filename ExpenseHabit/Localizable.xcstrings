@@ -193,6 +193,12 @@
         }
       }
     },
+    "Cost" : {
+
+    },
+    "Cost ¥%@" : {
+
+    },
     "COST PER HOUR" : {
 
     },
@@ -235,7 +241,16 @@
     "Minutes" : {
 
     },
+    "Monthly Budget: ¥%@" : {
+
+    },
     "Noto Emoji Animation by Google" : {
+
+    },
+    "Remaining" : {
+
+    },
+    "Remaining ¥%@" : {
 
     },
     "SkillCost" : {
@@ -259,7 +274,10 @@
         }
       }
     },
-    "v1.0" : {
+    "This Month" : {
+
+    },
+    "Usage" : {
 
     },
     "一切就绪！" : {
@@ -284,15 +302,8 @@
         }
       }
     },
-    "不使用预设先验（例如 80×5h）。冷启动阶段仅做分母保护：时长不足 %lldh 时，按 %lldh 计算。" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "不使用预设先验（例如 80×5h）。冷启动阶段仅做分母保护：时长不足 %1$lldh 时，按 %2$lldh 计算。"
-          }
-        }
-      }
+    "个人" : {
+
     },
     "中" : {
       "localizations" : {
@@ -428,7 +439,7 @@
     "关闭" : {
 
     },
-    "关闭后，将不再显示在灵动岛和锁屏实时活动" : {
+    "关闭后，不再显示灵动岛和锁屏实时活动。" : {
 
     },
     "最近 7 天" : {
@@ -446,6 +457,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "冷启动平滑中 · 时长不足 %1$lldh 按 %2$lldh 计"
+          }
+        }
+      }
+    },
+    "冷启动阶段仅做分母保护：时长不足 %lldh 时，按 %lldh 计算。" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "冷启动阶段仅做分母保护：时长不足 %1$lldh 时，按 %2$lldh 计算。"
           }
         }
       }
@@ -744,6 +765,7 @@
 
     },
     "已花费" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -859,7 +881,7 @@
         }
       }
     },
-    "当前版本固定主题，不支持切换" : {
+    "当前版本固定主题，不支持切换。" : {
 
     },
     "当前等级" : {
@@ -971,6 +993,9 @@
       }
     },
     "手动记录" : {
+
+    },
+    "打开设置页面" : {
 
     },
     "技能" : {
@@ -1195,6 +1220,7 @@
       }
     },
     "月度额度: ¥%@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1251,6 +1277,7 @@
 
     },
     "本月统计" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1883,6 +1910,7 @@
 
     },
     "费用额度" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1903,10 +1931,14 @@
         }
       }
     },
+    "超出额度后会显示红色警告，并在录入时提醒。" : {
+
+    },
     "超出额度后将显示红色警告，帮你理性消费" : {
 
     },
     "超出额度后将显示红色警告，并在录入时提醒" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

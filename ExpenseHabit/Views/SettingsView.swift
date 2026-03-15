@@ -1,184 +1,442 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
-/// Settings view for configuring monthly budget threshold
 struct SettingsView: View {
+    @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
+    @Query private var budgetList: [BudgetSettings]
+    @AppStorage("appLanguage") private var appLanguage: String = ""
+    @AppStorage(AppSettings.liveActivityEnabledKey) private var liveActivityEnabled: Bool = true
+
+    @State private var showsSettingsPage = false
+
+    private let summaryColumns = [
+        GridItem(.flexible(), spacing: Design.Spacing.sm),
+        GridItem(.flexible(), spacing: Design.Spacing.sm)
+    ]
+
+    private var budget: BudgetSettings? {
+        budgetList.first
+    }
+
+    private var monthlyBudgetValue: Double {
+        budget?.monthlyBudget ?? 5000
+    }
+
+    private var currentMonthSpentValue: Double {
+        budget?.currentMonthSpent ?? 0
+    }
+
+    private var remainingBudgetValue: Double {
+        budget?.remaining ?? monthlyBudgetValue
+    }
+
+    private var usageRatioValue: Double {
+        budget?.usageRatio ?? 0
+    }
+
+    private var budgetTrafficLight: TrafficLight {
+        budget?.trafficLight ?? .green
+    }
+
+    private var activeHobbyCount: Int {
+        hobbies.filter(\.isSessionActive).count
+    }
+
+    private var orbitingHobbies: [Hobby] {
+        hobbies.sorted {
+            if $0.isSessionActive != $1.isSessionActive {
+                return $0.isSessionActive && !$1.isSessionActive
+            }
+            return $0.createdAt > $1.createdAt
+        }
+    }
+
+    private var currentLanguageLabel: String {
+        switch appLanguage {
+        case "zh-Hans":
+            "中文"
+        case "en":
+            "English"
+        default:
+            String(localized: "跟随系统", bundle: AppLocale.bundle)
+        }
+    }
+
+    private var appVersionLabel: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+        return "v\(version)"
+    }
+
+    private var budgetStatusText: String {
+        budget?.statusMessage ?? String(localized: "Buy it if you love it", bundle: AppLocale.bundle)
+    }
+
+    private var trafficLightColor: Color {
+        switch budgetTrafficLight {
+        case .green:
+            return Design.Colors.positive
+        case .yellow:
+            return Color(red: 230 / 255, green: 180 / 255, blue: 60 / 255)
+        case .red:
+            return Design.Colors.accent
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            backgroundLayer
+                .ignoresSafeArea()
+
+            ScrollView {
+                VStack(spacing: Design.Spacing.sm) {
+                    profileHeroCard
+                    summaryGrid
+                    budgetStatusCard
+                    monthlyStatsCard
+                }
+                .padding(.horizontal, Design.Spacing.md)
+                .padding(.top, Design.Spacing.sm)
+                .padding(.bottom, Design.Spacing.xxl)
+            }
+            .scrollIndicators(.hidden)
+        }
+        .navigationTitle("个人")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    HapticManager.buttonTapped()
+                    showsSettingsPage = true
+                } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Design.Colors.textPrimary)
+                        .frame(width: 34, height: 34)
+                        .background(.ultraThinMaterial)
+                        .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .stroke(Design.Colors.cardBorder.opacity(0.4), lineWidth: 0.6)
+                        )
+                }
+                .accessibilityLabel("打开设置页面")
+                .appleButtonStyle()
+            }
+        }
+        .navigationDestination(isPresented: $showsSettingsPage) {
+            ProfileSettingsDetailView()
+        }
+    }
+
+    private var backgroundLayer: some View {
+        ZStack {
+            Design.Colors.background
+
+            Circle()
+                .fill(Design.Colors.accent.opacity(0.08))
+                .frame(width: 260, height: 260)
+                .blur(radius: 70)
+                .offset(x: -110, y: -250)
+
+            Circle()
+                .fill(Design.Colors.positive.opacity(0.05))
+                .frame(width: 220, height: 220)
+                .blur(radius: 80)
+                .offset(x: 120, y: 320)
+        }
+    }
+
+    private var profileHeroCard: some View {
+        VStack(spacing: 0) {
+            ProfileOrbitView(hobbies: orbitingHobbies)
+                .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, Design.Spacing.xs)
+        .padding(.bottom, 4)
+    }
+
+    private var summaryGrid: some View {
+        LazyVGrid(columns: summaryColumns, spacing: 10) {
+            summaryCard(
+                title: "爱好数量",
+                value: "\(hobbies.count)",
+                subtitle: hobbies.isEmpty ? "还没有添加" : "已加入轨道"
+            )
+
+            summaryCard(
+                title: "进行中",
+                value: "\(activeHobbyCount)",
+                subtitle: activeHobbyCount == 0 ? "当前没有计时" : "正在专注中"
+            )
+
+            summaryCard(
+                title: "语言",
+                value: currentLanguageLabel,
+                subtitle: "应用显示语言"
+            )
+
+            summaryCard(
+                title: "灵动岛",
+                value: liveActivityEnabled ? "开启" : "关闭",
+                subtitle: "实时活动状态"
+            )
+        }
+    }
+
+    private var budgetStatusCard: some View {
+        VStack(spacing: Design.Spacing.md) {
+            HStack(spacing: Design.Spacing.md) {
+                TrafficLightView(status: budgetTrafficLight, size: 16)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(budgetStatusText)
+                        .font(Design.Fonts.cardTitle(size: 15))
+                        .foregroundStyle(trafficLightColor)
+
+                    Text("Monthly Budget: ¥\(displayNumber(monthlyBudgetValue))")
+                        .font(Design.Fonts.label(size: 12))
+                        .foregroundStyle(Design.Colors.textSecondary)
+                }
+
+                Spacer()
+            }
+
+            progressBar(usageRatioValue)
+
+            HStack {
+                Text("Cost ¥\(displayNumber(currentMonthSpentValue))")
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                Spacer()
+                Text("Remaining ¥\(displayNumber(remainingBudgetValue))")
+                    .font(Design.Fonts.label(size: 12))
+                    .foregroundStyle(budgetTrafficLight == .green ? Design.Colors.positive : Design.Colors.accent)
+            }
+        }
+        .bentoCard()
+    }
+
+    private var monthlyStatsCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+            Text("This Month")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+
+            HStack(spacing: Design.Spacing.md) {
+                statItem(
+                    label: "Usage",
+                    value: "\(Int(min(usageRatioValue * 100, 999)))%",
+                    color: trafficLightColor
+                )
+
+                Divider()
+                    .frame(height: 40)
+
+                statItem(
+                    label: "Cost",
+                    value: "¥\(displayNumber(currentMonthSpentValue))",
+                    color: Design.Colors.textPrimary
+                )
+
+                Divider()
+                    .frame(height: 40)
+
+                statItem(
+                    label: "Remaining",
+                    value: "¥\(displayNumber(remainingBudgetValue))",
+                    color: budgetTrafficLight == .green ? Design.Colors.positive : Design.Colors.accent
+                )
+            }
+        }
+        .bentoCard()
+    }
+
+    private func summaryCard(title: String, value: String, subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(Design.Fonts.label(size: 10))
+                .foregroundStyle(Design.Colors.textSecondary)
+
+            Text(value)
+                .font(Design.Fonts.cardTitle(size: 15))
+                .foregroundStyle(Design.Colors.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+
+            Text(subtitle)
+                .font(Design.Fonts.label(size: 9))
+                .foregroundStyle(Design.Colors.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(minHeight: 78, alignment: .topLeading)
+        .padding(12)
+        .background(Design.Colors.cardElevated)
+        .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: Design.Radius.md)
+                .stroke(Design.Colors.cardBorder.opacity(0.5), lineWidth: 0.5)
+        )
+        .shadow(color: .black.opacity(0.06), radius: 12, x: 0, y: 4)
+    }
+
+    private func statItem(label: LocalizedStringKey, value: String, color: Color) -> some View {
+        VStack(spacing: 4) {
+            Text(value)
+                .font(Design.Fonts.delta(size: 16))
+                .foregroundStyle(color)
+                .monospacedDigit()
+            Text(label)
+                .font(Design.Fonts.label(size: 11))
+                .foregroundStyle(Design.Colors.textTertiary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func progressBar(_ progress: Double) -> some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Design.Colors.dotInactive)
+                    .frame(height: 6)
+
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(trafficLightColor)
+                    .frame(
+                        width: min(geometry.size.width * progress, geometry.size.width),
+                        height: 6
+                    )
+                    .animation(.spring(response: 0.5, dampingFraction: 0.74), value: progress)
+            }
+        }
+        .frame(height: 6)
+    }
+
+    private func displayNumber(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0)))
+    }
+}
+
+struct ProfileSettingsDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var budgetList: [BudgetSettings]
     @AppStorage("appLanguage") private var appLanguage: String = ""
     @AppStorage(AppSettings.liveActivityEnabledKey) private var liveActivityEnabled: Bool = true
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
-    
-    private var budget: BudgetSettings {
-        if let existing = budgetList.first {
-            return existing
-        }
-        let newBudget = BudgetSettings()
-        modelContext.insert(newBudget)
-        return newBudget
-    }
-    
+
     @State private var budgetText: String = ""
-    @State private var isEditing = false
-    
-    @FocusState private var isFocused: Bool
-    
+
+    @FocusState private var isBudgetFieldFocused: Bool
+
+    private var budget: BudgetSettings? {
+        budgetList.first
+    }
+
+    private var monthlyBudgetValue: Double {
+        budget?.monthlyBudget ?? 5000
+    }
+
+    private var appVersionLabel: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+        return "v\(version)"
+    }
+
     var body: some View {
         ZStack {
             Design.Colors.background
                 .ignoresSafeArea()
                 .contentShape(Rectangle())
                 .onTapGesture {
-                    isFocused = false
+                    isBudgetFieldFocused = false
                 }
-            
-            ScrollView {
-                VStack(spacing: Design.Spacing.lg) {
-                    // Budget Status Card
-                    budgetStatusCard
-                    
-                    // Budget Configuration
-                    budgetConfigCard
-                    
-                    // Theme (Fixed)
-                    themeCard
-                    
-                    // Monthly Stats
-                    monthlyStatsCard
-                    
-                    // Language
-                    languageCard
 
-                    // Dynamic Island / Live Activity
+            ScrollView {
+                VStack(spacing: Design.Spacing.md) {
+                    budgetConfigCard
+                    themeCard
+                    languageCard
                     liveActivityCard
-                    
-                    // About
                     aboutCard
                 }
                 .padding(Design.Spacing.md)
+                .padding(.bottom, Design.Spacing.xxl)
             }
+            .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
         }
+        .navigationTitle("设置")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if isFocused {
+            if isBudgetFieldFocused {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("完成") {
                         HapticManager.buttonTapped()
-                        isFocused = false
+                        isBudgetFieldFocused = false
                     }
                     .fontWeight(.semibold)
                 }
             }
-            
+
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("完成") {
                     HapticManager.buttonTapped()
-                    isFocused = false
+                    isBudgetFieldFocused = false
                 }
                 .fontWeight(.semibold)
                 .foregroundStyle(Design.Colors.accent)
             }
         }
         .onAppear {
-            budgetText = String(format: "%.0f", budget.monthlyBudget)
+            ensureBudgetExists()
+            budgetText = plainNumber(monthlyBudgetValue)
+        }
+        .onChange(of: monthlyBudgetValue) { _, newValue in
+            guard !isBudgetFieldFocused else { return }
+            budgetText = plainNumber(newValue)
         }
     }
-    
-    // MARK: - Budget Status Card
-    
-    private var budgetStatusCard: some View {
-        VStack(spacing: Design.Spacing.md) {
-            // Traffic Light
-            HStack(spacing: Design.Spacing.md) {
-                TrafficLightView(status: budget.trafficLight, size: 16)
-                
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(budget.statusMessage)
-                        .font(Design.Fonts.cardTitle(size: 15))
-                        .foregroundStyle(trafficLightColor)
-                    
-                    Text("月度额度: ¥\(String(format: "%.0f", budget.monthlyBudget))")
-                        .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textSecondary)
-                }
-                
-                Spacer()
-            }
-            
-            // Progress Bar
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(Design.Colors.dotInactive)
-                        .frame(height: 6)
-                    
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(trafficLightColor)
-                        .frame(width: min(geo.size.width * budget.usageRatio, geo.size.width), height: 6)
-                        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: budget.usageRatio)
-                }
-            }
-            .frame(height: 6)
-            
-            // Remaining
-            HStack {
-                Text("已花费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
-                    .font(Design.Fonts.label(size: 12))
-                    .foregroundStyle(Design.Colors.textSecondary)
-                Spacer()
-                Text("剩余 ¥\(String(format: "%.0f", budget.remaining))")
-                    .font(Design.Fonts.label(size: 12))
-                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
-            }
-        }
-        .bentoCard()
-    }
-    
-    // MARK: - Budget Config Card
-    
+
     private var budgetConfigCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
             Text("月度溢价额度")
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
-            
+
             HStack(spacing: Design.Spacing.sm) {
                 Text("¥")
                     .font(Design.Fonts.delta(size: 20))
                     .foregroundStyle(Design.Colors.textSecondary)
-                
+
                 TextField("5000", text: $budgetText)
                     .textFieldStyle(.plain)
                     .keyboardType(.decimalPad)
-                    .focused($isFocused)
+                    .focused($isBudgetFieldFocused)
                     .font(Design.Fonts.delta(size: 24))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .onChange(of: budgetText) { _, newValue in
-                        if let value = Double(newValue), value > 0 {
-                            budget.monthlyBudget = value
-                        }
+                        guard let value = Double(newValue), value > 0 else { return }
+                        budget?.monthlyBudget = value
                     }
             }
             .padding(Design.Spacing.md)
             .background(Design.Colors.background)
-            .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
-            
-            Text("超出额度后将显示红色警告，并在录入时提醒")
+            .clipShape(.rect(cornerRadius: Design.Radius.sm))
+
+            Text("超出额度后会显示红色警告，并在录入时提醒。")
                 .font(Design.Fonts.label(size: 11))
                 .foregroundStyle(Design.Colors.textTertiary)
         }
         .bentoCard()
     }
 
-    // MARK: - Theme Card
-    
     private var themeCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
             Text(String(localized: "主题色", bundle: AppLocale.bundle))
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
-            
+
             HStack(spacing: Design.Spacing.sm) {
                 Image(systemName: "sun.max.fill")
                     .font(.system(size: 14, weight: .semibold))
@@ -188,23 +446,45 @@ struct SettingsView: View {
                         Circle()
                             .fill(Design.Colors.accent.opacity(0.12))
                     )
-                
+
                 VStack(alignment: .leading, spacing: 2) {
                     Text("暖奶油")
                         .font(Design.Fonts.cardTitle(size: 14))
                         .foregroundStyle(Design.Colors.textPrimary)
-                    Text("当前版本固定主题，不支持切换")
+                    Text("当前版本固定主题，不支持切换。")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
-                
+
                 Spacer()
             }
         }
         .bentoCard()
     }
-    
-    // MARK: - Live Activity Card
+
+    private var languageCard: some View {
+        VStack(alignment: .leading, spacing: Design.Spacing.md) {
+            Text("语言")
+                .font(Design.Fonts.label())
+                .foregroundStyle(Design.Colors.textSecondary)
+
+            HStack(spacing: Design.Spacing.sm) {
+                languageButton(
+                    label: String(localized: "跟随系统", bundle: AppLocale.bundle),
+                    value: ""
+                )
+                languageButton(
+                    label: "中文",
+                    value: "zh-Hans"
+                )
+                languageButton(
+                    label: "English",
+                    value: "en"
+                )
+            }
+        }
+        .bentoCard()
+    }
 
     private var liveActivityCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
@@ -217,7 +497,7 @@ struct SettingsView: View {
                     Text("显示进行中的技能")
                         .font(Design.Fonts.body(size: 15))
                         .foregroundStyle(Design.Colors.textPrimary)
-                    Text("关闭后，将不再显示在灵动岛和锁屏实时活动")
+                    Text("关闭后，不再显示灵动岛和锁屏实时活动。")
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
@@ -233,171 +513,62 @@ struct SettingsView: View {
         .bentoCard()
     }
 
-    
-    // MARK: - Monthly Stats
-    
-    private var monthlyStatsCard: some View {
-        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-            Text("本月统计")
-                .font(Design.Fonts.label())
-                .foregroundStyle(Design.Colors.textSecondary)
-            
-            HStack(spacing: Design.Spacing.md) {
-                statItem(
-                    label: "费用额度",
-                    value: "\(Int(budget.usageRatio * 100))%",
-                    color: trafficLightColor
-                )
-                
-                Divider().frame(height: 40)
-                
-                statItem(
-                    label: "已花费",
-                    value: "¥\(String(format: "%.0f", budget.currentMonthSpent))",
-                    color: Design.Colors.textPrimary
-                )
-                
-                Divider().frame(height: 40)
-                
-                statItem(
-                    label: "剩余",
-                    value: "¥\(String(format: "%.0f", budget.remaining))",
-                    color: budget.isHealthy ? Design.Colors.positive : Design.Colors.accent
-                )
-            }
-        }
-        .bentoCard()
-    }
-    
-    private func statItem(label: LocalizedStringKey, value: String, color: Color) -> some View {
-        VStack(spacing: 4) {
-            Text(value)
-                .font(Design.Fonts.delta(size: 16))
-                .foregroundStyle(color)
-                .monospacedDigit()
-            Text(label)
-                .font(Design.Fonts.label(size: 11))
-                .foregroundStyle(Design.Colors.textTertiary)
-        }
-        .frame(maxWidth: .infinity)
-    }
-    
-    // MARK: - Language Card
-    
-    private var languageCard: some View {
-        VStack(alignment: .leading, spacing: Design.Spacing.md) {
-            Text("语言")
-                .font(Design.Fonts.label())
-                .foregroundStyle(Design.Colors.textSecondary)
-            
-            HStack(spacing: Design.Spacing.sm) {
-                languageButton(
-                    label: String(localized: "跟随系统", bundle: AppLocale.bundle),
-                    subtitle: "",
-                    value: ""
-                )
-                languageButton(
-                    label: "中文",
-                    subtitle: "",
-                    value: "zh-Hans"
-                )
-                languageButton(
-                    label: "English",
-                    subtitle: "",
-                    value: "en"
-                )
-            }
-        }
-        .bentoCard()
-    }
-    
-    private func languageButton(label: String, subtitle: String, value: String) -> some View {
-        Button(action: { 
-            HapticManager.selectionChanged()
-            appLanguage = value 
-        }) {
-            VStack(spacing: 4) {
-                Text(label)
-                    .font(Design.Fonts.cardTitle(size: 14))
-                    .foregroundStyle(appLanguage == value ? Design.Colors.textPrimary : Design.Colors.textTertiary)
-                if !subtitle.isEmpty {
-                    Text(subtitle)
-                        .font(Design.Fonts.label(size: 10))
-                        .foregroundStyle(appLanguage == value ? Design.Colors.textSecondary : Design.Colors.textTertiary.opacity(0.6))
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, Design.Spacing.md)
-            .background(
-                RoundedRectangle(cornerRadius: Design.Radius.sm)
-                    .fill(appLanguage == value ? Design.Colors.accent.opacity(0.1) : Design.Colors.background)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: Design.Radius.sm)
-                    .stroke(appLanguage == value ? Design.Colors.accent.opacity(0.4) : Design.Colors.cardBorder.opacity(0.3), lineWidth: appLanguage == value ? 1.5 : 0.5)
-            )
-        }
-        .appleButtonStyle()
-    }
-    
-    // MARK: - About
-    
     private var aboutCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
             Text("关于")
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
-            
+
             HStack(spacing: Design.Spacing.md) {
                 Image("LogoMono")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 40, height: 40)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                
+                    .clipShape(.rect(cornerRadius: 8))
+
                 VStack(alignment: .leading, spacing: 2) {
                     Text("SkillCost")
                         .font(Design.Fonts.cardTitle(size: 16))
                         .foregroundStyle(Design.Colors.textPrimary)
-                    Text("v1.0")
+                    Text(appVersionLabel)
                         .font(Design.Fonts.label(size: 12))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
             }
-            
+
             Text("算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。")
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)
-            
+
             Divider()
                 .padding(.vertical, Design.Spacing.xs)
-            
+
             VStack(alignment: .leading, spacing: 6) {
                 Text("CPH 计算规则")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .fontWeight(.medium)
-                
+
                 Text("CPH 使用真实数据计算：总成本 / 有效时长。")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
-                
-                Text("不使用预设先验（例如 80×5h）。冷启动阶段仅做分母保护：时长不足 \(Int(Hobby.cphDataCollectionHours))h 时，按 \(Int(Hobby.cphDataCollectionHours))h 计算。")
+
+                Text("冷启动阶段仅做分母保护：时长不足 \(Int(Hobby.cphDataCollectionHours))h 时，按 \(Int(Hobby.cphDataCollectionHours))h 计算。")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
-                
+
                 Text("超过 \(Int(Hobby.cphDataCollectionHours))h 后，直接按真实时长计算真实 CPH。")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
             }
-            
+
             Divider()
                 .padding(.vertical, Design.Spacing.xs)
-            
-            Button(action: {
+
+            Button {
                 HapticManager.selectionChanged()
                 hasCompletedOnboarding = false
-            }) {
+            } label: {
                 HStack(spacing: 4) {
                     Image(systemName: "arrow.counterclockwise")
                         .font(.system(size: 11))
@@ -407,13 +578,13 @@ struct SettingsView: View {
                 .foregroundStyle(Design.Colors.textSecondary)
             }
             .buttonStyle(.plain)
-            
-            // Noto Emoji Attribution (CC BY 4.0 required)
+
             VStack(alignment: .leading, spacing: 4) {
                 Text("动态表情")
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .fontWeight(.medium)
+
                 Link(destination: URL(string: "https://googlefonts.github.io/noto-emoji-animation/")!) {
                     HStack(spacing: 4) {
                         Text("Noto Emoji Animation by Google")
@@ -424,6 +595,7 @@ struct SettingsView: View {
                             .foregroundStyle(Design.Colors.accent)
                     }
                 }
+
                 Text("Licensed under CC BY 4.0")
                     .font(Design.Fonts.label(size: 10))
                     .foregroundStyle(Design.Colors.textTertiary)
@@ -431,29 +603,202 @@ struct SettingsView: View {
         }
         .bentoCard()
     }
-    
-    private var trafficLightColor: Color {
-        switch budget.trafficLight {
-        case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 230/255, green: 180/255, blue: 60/255)
-        case .red: return Design.Colors.accent
+
+    private func languageButton(label: String, value: String) -> some View {
+        Button {
+            HapticManager.selectionChanged()
+            appLanguage = value
+        } label: {
+            VStack(spacing: 4) {
+                Text(label)
+                    .font(Design.Fonts.cardTitle(size: 14))
+                    .foregroundStyle(appLanguage == value ? Design.Colors.textPrimary : Design.Colors.textTertiary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Design.Spacing.md)
+            .background(
+                RoundedRectangle(cornerRadius: Design.Radius.sm)
+                    .fill(appLanguage == value ? Design.Colors.accent.opacity(0.1) : Design.Colors.background)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Design.Radius.sm)
+                    .stroke(
+                        appLanguage == value ? Design.Colors.accent.opacity(0.4) : Design.Colors.cardBorder.opacity(0.3),
+                        lineWidth: appLanguage == value ? 1.5 : 0.5
+                    )
+            )
+        }
+        .appleButtonStyle()
+    }
+
+    private func ensureBudgetExists() {
+        if budgetList.isEmpty {
+            modelContext.insert(BudgetSettings())
+        }
+    }
+
+    private func plainNumber(_ value: Double) -> String {
+        value.formatted(.number.grouping(.never).precision(.fractionLength(0)))
+    }
+
+}
+
+struct ProfileOrbitView: View {
+    let hobbies: [Hobby]
+
+    private let orbitDiameters: [CGFloat] = [132, 184, 232]
+    private let orbitSpeeds: [Double] = [18, -11, 7]
+
+    private var orbitRadii: [CGFloat] {
+        orbitDiameters.map { $0 / 2 }
+    }
+
+    private var displayedHobbies: [Hobby] {
+        hobbies
+    }
+
+    private var orbitSlots: [OrbitSlot] {
+        guard !displayedHobbies.isEmpty else { return [] }
+
+        var ringTotals = Array(repeating: 0, count: orbitRadii.count)
+        for index in displayedHobbies.indices {
+            ringTotals[index % orbitRadii.count] += 1
+        }
+
+        var ringOffsets = Array(repeating: 0, count: orbitRadii.count)
+        return displayedHobbies.enumerated().map { index, hobby in
+            let ringIndex = index % orbitRadii.count
+            let slot = OrbitSlot(
+                hobby: hobby,
+                ringIndex: ringIndex,
+                positionInRing: ringOffsets[ringIndex],
+                totalInRing: max(ringTotals[ringIndex], 1)
+            )
+            ringOffsets[ringIndex] += 1
+            return slot
+        }
+    }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+            let elapsed = timeline.date.timeIntervalSinceReferenceDate
+
+            ZStack {
+                orbitBackground
+
+                if orbitSlots.isEmpty {
+                    placeholderOrbits(elapsed: elapsed)
+                } else {
+                    ForEach(orbitSlots) { slot in
+                        OrbitingHobbyBadge(
+                            hobby: slot.hobby,
+                            angleDegrees: angleDegrees(for: slot, elapsed: elapsed),
+                            radius: orbitRadii[slot.ringIndex]
+                        )
+                    }
+                }
+
+                centerAvatar
+            }
+            .frame(width: 244, height: 244)
+        }
+    }
+
+    private var orbitBackground: some View {
+        ZStack {
+            Circle()
+                .stroke(Design.Colors.accent.opacity(0.14), lineWidth: 1.2)
+                .frame(width: orbitDiameters[0], height: orbitDiameters[0])
+
+            Circle()
+                .stroke(Design.Colors.accent.opacity(0.1), style: StrokeStyle(lineWidth: 1.2, dash: [6, 7]))
+                .frame(width: orbitDiameters[1], height: orbitDiameters[1])
+
+            Circle()
+                .stroke(Design.Colors.accent.opacity(0.08), style: StrokeStyle(lineWidth: 1, dash: [4, 8]))
+                .frame(width: orbitDiameters[2], height: orbitDiameters[2])
+        }
+    }
+
+    private var centerAvatar: some View {
+        Image(systemName: "sharedwithyou")
+            .font(.system(size: 46, weight: .regular))
+            .foregroundStyle(Design.Colors.accent)
+            .shadow(color: Design.Colors.accent.opacity(0.14), radius: 10, x: 0, y: 5)
+    }
+
+    @ViewBuilder
+    private func placeholderOrbits(elapsed: TimeInterval) -> some View {
+        ForEach(0..<6, id: \.self) { index in
+            let radius = orbitRadii[index % orbitRadii.count]
+            let angle = Double(index) / 6.0 * 360.0 + elapsed * orbitSpeeds[index % orbitSpeeds.count]
+
+            Circle()
+                .fill(Design.Colors.accent.opacity(0.45))
+                .frame(width: 8, height: 8)
+                .offset(
+                    x: CGFloat(cos(angle * .pi / 180.0)) * radius,
+                    y: CGFloat(sin(angle * .pi / 180.0)) * radius
+                )
+        }
+    }
+
+    private func angleDegrees(for slot: OrbitSlot, elapsed: TimeInterval) -> Double {
+        let base = Double(slot.positionInRing) / Double(slot.totalInRing) * 360.0
+        return base + elapsed * orbitSpeeds[slot.ringIndex]
+    }
+
+    private struct OrbitSlot: Identifiable {
+        let hobby: Hobby
+        let ringIndex: Int
+        let positionInRing: Int
+        let totalInRing: Int
+
+        var id: String {
+            String(describing: hobby.persistentModelID)
         }
     }
 }
 
-// MARK: - Traffic Light Component
+private struct OrbitingHobbyBadge: View {
+    let hobby: Hobby
+    let angleDegrees: Double
+    let radius: CGFloat
+
+    var body: some View {
+        let radians = angleDegrees * .pi / 180.0
+
+        AnimatedEmojiView(
+            emoji: hobby.displayEmoji,
+            size: 25,
+            isAnimating: hobby.isSessionActive && !hobby.isPaused
+        )
+        .shadow(
+            color: hobby.isSessionActive
+                ? Design.Colors.positive.opacity(0.28)
+                : .black.opacity(0.08),
+            radius: hobby.isSessionActive ? 8 : 4,
+            x: 0,
+            y: 2
+        )
+        .offset(
+            x: CGFloat(cos(radians)) * radius,
+            y: CGFloat(sin(radians)) * radius
+        )
+    }
+}
 
 struct TrafficLightView: View {
     let status: TrafficLight
     let size: CGFloat
-    
+
     var body: some View {
         HStack(spacing: size * 0.3) {
             Circle()
                 .fill(status == .green ? Design.Colors.positive : Design.Colors.dotInactive)
                 .frame(width: size, height: size)
             Circle()
-                .fill(status == .yellow ? Color(red: 230/255, green: 180/255, blue: 60/255) : Design.Colors.dotInactive)
+                .fill(status == .yellow ? Color(red: 230 / 255, green: 180 / 255, blue: 60 / 255) : Design.Colors.dotInactive)
                 .frame(width: size, height: size)
             Circle()
                 .fill(status == .red ? Design.Colors.accent : Design.Colors.dotInactive)
