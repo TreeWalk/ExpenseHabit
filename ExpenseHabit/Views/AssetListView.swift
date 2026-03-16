@@ -317,7 +317,7 @@ struct SkillCard: View {
                     .monospacedDigit()
                 Text("/h")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.textSecondary)
                     .baselineOffset(14)
                     .padding(.leading, 1)
             }
@@ -330,7 +330,7 @@ struct SkillCard: View {
                 // 等级 SF Symbol 胶囊（固定徽章）
                 Image(systemName: skill.achievementTier.systemIcon)
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.textSecondary)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 3)
                     .background(themeColor.opacity(0.2))
@@ -343,18 +343,18 @@ struct SkillCard: View {
                     HStack(spacing: 3) {
                         Image(systemName: "cube.fill")
                             .font(.system(size: 9))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                         Text("\(metrics.hardAssetCount)")
                             .font(Design.Fonts.label(size: 11))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                     }
                     HStack(spacing: 3) {
                         Image(systemName: "clock.fill")
                             .font(.system(size: 9))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                         Text("\(String(format: "%.1f", metrics.totalHours))h")
                             .font(Design.Fonts.label(size: 11))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textPrimary)
                     }
                 }
             }

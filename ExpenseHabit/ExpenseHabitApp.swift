@@ -94,7 +94,7 @@ struct MainTabView: View {
     @State private var didLoadRecoveryAlert = false
     
     init() {
-        UITabBar.appearance().unselectedItemTintColor = UIColor(red: 0.4, green: 0.4, blue: 0.4, alpha: 1.0) // #666666 warm gray
+        UITabBar.appearance().unselectedItemTintColor = UIColor(red: 0.14, green: 0.14, blue: 0.16, alpha: 1.0)
     }
     
     var body: some View {

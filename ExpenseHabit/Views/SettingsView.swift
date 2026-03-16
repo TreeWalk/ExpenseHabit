@@ -8,6 +8,10 @@ struct SettingsView: View {
     @AppStorage(AppSettings.liveActivityEnabledKey) private var liveActivityEnabled: Bool = true
 
     @State private var showsSettingsPage = false
+    
+    private let orbitSize: CGFloat = 232
+    private let compactCardPadding: CGFloat = 14
+    private let summaryCardMinHeight: CGFloat = 58
 
     private let summaryColumns = [
         GridItem(.flexible(), spacing: Design.Spacing.sm),
@@ -95,8 +99,8 @@ struct SettingsView: View {
                     monthlyStatsCard
                 }
                 .padding(.horizontal, Design.Spacing.md)
-                .padding(.top, Design.Spacing.sm)
-                .padding(.bottom, Design.Spacing.xxl)
+                .padding(.top, Design.Spacing.xs)
+                .padding(.bottom, Design.Spacing.lg)
             }
             .scrollIndicators(.hidden)
         }
@@ -148,16 +152,16 @@ struct SettingsView: View {
 
     private var profileHeroCard: some View {
         VStack(spacing: 0) {
-            ProfileOrbitView(hobbies: orbitingHobbies)
+            ProfileOrbitView(hobbies: orbitingHobbies, contentSize: orbitSize)
                 .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, Design.Spacing.xs)
+        .padding(.top, 4)
         .padding(.bottom, 4)
     }
 
     private var summaryGrid: some View {
-        LazyVGrid(columns: summaryColumns, spacing: 10) {
+        LazyVGrid(columns: summaryColumns, spacing: 6) {
             summaryCard(
                 title: "爱好数量",
                 value: "\(hobbies.count)",
@@ -185,17 +189,19 @@ struct SettingsView: View {
     }
 
     private var budgetStatusCard: some View {
-        VStack(spacing: Design.Spacing.md) {
-            HStack(spacing: Design.Spacing.md) {
-                TrafficLightView(status: budgetTrafficLight, size: 16)
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                TrafficLightView(status: budgetTrafficLight, size: 14)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(budgetStatusText)
-                        .font(Design.Fonts.cardTitle(size: 15))
+                        .font(Design.Fonts.cardTitle(size: 14))
                         .foregroundStyle(trafficLightColor)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
 
                     Text("Monthly Budget: ¥\(displayNumber(monthlyBudgetValue))")
-                        .font(Design.Fonts.label(size: 12))
+                        .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textSecondary)
                 }
 
@@ -206,24 +212,24 @@ struct SettingsView: View {
 
             HStack {
                 Text("Cost ¥\(displayNumber(currentMonthSpentValue))")
-                    .font(Design.Fonts.label(size: 12))
+                    .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textSecondary)
                 Spacer()
                 Text("Remaining ¥\(displayNumber(remainingBudgetValue))")
-                    .font(Design.Fonts.label(size: 12))
+                    .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(budgetTrafficLight == .green ? Design.Colors.positive : Design.Colors.accent)
             }
         }
-        .bentoCard()
+        .compactSurfaceCard(padding: compactCardPadding)
     }
 
     private var monthlyStatsCard: some View {
-        VStack(alignment: .leading, spacing: Design.Spacing.sm) {
+        VStack(alignment: .leading, spacing: 8) {
             Text("This Month")
-                .font(Design.Fonts.label())
+                .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textSecondary)
 
-            HStack(spacing: Design.Spacing.md) {
+            HStack(spacing: 10) {
                 statItem(
                     label: "Usage",
                     value: "\(Int(min(usageRatioValue * 100, 999)))%",
@@ -231,7 +237,7 @@ struct SettingsView: View {
                 )
 
                 Divider()
-                    .frame(height: 40)
+                    .frame(height: 32)
 
                 statItem(
                     label: "Cost",
@@ -240,7 +246,7 @@ struct SettingsView: View {
                 )
 
                 Divider()
-                    .frame(height: 40)
+                    .frame(height: 32)
 
                 statItem(
                     label: "Remaining",
@@ -249,29 +255,37 @@ struct SettingsView: View {
                 )
             }
         }
-        .bentoCard()
+        .compactSurfaceCard(padding: compactCardPadding)
     }
 
     private func summaryCard(title: String, value: String, subtitle: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(Design.Fonts.label(size: 10))
-                .foregroundStyle(Design.Colors.textSecondary)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(title)
+                    .font(Design.Fonts.label(size: 10))
+                    .foregroundStyle(Design.Colors.textSecondary)
+                    .lineLimit(1)
 
-            Text(value)
-                .font(Design.Fonts.cardTitle(size: 15))
-                .foregroundStyle(Design.Colors.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+
+                Text(value)
+                    .font(Design.Fonts.cardTitle(size: 15))
+                    .foregroundStyle(Design.Colors.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.72)
+                    .monospacedDigit()
+            }
 
             Text(subtitle)
                 .font(Design.Fonts.label(size: 9))
-                .foregroundStyle(Design.Colors.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(Design.Colors.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .frame(minHeight: 78, alignment: .topLeading)
-        .padding(12)
+        .frame(minHeight: summaryCardMinHeight, alignment: .center)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
         .background(Design.Colors.cardElevated)
         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.md))
         .overlay(
@@ -282,14 +296,16 @@ struct SettingsView: View {
     }
 
     private func statItem(label: LocalizedStringKey, value: String, color: Color) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 3) {
             Text(value)
-                .font(Design.Fonts.delta(size: 16))
+                .font(Design.Fonts.delta(size: 14))
                 .foregroundStyle(color)
                 .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.72)
             Text(label)
-                .font(Design.Fonts.label(size: 11))
-                .foregroundStyle(Design.Colors.textTertiary)
+                .font(Design.Fonts.label(size: 10))
+                .foregroundStyle(Design.Colors.textSecondary)
         }
         .frame(maxWidth: .infinity)
     }
@@ -315,6 +331,28 @@ struct SettingsView: View {
 
     private func displayNumber(_ value: Double) -> String {
         value.formatted(.number.precision(.fractionLength(0)))
+    }
+}
+
+private struct CompactSurfaceCardModifier: ViewModifier {
+    let padding: CGFloat
+
+    func body(content: Content) -> some View {
+        content
+            .padding(padding)
+            .background(Design.Colors.card)
+            .clipShape(.rect(cornerRadius: Design.Radius.md))
+            .overlay(
+                RoundedRectangle(cornerRadius: Design.Radius.md)
+                    .stroke(Design.Colors.cardBorder.opacity(0.5), lineWidth: 0.5)
+            )
+            .shadow(color: .black.opacity(0.06), radius: 12, x: 0, y: 4)
+    }
+}
+
+private extension View {
+    func compactSurfaceCard(padding: CGFloat) -> some View {
+        modifier(CompactSurfaceCardModifier(padding: padding))
     }
 }
 
@@ -645,9 +683,17 @@ struct ProfileSettingsDetailView: View {
 
 struct ProfileOrbitView: View {
     let hobbies: [Hobby]
+    var contentSize: CGFloat = 244
 
-    private let orbitDiameters: [CGFloat] = [132, 184, 232]
     private let orbitSpeeds: [Double] = [18, -11, 7]
+    
+    private var orbitDiameters: [CGFloat] {
+        [
+            contentSize * 0.54,
+            contentSize * 0.76,
+            contentSize * 0.98
+        ]
+    }
 
     private var orbitRadii: [CGFloat] {
         orbitDiameters.map { $0 / 2 }
@@ -700,7 +746,7 @@ struct ProfileOrbitView: View {
 
                 centerAvatar
             }
-            .frame(width: 244, height: 244)
+            .frame(width: contentSize, height: contentSize)
         }
     }
 
@@ -722,7 +768,7 @@ struct ProfileOrbitView: View {
 
     private var centerAvatar: some View {
         Image(systemName: "sharedwithyou")
-            .font(.system(size: 46, weight: .regular))
+            .font(.system(size: contentSize * 0.19, weight: .regular))
             .foregroundStyle(Design.Colors.accent)
             .shadow(color: Design.Colors.accent.opacity(0.14), radius: 10, x: 0, y: 5)
     }
@@ -764,13 +810,17 @@ private struct OrbitingHobbyBadge: View {
     let hobby: Hobby
     let angleDegrees: Double
     let radius: CGFloat
+    
+    private var badgeSize: CGFloat {
+        max(26, min(30, radius * 0.24))
+    }
 
     var body: some View {
         let radians = angleDegrees * .pi / 180.0
 
         AnimatedEmojiView(
             emoji: hobby.displayEmoji,
-            size: 25,
+            size: badgeSize,
             isAnimating: hobby.isSessionActive && !hobby.isPaused
         )
         .shadow(

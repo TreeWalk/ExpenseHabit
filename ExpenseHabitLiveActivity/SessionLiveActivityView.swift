@@ -58,7 +58,7 @@ struct SessionLiveActivity: Widget {
                             VStack(alignment: .trailing, spacing: 2) {
                                 Text("开始于")
                                     .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(.gray)
+                                    .foregroundStyle(.white.opacity(0.78))
                                 Text(context.attributes.startTime, style: .time)
                                     .font(.system(size: 16, weight: .semibold, design: .monospaced))
                                     .foregroundStyle(Color.orange)
@@ -211,7 +211,7 @@ struct LockScreenBannerView: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("开始于")
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.gray)
+                        .foregroundStyle(.white.opacity(0.78))
                     Text(context.attributes.startTime, style: .time)
                         .font(.system(size: 14, weight: .semibold, design: .monospaced))
                         .foregroundStyle(Color.orange)

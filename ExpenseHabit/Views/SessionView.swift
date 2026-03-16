@@ -83,7 +83,7 @@ struct SkillDetailView: View {
                     // CPH 标签
                     Text("COST PER HOUR")
                         .font(Design.Fonts.label(size: 11))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.accent)
                         .tracking(3)
                         .opacity(appearStagger ? 1 : 0)
                         .offset(y: appearStagger ? 0 : 25)
@@ -107,7 +107,7 @@ struct SkillDetailView: View {
                         }
                     }
                     .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.textSecondary)
                     .padding(.top, 2)
                     
                     Spacer().frame(height: Design.Spacing.md)
@@ -123,10 +123,10 @@ struct SkillDetailView: View {
                             HStack(spacing: 4) {
                                 Text("激情 \(skill.valueIndex)/10")
                                     .font(Design.Fonts.label(size: 11))
-                                    .foregroundStyle(Design.Colors.textTertiary)
+                                    .foregroundStyle(Design.Colors.textSecondary)
                                 Image(systemName: "pencil")
                                     .font(.system(size: 10))
-                                    .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
+                                    .foregroundStyle(Design.Colors.textSecondary.opacity(0.7))
                             }
                         }
                         .padding(.vertical, Design.Spacing.xs)
@@ -141,10 +141,10 @@ struct SkillDetailView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "clock")
                             .font(.system(size: 12))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                         Text(elapsedString)
                             .font(Design.Fonts.delta(size: 16))
-                            .foregroundStyle(Design.Colors.textSecondary)
+                            .foregroundStyle(Design.Colors.textPrimary)
                             .monospacedDigit()
                     }
                     .opacity(appearStagger ? 1 : 0)
@@ -194,7 +194,7 @@ struct SkillDetailView: View {
                                 Text(skill.isPaused ? "继续 (Resume)" : "暂停 (Pause)")
                                     .font(Design.Fonts.cardTitle(size: 14))
                             }
-                            .foregroundStyle(skill.isPaused ? Design.Colors.accent : Design.Colors.textSecondary)
+                            .foregroundStyle(skill.isPaused ? Design.Colors.accent : Design.Colors.textPrimary)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, Design.Spacing.sm)
                             .background(
@@ -247,7 +247,7 @@ struct SkillDetailView: View {
                     showEditInfo = true
                 } label: {
                     Image(systemName: "pencil")
-                        .foregroundStyle(Design.Colors.textSecondary)
+                        .foregroundStyle(Design.Colors.textPrimary)
                 }
             }
             // 右侧：添加资产菜单
@@ -323,14 +323,14 @@ struct SkillDetailView: View {
                             .foregroundStyle(Design.Colors.accent)
                         Text("硬资产 · 器材")
                             .font(Design.Fonts.label())
-                            .foregroundStyle(Design.Colors.textSecondary)
+                            .foregroundStyle(Design.Colors.textPrimary)
                         Image(systemName: "chevron.right")
                             .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                         Spacer()
                         Text("总花费 ¥\(String(format: "%.0f", skill.totalCost))")
                             .font(Design.Fonts.label(size: 12))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.accent)
                             .monospacedDigit()
                     }
                 }
@@ -365,14 +365,14 @@ struct SkillDetailView: View {
                             .foregroundStyle(Design.Colors.positive)
                         Text("软资产 · 时间经历")
                             .font(Design.Fonts.label())
-                            .foregroundStyle(Design.Colors.textSecondary)
+                            .foregroundStyle(Design.Colors.textPrimary)
                         Image(systemName: "chevron.right")
                             .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                         Spacer()
                         Text("总时长 \(String(format: "%.1f", skill.totalHours))h")
                             .font(Design.Fonts.label(size: 12))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.positive)
                             .monospacedDigit()
                     }
                 }
@@ -410,10 +410,10 @@ struct SkillDetailView: View {
         HStack(spacing: Design.Spacing.sm) {
             Image(systemName: icon)
                 .font(.system(size: 14))
-                .foregroundStyle(Design.Colors.textTertiary)
+                .foregroundStyle(Design.Colors.textSecondary)
             Text(text)
                 .font(Design.Fonts.label(size: 12))
-                .foregroundStyle(Design.Colors.textTertiary)
+                .foregroundStyle(Design.Colors.textSecondary)
         }
         .padding(.vertical, Design.Spacing.sm)
     }
