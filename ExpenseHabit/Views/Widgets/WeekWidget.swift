@@ -28,7 +28,10 @@ struct WeekWidget: View {
             hobby.softAssets.map { (session: $0, skillTitle: hobby.title) }
         }
         
-        let weekdayLabels = ["一", "二", "三", "四", "五", "六", "日"]
+        let formatter = DateFormatter()
+        formatter.locale = AppLocale.current
+        let rawLabels = formatter.veryShortStandaloneWeekdaySymbols ?? formatter.veryShortWeekdaySymbols ?? ["S", "M", "T", "W", "T", "F", "S"]
+        let weekdayLabels = rawLabels.count == 7 ? Array(rawLabels[1...6]) + [rawLabels[0]] : ["M", "T", "W", "T", "F", "S", "S"]
         
         return (0..<7).map { dayOffset in
             let date = calendar.date(byAdding: .day, value: dayOffset, to: monday)!

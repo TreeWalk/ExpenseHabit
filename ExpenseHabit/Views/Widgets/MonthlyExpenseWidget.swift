@@ -60,9 +60,6 @@ struct MonthlyExpenseWidget: View {
         let currentYear = todayComps.year ?? 2026
         let currentMonth = todayComps.month ?? 1
 
-        let formatter = DateFormatter()
-        formatter.dateFormat = "M月"
-
         return (0..<7).reversed().map { monthsAgo in
             var comps = DateComponents()
             comps.year = currentYear
@@ -74,7 +71,7 @@ struct MonthlyExpenseWidget: View {
             let m = normComps.month ?? currentMonth
 
             let total = monthlyTotals.first(where: { $0.year == y && $0.month == m })?.total ?? 0
-            let label = formatter.string(from: date)
+            let label = monthLabel(for: date)
             let isCurrent = monthsAgo == 0
 
             return (label: label, total: total, isCurrentMonth: isCurrent)
@@ -207,8 +204,16 @@ struct MonthlyExpenseWidget: View {
 
     private var currentMonthLabel: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy年M月"
+        formatter.locale = AppLocale.current
+        formatter.setLocalizedDateFormatFromTemplate("yMMM")
         return formatter.string(from: Date())
+    }
+
+    private func monthLabel(for date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = AppLocale.current
+        formatter.setLocalizedDateFormatFromTemplate(AppLocale.usesEnglish ? "MMM" : "M")
+        return formatter.string(from: date)
     }
 
     private func barHeight(_ total: Double, maxHeight: CGFloat) -> CGFloat {

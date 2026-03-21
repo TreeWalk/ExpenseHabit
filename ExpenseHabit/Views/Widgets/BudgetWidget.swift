@@ -128,9 +128,9 @@ struct BudgetWidget: View {
             
             // Stats row
             HStack(spacing: 0) {
-                statCell(label: "额度", value: "¥\(String(format: "%.0f", budget.monthlyBudget))", color: Design.Colors.textPrimary)
-                statCell(label: "已花费", value: "¥\(String(format: "%.0f", budget.currentMonthSpent))", color: Design.Colors.textSecondary)
-                statCell(label: "使用率", value: "\(Int(budget.usageRatio * 100))%", color: trafficColor(budget.trafficLight))
+                statCell(label: AppLocale.text(zhHans: "额度", en: "Budget"), value: "¥\(String(format: "%.0f", budget.monthlyBudget))", color: Design.Colors.textPrimary)
+                statCell(label: AppLocale.text(zhHans: "已花费", en: "Spent"), value: "¥\(String(format: "%.0f", budget.currentMonthSpent))", color: Design.Colors.textSecondary)
+                statCell(label: AppLocale.text(zhHans: "使用率", en: "Usage"), value: "\(Int(budget.usageRatio * 100))%", color: trafficColor(budget.trafficLight))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

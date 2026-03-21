@@ -260,11 +260,34 @@ struct WidgetEditorView: View {
     // MARK: - Hobby Picker Sheet
     
     private var skillPickerSheet: some View {
+        WidgetSkillPickerSheetView(
+            pendingSkillWidget: pendingSkillWidget,
+            onCancel: {
+                showingSkillPicker = false
+                pendingSkillWidget = nil
+            },
+            onSelect: { type, size, skillTitle in
+                insertWidget(type: type, size: size, skillTitle: skillTitle)
+                showingSkillPicker = false
+            }
+        )
+        .presentationDetents([.medium, .large])
+    }
+}
+
+struct WidgetSkillPickerSheetView: View {
+    @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
+
+    let pendingSkillWidget: (type: WidgetType, size: WidgetSize)?
+    let onCancel: () -> Void
+    let onSelect: (WidgetType, WidgetSize, String) -> Void
+
+    var body: some View {
         NavigationStack {
             ZStack {
                 Design.Colors.background
                     .ignoresSafeArea()
-                
+
                 if hobbies.isEmpty {
                     VStack(spacing: Design.Spacing.md) {
                         Image(systemName: "square.dashed")
@@ -282,9 +305,10 @@ struct WidgetEditorView: View {
                         ForEach(hobbies) { skill in
                             Button(action: {
                                 if let pending = pendingSkillWidget {
-                                    insertWidget(type: pending.type, size: pending.size, skillTitle: skill.title)
+                                    onSelect(pending.type, pending.size, skill.title)
+                                } else {
+                                    onCancel()
                                 }
-                                showingSkillPicker = false
                             }) {
                                 HStack(spacing: Design.Spacing.md) {
                                     VStack(alignment: .leading, spacing: 2) {
@@ -300,9 +324,9 @@ struct WidgetEditorView: View {
                                                 .foregroundStyle(Design.Colors.textTertiary)
                                         }
                                     }
-                                    
+
                                     Spacer()
-                                    
+
                                     VStack(alignment: .trailing, spacing: 2) {
                                         Text(skill.cph.isInfinite ? "—" : "¥\(String(format: "%.1f", skill.cph))/h")
                                             .font(Design.Fonts.delta(size: 14))
@@ -319,7 +343,7 @@ struct WidgetEditorView: View {
                                             }
                                         }
                                     }
-                                    
+
                                     Image(systemName: "chevron.right")
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundStyle(Design.Colors.textTertiary)
@@ -334,13 +358,11 @@ struct WidgetEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("取消") {
-                        showingSkillPicker = false
-                        pendingSkillWidget = nil
+                        onCancel()
                     }
                     .foregroundStyle(Design.Colors.textSecondary)
                 }
             }
         }
-        .presentationDetents([.medium, .large])
     }
 }

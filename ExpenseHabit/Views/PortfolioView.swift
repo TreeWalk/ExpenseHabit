@@ -282,7 +282,7 @@ struct PortfolioView: View {
                 inlineMetric(
                     icon: "yensign.circle",
                     value: "¥\(String(format: "%.0f", totalCost))",
-                    label: "总费用"
+                    label: AppLocale.text(zhHans: "总费用", en: "Total cost")
                 )
                 
                 Rectangle()
@@ -292,7 +292,7 @@ struct PortfolioView: View {
                 inlineMetric(
                     icon: "clock",
                     value: "\(String(format: "%.0f", totalHours))h",
-                    label: "总时长"
+                    label: AppLocale.text(zhHans: "总时长", en: "Total hours")
                 )
                 
                 Rectangle()
@@ -302,7 +302,7 @@ struct PortfolioView: View {
                 inlineMetric(
                     icon: "target",
                     value: "\(count)",
-                    label: "项目"
+                    label: AppLocale.text(zhHans: "项目", en: "Items")
                 )
             }
             .padding(.vertical, Design.Spacing.sm + 4)
@@ -405,7 +405,7 @@ struct PortfolioView: View {
                 }
                 
                 // 激情 — 纯文字
-                Text("爽 \(skill.valueIndex)/10")
+                Text(AppLocale.text(zhHans: "爽 \(skill.valueIndex)/10", en: "Enjoyment \(skill.valueIndex)/10"))
                     .font(Design.Fonts.label(size: 10))
                     .foregroundStyle(Design.Colors.accent)
             }

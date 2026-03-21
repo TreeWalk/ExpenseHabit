@@ -33,3 +33,7 @@ fastlane/test_output
 
 ## Code coverage
 *.gcno
+
+## Design export / sharing artifacts
+designs/
+ExpenseHabit/Design/DesignExportDebug.swift

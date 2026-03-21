@@ -58,11 +58,11 @@ struct SettingsView: View {
     private var currentLanguageLabel: String {
         switch appLanguage {
         case "zh-Hans":
-            "中文"
+            AppLocale.text(zhHans: "中文", en: "Chinese")
         case "en":
             "English"
         default:
-            String(localized: "跟随系统", bundle: AppLocale.bundle)
+            AppLocale.text(zhHans: "跟随系统", en: "System")
         }
     }
 
@@ -104,7 +104,7 @@ struct SettingsView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("个人")
+        .navigationTitle(AppLocale.text(zhHans: "个人", en: "Profile"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -123,7 +123,7 @@ struct SettingsView: View {
                                 .stroke(Design.Colors.cardBorder.opacity(0.4), lineWidth: 0.6)
                         )
                 }
-                .accessibilityLabel("打开设置页面")
+                .accessibilityLabel(AppLocale.text(zhHans: "打开设置页面", en: "Open settings"))
                 .appleButtonStyle()
             }
         }
@@ -163,27 +163,33 @@ struct SettingsView: View {
     private var summaryGrid: some View {
         LazyVGrid(columns: summaryColumns, spacing: 6) {
             summaryCard(
-                title: "爱好数量",
+                title: AppLocale.text(zhHans: "爱好数量", en: "Hobbies"),
                 value: "\(hobbies.count)",
-                subtitle: hobbies.isEmpty ? "还没有添加" : "已加入轨道"
+                subtitle: hobbies.isEmpty
+                    ? AppLocale.text(zhHans: "还没有添加", en: "None yet")
+                    : AppLocale.text(zhHans: "已加入轨道", en: "In orbit")
             )
 
             summaryCard(
-                title: "进行中",
+                title: AppLocale.text(zhHans: "进行中", en: "Active"),
                 value: "\(activeHobbyCount)",
-                subtitle: activeHobbyCount == 0 ? "当前没有计时" : "正在专注中"
+                subtitle: activeHobbyCount == 0
+                    ? AppLocale.text(zhHans: "当前没有计时", en: "No active sessions")
+                    : AppLocale.text(zhHans: "正在专注中", en: "In progress")
             )
 
             summaryCard(
-                title: "语言",
+                title: AppLocale.text(zhHans: "语言", en: "Language"),
                 value: currentLanguageLabel,
-                subtitle: "应用显示语言"
+                subtitle: AppLocale.text(zhHans: "应用显示语言", en: "App display language")
             )
 
             summaryCard(
-                title: "灵动岛",
-                value: liveActivityEnabled ? "开启" : "关闭",
-                subtitle: "实时活动状态"
+                title: AppLocale.text(zhHans: "灵动岛", en: "Live Activity"),
+                value: liveActivityEnabled
+                    ? AppLocale.text(zhHans: "开启", en: "On")
+                    : AppLocale.text(zhHans: "关闭", en: "Off"),
+                subtitle: AppLocale.text(zhHans: "实时活动状态", en: "Live status")
             )
         }
     }
@@ -403,12 +409,12 @@ struct ProfileSettingsDetailView: View {
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
         }
-        .navigationTitle("设置")
+        .navigationTitle(AppLocale.text(zhHans: "设置", en: "Settings"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if isBudgetFieldFocused {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("完成") {
+                    Button(AppLocale.text(zhHans: "完成", en: "Done")) {
                         HapticManager.buttonTapped()
                         isBudgetFieldFocused = false
                     }
@@ -418,7 +424,7 @@ struct ProfileSettingsDetailView: View {
 
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("完成") {
+                Button(AppLocale.text(zhHans: "完成", en: "Done")) {
                     HapticManager.buttonTapped()
                     isBudgetFieldFocused = false
                 }
@@ -438,7 +444,7 @@ struct ProfileSettingsDetailView: View {
 
     private var budgetConfigCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
-            Text("月度溢价额度")
+            Text(AppLocale.text(zhHans: "月度溢价额度", en: "Monthly Budget Cap"))
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
 
@@ -462,7 +468,7 @@ struct ProfileSettingsDetailView: View {
             .background(Design.Colors.background)
             .clipShape(.rect(cornerRadius: Design.Radius.sm))
 
-            Text("超出额度后会显示红色警告，并在录入时提醒。")
+            Text(AppLocale.text(zhHans: "超出额度后会显示红色警告，并在录入时提醒。", en: "You'll see a red warning once you go over budget, and new entries will be flagged."))
                 .font(Design.Fonts.label(size: 11))
                 .foregroundStyle(Design.Colors.textTertiary)
         }
@@ -486,10 +492,10 @@ struct ProfileSettingsDetailView: View {
                     )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("暖奶油")
+                    Text(ColorTheme.warmCream.name)
                         .font(Design.Fonts.cardTitle(size: 14))
                         .foregroundStyle(Design.Colors.textPrimary)
-                    Text("当前版本固定主题，不支持切换。")
+                    Text(AppLocale.text(zhHans: "当前版本固定主题，不支持切换。", en: "The current version uses a fixed theme and does not support switching."))
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
@@ -502,17 +508,17 @@ struct ProfileSettingsDetailView: View {
 
     private var languageCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
-            Text("语言")
+            Text(AppLocale.text(zhHans: "语言", en: "Language"))
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
 
             HStack(spacing: Design.Spacing.sm) {
                 languageButton(
-                    label: String(localized: "跟随系统", bundle: AppLocale.bundle),
+                    label: AppLocale.text(zhHans: "跟随系统", en: "System"),
                     value: ""
                 )
                 languageButton(
-                    label: "中文",
+                    label: AppLocale.text(zhHans: "中文", en: "Chinese"),
                     value: "zh-Hans"
                 )
                 languageButton(
@@ -526,16 +532,16 @@ struct ProfileSettingsDetailView: View {
 
     private var liveActivityCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.md) {
-            Text("灵动岛显示")
+            Text(AppLocale.text(zhHans: "灵动岛显示", en: "Live Activity"))
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
 
             Toggle(isOn: $liveActivityEnabled) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("显示进行中的技能")
+                    Text(AppLocale.text(zhHans: "显示进行中的技能", en: "Show active skills"))
                         .font(Design.Fonts.body(size: 15))
                         .foregroundStyle(Design.Colors.textPrimary)
-                    Text("关闭后，不再显示灵动岛和锁屏实时活动。")
+                    Text(AppLocale.text(zhHans: "关闭后，不再显示灵动岛和锁屏实时活动。", en: "When turned off, Live Activity will no longer appear in Dynamic Island or on the Lock Screen."))
                         .font(Design.Fonts.label(size: 11))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
@@ -553,7 +559,7 @@ struct ProfileSettingsDetailView: View {
 
     private var aboutCard: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-            Text("关于")
+            Text(AppLocale.text(zhHans: "关于", en: "About"))
                 .font(Design.Fonts.label())
                 .foregroundStyle(Design.Colors.textSecondary)
 
@@ -574,7 +580,7 @@ struct ProfileSettingsDetailView: View {
                 }
             }
 
-            Text("算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。")
+            Text(AppLocale.text(zhHans: "算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。", en: "Algorithms + data structures = hobby management.\nReduce ambiguity and quantify value."))
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)
 
@@ -610,7 +616,7 @@ struct ProfileSettingsDetailView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "arrow.counterclockwise")
                         .font(.system(size: 11))
-                    Text("重发引导页 (测试)")
+                    Text(AppLocale.text(zhHans: "重发引导页 (测试)", en: "Replay onboarding (test)"))
                 }
                 .font(Design.Fonts.label(size: 11))
                 .foregroundStyle(Design.Colors.textSecondary)
@@ -618,7 +624,7 @@ struct ProfileSettingsDetailView: View {
             .buttonStyle(.plain)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("动态表情")
+                Text(AppLocale.text(zhHans: "动态表情", en: "Animated emoji"))
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .fontWeight(.medium)

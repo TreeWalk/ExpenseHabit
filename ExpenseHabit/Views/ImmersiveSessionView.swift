@@ -278,7 +278,7 @@ struct ImmersiveSessionView: View {
                 HStack(spacing: 10) {
                     Image(systemName: skill.isPaused ? "play.fill" : "pause.fill")
                         .font(.system(size: 18, weight: .bold))
-                    Text(skill.isPaused ? "继续" : "暂停")
+                    Text(skill.isPaused ? AppLocale.text(zhHans: "继续", en: "Resume") : AppLocale.text(zhHans: "暂停", en: "Pause"))
                         .font(Design.Fonts.cardTitle(size: 17))
                 }
                 .foregroundStyle(skill.isPaused ? .black : .white)
@@ -300,7 +300,7 @@ struct ImmersiveSessionView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 18, weight: .bold))
-                    Text("完成练习")
+                    Text(AppLocale.text(zhHans: "完成练习", en: "Finish session"))
                         .font(Design.Fonts.cardTitle(size: 17))
                 }
                 .foregroundStyle(Design.Colors.positive)

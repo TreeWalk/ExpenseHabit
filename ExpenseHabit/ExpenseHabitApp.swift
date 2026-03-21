@@ -10,6 +10,18 @@ enum AppLocale {
         let lang = UserDefaults.standard.string(forKey: "appLanguage") ?? ""
         return lang.isEmpty ? .autoupdatingCurrent : Locale(identifier: lang)
     }
+
+    static var usesEnglish: Bool {
+        let lang = UserDefaults.standard.string(forKey: "appLanguage") ?? ""
+        if !lang.isEmpty {
+            return lang.hasPrefix("en")
+        }
+        return Locale.autoupdatingCurrent.identifier.hasPrefix("en")
+    }
+
+    static func text(zhHans: String, en: String) -> String {
+        usesEnglish ? en : zhHans
+    }
     
     /// Returns the .lproj bundle for the user-selected language, or .main if following system.
     static var bundle: Bundle {
@@ -103,28 +115,28 @@ struct MainTabView: View {
                 WidgetHomeView()
             }
             .tabItem {
-                Label("首页", systemImage: "house.fill")
+                Label(AppLocale.text(zhHans: "首页", en: "Home"), systemImage: "house.fill")
             }
             
             NavigationStack {
                 SkillListView()
             }
             .tabItem {
-                Label("技能", systemImage: "brain.fill")
+                Label(AppLocale.text(zhHans: "技能", en: "Skills"), systemImage: "brain.fill")
             }
             
             NavigationStack {
                 PortfolioView()
             }
             .tabItem {
-                Label("统计", systemImage: "chart.bar.fill")
+                Label(AppLocale.text(zhHans: "统计", en: "Stats"), systemImage: "chart.bar.fill")
             }
             
             NavigationStack {
                 SettingsView()
             }
             .tabItem {
-                Label("个人", systemImage: "sharedwithyou")
+                Label(AppLocale.text(zhHans: "个人", en: "Profile"), systemImage: "sharedwithyou")
             }
         }
         .tint(Design.Colors.accent)
@@ -136,8 +148,8 @@ struct MainTabView: View {
                 showRecoveryAlert = true
             }
         }
-        .alert("计时已自动结束并保存", isPresented: $showRecoveryAlert) {
-            Button("知道了", role: .cancel) {}
+        .alert(AppLocale.text(zhHans: "计时已自动结束并保存", en: "Session ended and saved automatically"), isPresented: $showRecoveryAlert) {
+            Button(AppLocale.text(zhHans: "知道了", en: "OK"), role: .cancel) {}
         } message: {
             Text(recoveryAlertMessage)
         }
@@ -203,8 +215,14 @@ enum SessionRecoveryManager {
         guard recoveredCount > 0 else { return nil }
         defaults.removeObject(forKey: pendingRecoveryCountKey)
         if recoveredCount == 1 {
-            return "上次有 1 条进行中的计时因异常退出被自动结束，并已保存到时间记录。"
+            return AppLocale.text(
+                zhHans: "上次有 1 条进行中的计时因异常退出被自动结束，并已保存到时间记录。",
+                en: "1 active session was ended automatically after the app exited unexpectedly, and it has been saved to Time Records."
+            )
         }
-        return "上次有 \(recoveredCount) 条进行中的计时因异常退出被自动结束，并已保存到时间记录。"
+        return AppLocale.text(
+            zhHans: "上次有 \(recoveredCount) 条进行中的计时因异常退出被自动结束，并已保存到时间记录。",
+            en: "\(recoveredCount) active sessions were ended automatically after the app exited unexpectedly, and they have been saved to Time Records."
+        )
     }
 }

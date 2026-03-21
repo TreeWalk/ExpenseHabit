@@ -160,7 +160,7 @@ struct SkillDetailView: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "arrow.up.left.and.arrow.down.right")
                                     .font(.system(size: 11, weight: .medium))
-                                Text("进入沉浸模式")
+                                Text(AppLocale.text(zhHans: "进入沉浸模式", en: "Enter immersive mode"))
                                     .font(Design.Fonts.label(size: 12))
                             }
                             .foregroundStyle(Design.Colors.accent)
@@ -191,7 +191,7 @@ struct SkillDetailView: View {
                             HStack(spacing: 8) {
                                 Image(systemName: skill.isPaused ? "play.fill" : "pause.fill")
                                     .font(.system(size: 14, weight: .bold))
-                                Text(skill.isPaused ? "继续 (Resume)" : "暂停 (Pause)")
+                                Text(skill.isPaused ? AppLocale.text(zhHans: "继续", en: "Resume") : AppLocale.text(zhHans: "暂停", en: "Pause"))
                                     .font(Design.Fonts.cardTitle(size: 14))
                             }
                             .foregroundStyle(skill.isPaused ? Design.Colors.accent : Design.Colors.textPrimary)
@@ -211,7 +211,7 @@ struct SkillDetailView: View {
                     // 计时按钮
                     ZStack {
                         Button(action: toggleSession) {
-                            Text(skill.isSessionActive ? "完成练习 (Finish)" : "开始热爱 (Start Session)")
+                            Text(skill.isSessionActive ? AppLocale.text(zhHans: "完成练习", en: "Finish session") : AppLocale.text(zhHans: "开始热爱", en: "Start session"))
                                 .font(Design.Fonts.cardTitle(size: 16))
                                 .foregroundStyle(Design.Colors.card)
                                 .frame(maxWidth: .infinity)
@@ -337,7 +337,7 @@ struct SkillDetailView: View {
                 .buttonStyle(.plain)
                 
                 if skill.hardAssets.isEmpty {
-                    emptyAssetHint(text: "还没有器材，点击右上角 + 添加", icon: "cube")
+                    emptyAssetHint(text: AppLocale.text(zhHans: "还没有器材，点击右上角 + 添加", en: "No gear yet. Tap + in the top-right to add one."), icon: "cube")
                 } else {
                     ForEach(skill.hardAssets.sorted(by: { $0.purchaseDate > $1.purchaseDate }).prefix(5)) { asset in
                         HStack {
@@ -379,7 +379,7 @@ struct SkillDetailView: View {
                 .buttonStyle(.plain)
                 
                 if skill.softAssets.isEmpty {
-                    emptyAssetHint(text: "开始计时或手动补录时间", icon: "clock")
+                    emptyAssetHint(text: AppLocale.text(zhHans: "开始计时或手动补录时间", en: "Start a session or add time manually."), icon: "clock")
                 } else {
                     ForEach(skill.softAssets.sorted(by: { $0.date > $1.date }).prefix(10)) { asset in
                         HStack(spacing: Design.Spacing.sm) {
@@ -387,7 +387,7 @@ struct SkillDetailView: View {
                             Image(systemName: asset.sourceIcon)
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(asset.isManual ? Design.Colors.accent : Design.Colors.positive)
-                            Text(asset.title.isEmpty ? "计时练习" : asset.title)
+                            Text(asset.title.isEmpty ? AppLocale.text(zhHans: "计时练习", en: "Timed session") : asset.title)
                                 .font(Design.Fonts.body(size: 14))
                                 .foregroundStyle(Design.Colors.textPrimary)
                             Spacer()
@@ -635,7 +635,7 @@ struct SoftAssetListView: View {
                         ForEach(sortedAssets) { asset in
                             VStack(alignment: .leading, spacing: Design.Spacing.xs) {
                                 HStack {
-                                    Text(asset.title.isEmpty ? "计时练习" : asset.title)
+                                    Text(asset.title.isEmpty ? AppLocale.text(zhHans: "计时练习", en: "Timed session") : asset.title)
                                         .font(Design.Fonts.cardTitle(size: 16))
                                         .foregroundStyle(Design.Colors.textPrimary)
                                     Spacer()

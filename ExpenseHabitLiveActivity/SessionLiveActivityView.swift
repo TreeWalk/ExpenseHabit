@@ -3,8 +3,20 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
+private func liveActivityLocalizedText(zhHans: String, en: String) -> String {
+    Locale.autoupdatingCurrent.identifier.hasPrefix("en") ? en : zhHans
+}
+
 /// Live Activity 计时组件 — 灵动岛 + 锁屏横幅
 struct SessionLiveActivity: Widget {
+    private var isEnglish: Bool {
+        Locale.autoupdatingCurrent.identifier.hasPrefix("en")
+    }
+
+    private func localizedText(zhHans: String, en: String) -> String {
+        isEnglish ? en : zhHans
+    }
+
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SessionActivityAttributes.self) { context in
             // ===== 锁屏横幅 (Lock Screen Banner) =====
@@ -18,7 +30,7 @@ struct SessionLiveActivity: Widget {
                             Image(systemName: "pause.fill")
                                 .font(.system(size: 14, weight: .bold))
                                 .foregroundStyle(Color.orange)
-                            Text("已暂停")
+                            Text(localizedText(zhHans: "已暂停", en: "Paused"))
                                 .font(.system(size: 14, weight: .semibold))
                                 .foregroundStyle(.white)
                         }
@@ -28,7 +40,7 @@ struct SessionLiveActivity: Widget {
                                 .font(.system(size: 10))
                                 .foregroundStyle(Color.green)
                                 .symbolEffect(.pulse)
-                            Text("计时中")
+                            Text(localizedText(zhHans: "计时中", en: "Running"))
                                 .font(.system(size: 14, weight: .semibold))
                                 .foregroundStyle(.white)
                         }
@@ -56,7 +68,7 @@ struct SessionLiveActivity: Widget {
                             
                             // 开始时间
                             VStack(alignment: .trailing, spacing: 2) {
-                                Text("开始于")
+                                Text(localizedText(zhHans: "开始于", en: "Started"))
                                     .font(.system(size: 12, weight: .medium))
                                     .foregroundStyle(.white.opacity(0.78))
                                 Text(context.attributes.startTime, style: .time)
@@ -97,7 +109,7 @@ struct SessionLiveActivity: Widget {
         if context.state.isPaused {
             // 暂停时：显示静态累计时间
             let accumulated = context.state.accumulatedSeconds
-            let text = formatChineseElapsed(seconds: accumulated)
+            let text = formatElapsed(seconds: accumulated)
             
             switch style {
             case .compact:
@@ -141,18 +153,17 @@ struct SessionLiveActivity: Widget {
     
     // MARK: - Format Helpers
     
-    /// 中文格式：1分钟10秒
-    func formatChineseElapsed(seconds: Int) -> String {
+    func formatElapsed(seconds: Int) -> String {
         let h = seconds / 3600
         let m = (seconds % 3600) / 60
         let s = seconds % 60
         
         if h > 0 {
-            return "\(h)小时\(m)分钟\(s)秒"
+            return localizedText(zhHans: "\(h)小时\(m)分钟\(s)秒", en: "\(h)h \(m)m \(s)s")
         } else if m > 0 {
-            return "\(m)分钟\(s)秒"
+            return localizedText(zhHans: "\(m)分钟\(s)秒", en: "\(m)m \(s)s")
         } else {
-            return "\(s)秒"
+            return localizedText(zhHans: "\(s)秒", en: "\(s)s")
         }
     }
     
@@ -179,14 +190,14 @@ struct LockScreenBannerView: View {
                         Image(systemName: "pause.fill")
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(Color.orange)
-                        Text("已暂停")
+                        Text(liveActivityLocalizedText(zhHans: "已暂停", en: "Paused"))
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(.white)
                     } else {
                         Image(systemName: "record.circle")
                             .font(.system(size: 10))
                             .foregroundStyle(Color.green)
-                        Text("计时中")
+                        Text(liveActivityLocalizedText(zhHans: "计时中", en: "Running"))
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(.white)
                     }
@@ -209,7 +220,7 @@ struct LockScreenBannerView: View {
                     .font(.system(size: 28))
                 
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("开始于")
+                    Text(liveActivityLocalizedText(zhHans: "开始于", en: "Started"))
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.white.opacity(0.78))
                     Text(context.attributes.startTime, style: .time)
@@ -231,15 +242,15 @@ struct LockScreenBannerView: View {
             let s = accumulated % 60
             
             if h > 0 {
-                Text("\(h)小时\(m)分钟\(s)秒")
+                Text(liveActivityLocalizedText(zhHans: "\(h)小时\(m)分钟\(s)秒", en: "\(h)h \(m)m \(s)s"))
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
             } else if m > 0 {
-                Text("\(m)分钟\(s)秒")
+                Text(liveActivityLocalizedText(zhHans: "\(m)分钟\(s)秒", en: "\(m)m \(s)s"))
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
             } else {
-                Text("\(s)秒")
+                Text(liveActivityLocalizedText(zhHans: "\(s)秒", en: "\(s)s"))
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
             }

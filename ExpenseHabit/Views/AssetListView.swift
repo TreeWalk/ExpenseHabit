@@ -76,7 +76,7 @@ struct SkillListView: View {
                                     Button(role: .destructive) {
                                         skillToDelete = skill
                                     } label: {
-                                        Label("删除技能", systemImage: "trash")
+                                        Label(AppLocale.text(zhHans: "删除技能", en: "Delete skill"), systemImage: "trash")
                                     }
                                 }
                                 // 添加滚动视差与缩放动效 (iOS 17+)
@@ -111,11 +111,11 @@ struct SkillListView: View {
         .sheet(isPresented: $showingAddSheet) {
             AddSkillView()
         }
-        .alert("确认删除", isPresented: Binding(
+        .alert(AppLocale.text(zhHans: "确认删除", en: "Confirm deletion"), isPresented: Binding(
             get: { skillToDelete != nil },
             set: { if !$0 { skillToDelete = nil } }
         )) {
-            Button("删除", role: .destructive) {
+            Button(AppLocale.text(zhHans: "删除", en: "Delete"), role: .destructive) {
                 if let skill = skillToDelete {
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                         modelContext.delete(skill)
@@ -126,12 +126,15 @@ struct SkillListView: View {
                 }
                 skillToDelete = nil
             }
-            Button("取消", role: .cancel) {
+            Button(AppLocale.text(zhHans: "取消", en: "Cancel"), role: .cancel) {
                 skillToDelete = nil
             }
         } message: {
             if let skill = skillToDelete {
-                Text("将永久删除「\(skill.title)」及其所有器材和时间记录，此操作不可撤销。")
+                Text(AppLocale.text(
+                    zhHans: "将永久删除「\(skill.title)」及其所有器材和时间记录，此操作不可撤销。",
+                    en: "This will permanently delete “\(skill.title)” and all its gear and time records. This action cannot be undone."
+                ))
             }
         }
         .onAppear {
@@ -153,10 +156,13 @@ struct SkillListView: View {
                 .font(.system(size: 16))
             
             VStack(alignment: .leading, spacing: 4) {
-                Text("快速提示")
+                Text(AppLocale.text(zhHans: "快速提示", en: "Quick tip"))
                     .font(Design.Fonts.label(size: 14))
                     .foregroundStyle(Design.Colors.textPrimary)
-                Text("点击卡片可查看技能详情与记录，长按卡片可以进行删除。")
+                Text(AppLocale.text(
+                    zhHans: "点击卡片可查看技能详情与记录，长按卡片可以进行删除。",
+                    en: "Tap a card to view details and records. Long-press a card to delete it."
+                ))
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .multilineTextAlignment(.leading)
@@ -203,11 +209,14 @@ struct SkillListView: View {
                 }
             
             VStack(spacing: Design.Spacing.sm) {
-                Text("还没有记录任何技能")
+                Text(AppLocale.text(zhHans: "还没有记录任何技能", en: "No skills yet"))
                     .font(Design.Fonts.cardTitle(size: 20))
                     .foregroundStyle(Design.Colors.textPrimary)
                 
-                Text("点击右上角 + 添加你的第一个技能\n开始量化你的热爱")
+                Text(AppLocale.text(
+                    zhHans: "点击右上角 + 添加你的第一个技能\n开始量化你的热爱",
+                    en: "Tap + in the top-right to add your first skill\nand start quantifying what you love"
+                ))
                     .font(Design.Fonts.body())
                     .foregroundStyle(Design.Colors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -216,7 +225,7 @@ struct SkillListView: View {
             Button(action: { showingAddSheet = true }) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus")
-                    Text("添加技能")
+                    Text(AppLocale.text(zhHans: "添加技能", en: "Add skill"))
                 }
                 .font(Design.Fonts.cardTitle(size: 15))
                 .foregroundStyle(Design.Colors.card)
