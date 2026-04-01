@@ -369,6 +369,19 @@ struct SkillCard: View {
             }
         }
         .bentoCard(background: blendColor(cardTint, with: Design.Colors.card, by: 0.7))
+        .overlay(alignment: .topTrailing) {
+            Text(skill.persistedDaysText(at: currentTime))
+                .font(Design.Fonts.label(size: 8))
+                .foregroundStyle(Design.Colors.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Design.Colors.card.opacity(0.55))
+                .clipShape(Capsule())
+                .padding(.top, 8)
+                .padding(.trailing, 8)
+        }
     }
 }
 

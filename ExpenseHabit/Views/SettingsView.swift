@@ -1,15 +1,18 @@
+import PhotosUI
 import SwiftData
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @Query(sort: \Hobby.createdAt, order: .reverse) private var hobbies: [Hobby]
     @Query private var budgetList: [BudgetSettings]
     @AppStorage("appLanguage") private var appLanguage: String = ""
     @AppStorage(AppSettings.liveActivityEnabledKey) private var liveActivityEnabled: Bool = true
+    @AppStorage(AppSettings.profileAvatarDataKey) private var profileAvatarData: Data = Data()
 
     @State private var showsSettingsPage = false
     
-    private let orbitSize: CGFloat = 232
+    private let orbitSize: CGFloat = 268
     private let compactCardPadding: CGFloat = 14
     private let summaryCardMinHeight: CGFloat = 58
 
@@ -152,7 +155,11 @@ struct SettingsView: View {
 
     private var profileHeroCard: some View {
         VStack(spacing: 0) {
-            ProfileOrbitView(hobbies: orbitingHobbies, contentSize: orbitSize)
+            ProfileOrbitView(
+                hobbies: orbitingHobbies,
+                contentSize: orbitSize,
+                profileAvatarData: $profileAvatarData
+            )
                 .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity)
@@ -690,14 +697,17 @@ struct ProfileSettingsDetailView: View {
 struct ProfileOrbitView: View {
     let hobbies: [Hobby]
     var contentSize: CGFloat = 244
+    @Binding var profileAvatarData: Data
+
+    @State private var selectedAvatarItem: PhotosPickerItem?
 
     private let orbitSpeeds: [Double] = [18, -11, 7]
     
     private var orbitDiameters: [CGFloat] {
         [
-            contentSize * 0.54,
-            contentSize * 0.76,
-            contentSize * 0.98
+            contentSize * 0.58,
+            contentSize * 0.8,
+            contentSize * 1.02
         ]
     }
 
@@ -731,6 +741,15 @@ struct ProfileOrbitView: View {
         }
     }
 
+    private var avatarImage: UIImage? {
+        guard !profileAvatarData.isEmpty else { return nil }
+        return UIImage(data: profileAvatarData)
+    }
+
+    private var hasCustomAvatar: Bool {
+        avatarImage != nil
+    }
+
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             let elapsed = timeline.date.timeIntervalSinceReferenceDate
@@ -754,29 +773,73 @@ struct ProfileOrbitView: View {
             }
             .frame(width: contentSize, height: contentSize)
         }
+        .task(id: selectedAvatarItem) {
+            await loadSelectedAvatar()
+        }
     }
 
     private var orbitBackground: some View {
         ZStack {
             Circle()
-                .stroke(Design.Colors.accent.opacity(0.14), lineWidth: 1.2)
+                .stroke(.black.opacity(0.22), lineWidth: 1.7)
                 .frame(width: orbitDiameters[0], height: orbitDiameters[0])
 
             Circle()
-                .stroke(Design.Colors.accent.opacity(0.1), style: StrokeStyle(lineWidth: 1.2, dash: [6, 7]))
+                .stroke(.black.opacity(0.16), style: StrokeStyle(lineWidth: 1.6, dash: [7, 8]))
                 .frame(width: orbitDiameters[1], height: orbitDiameters[1])
 
             Circle()
-                .stroke(Design.Colors.accent.opacity(0.08), style: StrokeStyle(lineWidth: 1, dash: [4, 8]))
+                .stroke(.black.opacity(0.1), style: StrokeStyle(lineWidth: 1.4, dash: [5, 8]))
                 .frame(width: orbitDiameters[2], height: orbitDiameters[2])
         }
     }
 
     private var centerAvatar: some View {
-        Image(systemName: "sharedwithyou")
-            .font(.system(size: contentSize * 0.19, weight: .regular))
-            .foregroundStyle(Design.Colors.accent)
-            .shadow(color: Design.Colors.accent.opacity(0.14), radius: 10, x: 0, y: 5)
+        PhotosPicker(selection: $selectedAvatarItem, matching: .images) {
+            ZStack(alignment: .bottomTrailing) {
+                avatarArtwork
+
+                Image(systemName: "camera.fill")
+                    .font(.system(size: contentSize * 0.032, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: contentSize * 0.1, height: contentSize * 0.1)
+                    .background(.black.opacity(0.82))
+                    .clipShape(Circle())
+                    .offset(x: contentSize * 0.008, y: contentSize * 0.008)
+            }
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            if hasCustomAvatar {
+                Button(role: .destructive) {
+                    profileAvatarData = Data()
+                } label: {
+                    Label(
+                        AppLocale.text(zhHans: "移除头像", en: "Remove Avatar"),
+                        systemImage: "trash"
+                    )
+                }
+            }
+        }
+        .accessibilityLabel(
+            AppLocale.text(zhHans: "选择头像", en: "Choose profile photo")
+        )
+    }
+
+    private var avatarArtwork: some View {
+        Group {
+            if let avatarImage {
+                Image(uiImage: avatarImage)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                DefaultProfileAvatar(size: contentSize * 0.38)
+            }
+        }
+        .frame(width: contentSize * 0.38, height: contentSize * 0.38)
+        .clipShape(Circle())
+        .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 6)
     }
 
     @ViewBuilder
@@ -786,13 +849,28 @@ struct ProfileOrbitView: View {
             let angle = Double(index) / 6.0 * 360.0 + elapsed * orbitSpeeds[index % orbitSpeeds.count]
 
             Circle()
-                .fill(Design.Colors.accent.opacity(0.45))
+                .fill(.black.opacity(0.42))
                 .frame(width: 8, height: 8)
                 .offset(
                     x: CGFloat(cos(angle * .pi / 180.0)) * radius,
                     y: CGFloat(sin(angle * .pi / 180.0)) * radius
                 )
         }
+    }
+
+    @MainActor
+    private func loadSelectedAvatar() async {
+        guard let selectedAvatarItem else { return }
+        defer { self.selectedAvatarItem = nil }
+
+        guard
+            let rawData = try? await selectedAvatarItem.loadTransferable(type: Data.self),
+            let processedData = ProfileAvatarImageProcessor.makeAvatarData(from: rawData)
+        else {
+            return
+        }
+
+        profileAvatarData = processedData
     }
 
     private func angleDegrees(for slot: OrbitSlot, elapsed: TimeInterval) -> Double {
@@ -808,6 +886,43 @@ struct ProfileOrbitView: View {
 
         var id: String {
             String(describing: hobby.persistentModelID)
+        }
+    }
+}
+
+private struct DefaultProfileAvatar: View {
+    let size: CGFloat
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color(red: 0.98, green: 0.93, blue: 0.88),
+                    Color(red: 0.93, green: 0.84, blue: 0.76)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+
+            Circle()
+                .fill(.white.opacity(0.38))
+                .frame(width: size * 0.92, height: size * 0.92)
+                .offset(y: size * 0.02)
+
+            VStack(spacing: 0) {
+                Circle()
+                    .fill(Color(red: 0.45, green: 0.31, blue: 0.24))
+                    .frame(width: size * 0.27, height: size * 0.27)
+                    .offset(y: size * 0.05)
+
+                RoundedRectangle(cornerRadius: size * 0.18, style: .continuous)
+                    .fill(Color(red: 0.45, green: 0.31, blue: 0.24))
+                    .frame(width: size * 0.45, height: size * 0.33)
+                    .offset(y: -size * 0.01)
+            }
+
+            Circle()
+                .stroke(.white.opacity(0.45), lineWidth: size * 0.018)
         }
     }
 }
@@ -841,6 +956,31 @@ private struct OrbitingHobbyBadge: View {
             x: CGFloat(cos(radians)) * radius,
             y: CGFloat(sin(radians)) * radius
         )
+    }
+}
+
+private enum ProfileAvatarImageProcessor {
+    static func makeAvatarData(from rawData: Data) -> Data? {
+        guard let image = UIImage(data: rawData) else { return nil }
+
+        let maxDimension: CGFloat = 512
+        let originalSize = image.size
+        let longestEdge = max(originalSize.width, originalSize.height)
+        let scale = min(maxDimension / max(longestEdge, 1), 1)
+        let targetSize = CGSize(
+            width: max(originalSize.width * scale, 1),
+            height: max(originalSize.height * scale, 1)
+        )
+
+        let rendererFormat = UIGraphicsImageRendererFormat.default()
+        rendererFormat.scale = 1
+        rendererFormat.opaque = false
+
+        let renderedImage = UIGraphicsImageRenderer(size: targetSize, format: rendererFormat).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: targetSize))
+        }
+
+        return renderedImage.jpegData(compressionQuality: 0.82)
     }
 }
 

@@ -8,6 +8,8 @@ struct WidgetCardView: View {
     let onRemove: () -> Void
     let onAddSkill: () -> Void
     
+    private let watermarkSize: CGFloat = 20
+    
     var body: some View {
         ZStack(alignment: .topLeading) {
             // Widget content with watermark
@@ -16,10 +18,11 @@ struct WidgetCardView: View {
                 Image("skillicon")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 80, height: 80)
+                    .frame(width: watermarkSize, height: watermarkSize)
                     .foregroundStyle(Design.Colors.textTertiary)
                     .opacity(0.15)
-                    .offset(x: 10, y: 10)
+                    .padding(.trailing, 0)
+                    .padding(.bottom, 0)
                 
                 // Main content
                 widgetContent

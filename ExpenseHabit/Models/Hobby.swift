@@ -78,6 +78,19 @@ final class Hobby {
         totalSeconds / 3600.0
     }
     
+    /// 从创建日期到当前的坚持天数（按自然日，最少 1 天）
+    func persistedDays(at now: Date = Date(), calendar: Calendar = .autoupdatingCurrent) -> Int {
+        let startDay = calendar.startOfDay(for: createdAt)
+        let nowDay = calendar.startOfDay(for: now)
+        let diff = calendar.dateComponents([.day], from: startDay, to: nowDay).day ?? 0
+        return max(1, diff + 1)
+    }
+    
+    func persistedDaysText(at now: Date = Date()) -> String {
+        let days = persistedDays(at: now)
+        return AppLocale.text(zhHans: "已坚持\(days)天", en: "\(days)-day streak")
+    }
+    
     var isCPHDataCollecting: Bool {
         totalHours < Self.cphDataCollectionHours
     }

@@ -150,6 +150,19 @@ struct SkillDetailView: View {
                     .opacity(appearStagger ? 1 : 0)
                     .offset(y: appearStagger ? 0 : 25)
                     
+                    HStack(spacing: 6) {
+                        Image(systemName: "calendar.badge.clock")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        Text(skill.persistedDaysText(at: currentTime))
+                            .font(Design.Fonts.label(size: 12))
+                            .foregroundStyle(Design.Colors.textSecondary)
+                            .monospacedDigit()
+                    }
+                    .padding(.top, 4)
+                    .opacity(appearStagger ? 1 : 0)
+                    .offset(y: appearStagger ? 0 : 25)
+                    
                     // 重新进入沉浸式模式按钮（仅在计时中显示）
                     if skill.isSessionActive {
                         Spacer().frame(height: Design.Spacing.sm)
