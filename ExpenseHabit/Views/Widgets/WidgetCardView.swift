@@ -8,18 +8,21 @@ struct WidgetCardView: View {
     let onRemove: () -> Void
     let onAddSkill: () -> Void
     
+    private let watermarkSize: CGFloat = 20
+    
     var body: some View {
         ZStack(alignment: .topLeading) {
             // Widget content with watermark
             ZStack(alignment: .bottomTrailing) {
                 // Skill node watermark
-                Image("SkillNode")
+                Image("skillicon")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 80, height: 80)
+                    .frame(width: watermarkSize, height: watermarkSize)
                     .foregroundStyle(Design.Colors.textTertiary)
                     .opacity(0.15)
-                    .offset(x: 10, y: 10)
+                    .padding(.trailing, 0)
+                    .padding(.bottom, 0)
                 
                 // Main content
                 widgetContent
@@ -38,11 +41,11 @@ struct WidgetCardView: View {
                 Button(action: onRemove) {
                     ZStack {
                         Circle()
-                            .fill(Color.red)
+                            .fill(Design.Colors.negative)
                             .frame(width: 22, height: 22)
                         Image(systemName: "minus")
                             .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Design.Colors.card)
                     }
                 }
                 .offset(x: -6, y: -6)

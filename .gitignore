@@ -6,6 +6,7 @@ xcuserdata/
 ## Build results
 build/
 DerivedData/
+build_output.txt
 
 ## Testing
 *.hmap
@@ -32,3 +33,7 @@ fastlane/test_output
 
 ## Code coverage
 *.gcno
+
+## Design export / sharing artifacts
+designs/
+ExpenseHabit/Design/DesignExportDebug.swift

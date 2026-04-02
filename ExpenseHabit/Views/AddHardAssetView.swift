@@ -46,16 +46,19 @@ struct AddHardAssetView: View {
                         if isOverBudget {
                             warningBanner(
                                 icon: "exclamationmark.octagon.fill",
-                                title: "月度额度已耗尽",
-                                subtitle: "CPH 过高警告 · 仍可录入，但请谨慎",
+                                title: AppLocale.text(zhHans: "月度额度已耗尽", en: "Monthly budget depleted"),
+                                subtitle: AppLocale.text(zhHans: "CPH 过高警告 · 仍可录入，但请谨慎", en: "High CPH warning · You can still record it, but please be cautious"),
                                 color: Design.Colors.accent
                             )
                         } else if wouldExceedBudget {
                             warningBanner(
                                 icon: "exclamationmark.triangle.fill",
-                                title: "本次费用将超出月度额度",
-                                subtitle: "剩余额度 ¥\(String(format: "%.0f", budget?.remaining ?? 0))，本次 ¥\(String(format: "%.0f", cost))",
-                                color: Color(red: 230/255, green: 180/255, blue: 60/255)
+                                title: AppLocale.text(zhHans: "本次费用将超出月度额度", en: "This purchase exceeds your monthly budget"),
+                                subtitle: AppLocale.text(
+                                    zhHans: "剩余额度 ¥\(String(format: "%.0f", budget?.remaining ?? 0))，本次 ¥\(String(format: "%.0f", cost))",
+                                    en: "Remaining ¥\(String(format: "%.0f", budget?.remaining ?? 0)), this entry ¥\(String(format: "%.0f", cost))"
+                                ),
+                                color: Design.Colors.yellowWarning
                             )
                         }
                         
@@ -64,7 +67,7 @@ struct AddHardAssetView: View {
                             Image(systemName: "heart.fill")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Design.Colors.accent)
-                            Text("添加至「\(skill.title)」")
+                            Text(AppLocale.text(zhHans: "添加至「\(skill.title)」", en: "Add to “\(skill.title)”"))
                                 .font(Design.Fonts.label(size: 13))
                                 .foregroundStyle(Design.Colors.textSecondary)
                         }
@@ -186,7 +189,7 @@ struct AddHardAssetView: View {
         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
     }
     
-    private func fieldLabel(_ text: String) -> some View {
+    private func fieldLabel(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(Design.Fonts.label())
             .foregroundStyle(Design.Colors.textSecondary)

@@ -22,9 +22,10 @@ struct BarChartWidget: View {
                 .filter { $0.date >= date && $0.date < nextDate }
                 .reduce(0.0) { $0 + max(0, $1.duration) }
             
-            let weekday = calendar.component(.weekday, from: date)
-            let weekdayNames = ["日", "一", "二", "三", "四", "五", "六"]
-            let label = weekdayNames[weekday - 1]
+            let formatter = DateFormatter()
+            formatter.locale = AppLocale.current
+            formatter.setLocalizedDateFormatFromTemplate("EEEEE")
+            let label = formatter.string(from: date)
             
             return (label: label, hours: dayTotal / 3600.0, isToday: daysAgo == 0)
         }
@@ -144,9 +145,9 @@ struct BarChartWidget: View {
             
             // Stats row
             HStack(spacing: 0) {
-                statCell(label: "活跃天数", value: "\(dailyData.filter { $0.hours > 0 }.count)天")
-                statCell(label: "日均", value: "\(String(format: "%.1f", totalWeekHours / 7))h")
-                statCell(label: "最高", value: "\(String(format: "%.1f", dailyData.map(\.hours).max() ?? 0))h")
+                statCell(label: AppLocale.text(zhHans: "活跃天数", en: "Active days"), value: AppLocale.text(zhHans: "\(dailyData.filter { $0.hours > 0 }.count)天", en: "\(dailyData.filter { $0.hours > 0 }.count)d"))
+                statCell(label: AppLocale.text(zhHans: "日均", en: "Average"), value: "\(String(format: "%.1f", totalWeekHours / 7))h")
+                statCell(label: AppLocale.text(zhHans: "最高", en: "Peak"), value: "\(String(format: "%.1f", dailyData.map(\.hours).max() ?? 0))h")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

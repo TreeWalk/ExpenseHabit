@@ -24,7 +24,7 @@ struct AddSkillView: View {
                     .ignoresSafeArea()
                 
                 // Premium background watermark
-                Image("SkillNode")
+                Image("skillicon")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 300, height: 300)
@@ -118,7 +118,7 @@ struct AddSkillView: View {
         }
     }
     
-    private func fieldLabel(_ text: String) -> some View {
+    private func fieldLabel(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(Design.Fonts.label())
             .foregroundStyle(Design.Colors.textSecondary)

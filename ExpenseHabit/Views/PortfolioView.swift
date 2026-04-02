@@ -63,7 +63,7 @@ struct PortfolioView: View {
         VStack(spacing: Design.Spacing.lg) {
             Image(systemName: "square.stack.3d.up.fill")
                 .font(.system(size: 48, weight: .light))
-                .foregroundStyle(Design.Colors.textTertiary.opacity(0.5))
+                .foregroundStyle(Design.Colors.textSecondary.opacity(0.65))
             Text("添加你的第一个技能\n开始构建热爱资产组合")
                 .font(Design.Fonts.body())
                 .foregroundStyle(Design.Colors.textSecondary)
@@ -156,7 +156,7 @@ struct PortfolioView: View {
     private func bannerColor(for light: TrafficLight) -> Color {
         switch light {
         case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 180/255, green: 140/255, blue: 30/255)
+        case .yellow: return Design.Colors.yellowWarning
         case .red: return Design.Colors.accent
         }
     }
@@ -206,7 +206,7 @@ struct PortfolioView: View {
                             .foregroundStyle(
                                 sortBy == option
                                     ? Design.Colors.textPrimary
-                                    : Design.Colors.textTertiary
+                                    : Design.Colors.textSecondary
                             )
                         
                         // 底部下划线
@@ -241,10 +241,10 @@ struct PortfolioView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "chart.line.uptrend.xyaxis")
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.accent)
                     Text("平均 Cost Per Hour")
                         .font(Design.Fonts.label(size: 12))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.textSecondary)
                     Spacer()
                 }
                 
@@ -262,7 +262,7 @@ struct PortfolioView: View {
                     
                     Text("/h")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.textSecondary)
                         .baselineOffset(20)
                         .padding(.leading, 2)
                     
@@ -282,7 +282,7 @@ struct PortfolioView: View {
                 inlineMetric(
                     icon: "yensign.circle",
                     value: "¥\(String(format: "%.0f", totalCost))",
-                    label: "总费用"
+                    label: AppLocale.text(zhHans: "总费用", en: "Total cost")
                 )
                 
                 Rectangle()
@@ -292,7 +292,7 @@ struct PortfolioView: View {
                 inlineMetric(
                     icon: "clock",
                     value: "\(String(format: "%.0f", totalHours))h",
-                    label: "总时长"
+                    label: AppLocale.text(zhHans: "总时长", en: "Total hours")
                 )
                 
                 Rectangle()
@@ -302,7 +302,7 @@ struct PortfolioView: View {
                 inlineMetric(
                     icon: "target",
                     value: "\(count)",
-                    label: "项目"
+                    label: AppLocale.text(zhHans: "项目", en: "Items")
                 )
             }
             .padding(.vertical, Design.Spacing.sm + 4)
@@ -322,7 +322,7 @@ struct PortfolioView: View {
             HStack(spacing: 4) {
                 Image(systemName: icon)
                     .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.textSecondary)
                 Text(value)
                     .font(Design.Fonts.statNumber(size: 14))
                     .foregroundStyle(Design.Colors.textPrimary)
@@ -332,7 +332,7 @@ struct PortfolioView: View {
             }
             Text(label)
                 .font(Design.Fonts.label(size: 10))
-                .foregroundStyle(Design.Colors.textTertiary)
+                .foregroundStyle(Design.Colors.textSecondary)
         }
         .frame(maxWidth: .infinity)
     }
@@ -372,15 +372,15 @@ struct PortfolioView: View {
                 HStack(spacing: 4) {
                     Image(systemName: skill.achievementTier.systemIcon)
                         .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.textSecondary)
                     Text(skill.achievementTier.localizedName)
                         .font(Design.Fonts.label(size: 11))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.textSecondary)
                     Text("·")
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.textSecondary)
                     Text("\(String(format: "%.1f", skill.totalHours))h")
                         .font(Design.Fonts.label(size: 11))
-                        .foregroundStyle(Design.Colors.textTertiary)
+                        .foregroundStyle(Design.Colors.textSecondary)
                 }
             }
             
@@ -405,9 +405,9 @@ struct PortfolioView: View {
                 }
                 
                 // 激情 — 纯文字
-                Text("爽 \(skill.valueIndex)/10")
+                Text(AppLocale.text(zhHans: "爽 \(skill.valueIndex)/10", en: "Enjoyment \(skill.valueIndex)/10"))
                     .font(Design.Fonts.label(size: 10))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.accent)
             }
         }
         .padding(Design.Spacing.md)

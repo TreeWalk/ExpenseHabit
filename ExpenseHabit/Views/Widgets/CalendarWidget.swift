@@ -52,9 +52,19 @@ struct CalendarWidget: View {
     /// Month title
     private var monthTitle: String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "zh_CN")
-        formatter.dateFormat = "yyyy年M月"
+        formatter.locale = AppLocale.current
+        formatter.setLocalizedDateFormatFromTemplate("yMMM")
         return formatter.string(from: today)
+    }
+
+    private var weekdayLabels: [String] {
+        let formatter = DateFormatter()
+        formatter.locale = AppLocale.current
+        let labels = formatter.veryShortStandaloneWeekdaySymbols ?? formatter.veryShortWeekdaySymbols ?? []
+        guard labels.count == 7 else {
+            return ["M", "T", "W", "T", "F", "S", "S"]
+        }
+        return Array(labels[1...6]) + [labels[0]]
     }
     
     /// Stats
@@ -102,7 +112,7 @@ struct CalendarWidget: View {
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textPrimary)
                 Spacer()
-                Text("\(activeDays)天活跃")
+                Text(AppLocale.text(zhHans: "\(activeDays)天活跃", en: "\(activeDays) active days"))
                     .font(Design.Fonts.label(size: 10))
                     .foregroundStyle(Design.Colors.textTertiary)
             }
@@ -126,7 +136,7 @@ struct CalendarWidget: View {
             
             // Weekday labels
             HStack(spacing: 3) {
-                ForEach(["一", "二", "三", "四", "五", "六", "日"], id: \.self) { label in
+                ForEach(weekdayLabels, id: \.self) { label in
                     Text(label)
                         .font(.system(size: 9, weight: .medium, design: .rounded))
                         .foregroundStyle(Design.Colors.textTertiary)
@@ -140,9 +150,9 @@ struct CalendarWidget: View {
             
             // Stats row
             HStack(spacing: 0) {
-                statCell(label: "活跃天数", value: "\(activeDays)")
-                statCell(label: "总时长", value: String(format: "%.1fh", totalMonthHours))
-                statCell(label: "最长连续", value: "\(streak)天")
+                statCell(label: AppLocale.text(zhHans: "活跃天数", en: "Active days"), value: "\(activeDays)")
+                statCell(label: AppLocale.text(zhHans: "总时长", en: "Total hours"), value: String(format: "%.1fh", totalMonthHours))
+                statCell(label: AppLocale.text(zhHans: "最长连续", en: "Best streak"), value: AppLocale.text(zhHans: "\(streak)天", en: "\(streak)d"))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

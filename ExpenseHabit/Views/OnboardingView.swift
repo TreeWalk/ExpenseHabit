@@ -193,7 +193,7 @@ struct OnboardingView: View {
                     } label: {
                         Text("¥\(preset.formatted())")
                             .font(Design.Fonts.label(size: 13))
-                            .foregroundStyle(selectedPreset == preset ? .white : Design.Colors.textSecondary)
+                            .foregroundStyle(selectedPreset == preset ? Design.Colors.card : Design.Colors.textSecondary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
                             .background(selectedPreset == preset ? Design.Colors.accent : Design.Colors.cardElevated)
@@ -391,7 +391,7 @@ struct OnboardingView: View {
             } label: {
                 Text(String(localized: "开始使用 🚀", bundle: AppLocale.bundle))
                     .font(.system(size: 17, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Design.Colors.card)
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
                     .background(Design.Colors.positive)
@@ -409,7 +409,7 @@ struct OnboardingView: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(Design.Colors.card)
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
                 .background(Design.Colors.accent)

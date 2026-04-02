@@ -31,7 +31,7 @@ struct UpdateEnjoymentSheet: View {
                                 .foregroundStyle(Design.Colors.positive)
                             
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("本次已降低")
+                                Text(AppLocale.text(zhHans: "本次已降低", en: "Reduced this session"))
                                     .font(Design.Fonts.label(size: 11))
                                     .foregroundStyle(Design.Colors.textTertiary)
                                 DeltaNumberView(value: drop, showArrow: false)
@@ -53,11 +53,11 @@ struct UpdateEnjoymentSheet: View {
                     
                     // 备注
                     VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-                        Text("备注 (可选)")
+                        Text(AppLocale.text(zhHans: "备注 (可选)", en: "Notes (optional)"))
                             .font(Design.Fonts.label())
                             .foregroundStyle(Design.Colors.textSecondary)
                         
-                        TextField("为什么发生了变化？", text: $note)
+                        TextField(AppLocale.text(zhHans: "为什么发生了变化？", en: "Why did it change?"), text: $note)
                             .textFieldStyle(.plain)
                             .padding(Design.Spacing.md)
                             .background(Design.Colors.card)
@@ -67,16 +67,16 @@ struct UpdateEnjoymentSheet: View {
                 .padding(Design.Spacing.md)
             }
             .background(Design.Colors.background)
-            .navigationTitle(sessionDrop != nil ? "练习总结" : "记录心情")
+            .navigationTitle(sessionDrop != nil ? AppLocale.text(zhHans: "练习总结", en: "Session summary") : AppLocale.text(zhHans: "记录心情", en: "Log your feeling"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
+                    Button(AppLocale.text(zhHans: "取消", en: "Cancel")) { dismiss() }
                         .foregroundStyle(Design.Colors.textSecondary)
                         .appleButtonStyle()
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("更新") {
+                    Button(AppLocale.text(zhHans: "更新", en: "Update")) {
                         save()
                     }
                     .fontWeight(.semibold)
@@ -103,4 +103,3 @@ struct UpdateEnjoymentSheet: View {
         dismiss()
     }
 }
-

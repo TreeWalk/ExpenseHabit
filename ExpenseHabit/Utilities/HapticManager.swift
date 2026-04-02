@@ -8,6 +8,14 @@ enum HapticManager {
     private static let selectionGenerator = UISelectionFeedbackGenerator()
     private static let notificationGenerator = UINotificationFeedbackGenerator()
     
+    /// Warm up generators to reduce first-interaction latency.
+    static func warmUp() {
+        lightImpactGenerator.prepare()
+        mediumImpactGenerator.prepare()
+        selectionGenerator.prepare()
+        notificationGenerator.prepare()
+    }
+    
     /// Short tap for session start
     static func sessionStart() {
         lightImpactGenerator.impactOccurred()

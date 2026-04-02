@@ -53,10 +53,10 @@ struct SummaryWidget: View {
     
     private var mediumView: some View {
         HStack(spacing: 0) {
-            summaryCell(label: "总费用", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
-            summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
-            summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
-            summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
+            summaryCell(label: AppLocale.text(zhHans: "总费用", en: "Total cost"), value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+            summaryCell(label: AppLocale.text(zhHans: "总时长", en: "Total hours"), value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
+            summaryCell(label: AppLocale.text(zhHans: "平均CPH", en: "Avg CPH"), value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
+            summaryCell(label: AppLocale.text(zhHans: "项目数", en: "Items"), value: "\(hobbies.count)", icon: "🎯")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -67,10 +67,10 @@ struct SummaryWidget: View {
         VStack(spacing: Design.Spacing.md) {
             // Summary row
             HStack(spacing: 0) {
-                summaryCell(label: "总费用", value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
-                summaryCell(label: "总时长", value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
-                summaryCell(label: "平均CPH", value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
-                summaryCell(label: "项目数", value: "\(hobbies.count)", icon: "🎯")
+                summaryCell(label: AppLocale.text(zhHans: "总费用", en: "Total cost"), value: "¥\(String(format: "%.0f", totalInvested))", icon: "💰")
+                summaryCell(label: AppLocale.text(zhHans: "总时长", en: "Total hours"), value: "\(String(format: "%.0f", totalHrs))h", icon: "⏱")
+                summaryCell(label: AppLocale.text(zhHans: "平均CPH", en: "Avg CPH"), value: "¥\(String(format: "%.1f", avgCPH))", icon: "📈")
+                summaryCell(label: AppLocale.text(zhHans: "项目数", en: "Items"), value: "\(hobbies.count)", icon: "🎯")
             }
             
             Divider()

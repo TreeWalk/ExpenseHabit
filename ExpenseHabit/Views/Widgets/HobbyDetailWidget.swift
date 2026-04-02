@@ -157,13 +157,13 @@ struct SkillDetailWidget: View {
             
             // Stats row
             HStack(spacing: 0) {
-                statCell(label: "投资", value: "¥\(String(format: "%.0f", skill.totalCost))")
+                statCell(label: AppLocale.text(zhHans: "投资", en: "Spent"), value: "¥\(String(format: "%.0f", skill.totalCost))")
                 Divider()
                     .frame(height: 28)
-                statCell(label: "时长", value: "\(String(format: "%.1f", skill.totalHours))h")
+                statCell(label: AppLocale.text(zhHans: "时长", en: "Hours"), value: "\(String(format: "%.1f", skill.totalHours))h")
                 Divider()
                     .frame(height: 28)
-                statCell(label: "激情", value: "\(skill.valueIndex)/10")
+                statCell(label: AppLocale.text(zhHans: "激情", en: "Enjoyment"), value: "\(skill.valueIndex)/10")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -237,13 +237,13 @@ struct SkillDetailWidget: View {
             
             // Stats grid
             HStack(spacing: 0) {
-                statCell(label: "总费用", value: "¥\(String(format: "%.0f", skill.totalCost))")
+                statCell(label: AppLocale.text(zhHans: "总费用", en: "Total cost"), value: "¥\(String(format: "%.0f", skill.totalCost))")
                 Divider().frame(height: 24).opacity(0.6)
-                statCell(label: "总时长", value: "\(String(format: "%.1f", skill.totalHours))h")
+                statCell(label: AppLocale.text(zhHans: "总时长", en: "Total hours"), value: "\(String(format: "%.1f", skill.totalHours))h")
                 Divider().frame(height: 24).opacity(0.6)
-                statCell(label: "装备", value: "\(skill.hardAssets.count)件")
+                statCell(label: AppLocale.text(zhHans: "装备", en: "Gear"), value: AppLocale.text(zhHans: "\(skill.hardAssets.count)件", en: "\(skill.hardAssets.count)"))
                 Divider().frame(height: 24).opacity(0.6)
-                statCell(label: "记录", value: "\(skill.softAssets.count)次")
+                statCell(label: AppLocale.text(zhHans: "记录", en: "Records"), value: AppLocale.text(zhHans: "\(skill.softAssets.count)次", en: "\(skill.softAssets.count)"))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

@@ -4,6 +4,7 @@ import SwiftData
 
 enum AppSettings {
     static let liveActivityEnabledKey = "liveActivityEnabled"
+    static let profileAvatarDataKey = "profileAvatarData"
 
     static var isLiveActivityEnabled: Bool {
         let defaults = UserDefaults.standard

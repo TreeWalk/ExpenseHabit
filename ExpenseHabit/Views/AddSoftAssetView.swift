@@ -27,7 +27,7 @@ struct AddSoftAssetView: View {
                     .ignoresSafeArea()
                 
                 // Premium background watermark
-                Image("SkillNode")
+                Image("skillicon")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 300, height: 300)
@@ -42,7 +42,7 @@ struct AddSoftAssetView: View {
                             Image(systemName: "heart.fill")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Design.Colors.accent)
-                            Text("添加至「\(skill.title)」")
+                            Text(AppLocale.text(zhHans: "添加至「\(skill.title)」", en: "Add to “\(skill.title)”"))
                                 .font(Design.Fonts.label(size: 13))
                                 .foregroundStyle(Design.Colors.textSecondary)
                         }
@@ -141,7 +141,7 @@ struct AddSoftAssetView: View {
         .clipShape(RoundedRectangle(cornerRadius: Design.Radius.sm))
     }
     
-    private func fieldLabel(_ text: String) -> some View {
+    private func fieldLabel(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(Design.Fonts.label())
             .foregroundStyle(Design.Colors.textSecondary)
@@ -285,17 +285,17 @@ struct EnjoymentSliderView: View {
     private var emojiInfo: (emoji: String, label: String, color: Color) {
         switch intScore {
         case 1...2:
-            return ("😫", "枯燥乏味 / 毫无波澜", Design.Colors.textTertiary)
+            return ("😫", AppLocale.text(zhHans: "枯燥乏味 / 毫无波澜", en: "Tedious / no spark"), Design.Colors.textTertiary)
         case 3...4:
-            return ("🙁", "差强人意 / 略感无聊", Design.Colors.textSecondary)
+            return ("🙁", AppLocale.text(zhHans: "差强人意 / 略感无聊", en: "Just okay / a bit dull"), Design.Colors.textSecondary)
         case 5...6:
-            return ("😐", "感觉平平 / 符合预期", Design.Colors.positive.opacity(0.8))
+            return ("😐", AppLocale.text(zhHans: "感觉平平 / 符合预期", en: "So-so / as expected"), Design.Colors.positive.opacity(0.8))
         case 7...8:
-            return ("🙂", "渐入佳境 / 挺有意思", Design.Colors.positive)
+            return ("🙂", AppLocale.text(zhHans: "渐入佳境 / 挺有意思", en: "Getting good / pretty fun"), Design.Colors.positive)
         case 9...10:
-            return ("🤩", "极致心流 / 激情爆棚", Design.Colors.accent)
+            return ("🤩", AppLocale.text(zhHans: "极致心流 / 激情爆棚", en: "Peak flow / absolutely thrilling"), Design.Colors.accent)
         default:
-            return ("😐", "感觉平平 / 符合预期", Design.Colors.textSecondary)
+            return ("😐", AppLocale.text(zhHans: "感觉平平 / 符合预期", en: "So-so / as expected"), Design.Colors.textSecondary)
         }
     }
     
@@ -397,11 +397,11 @@ struct EnjoymentSliderView: View {
             
             // 两端提示文本
             HStack {
-                Text("无感")
+                Text(AppLocale.text(zhHans: "无感", en: "No feeling"))
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
                 Spacer()
-                Text("极度热爱")
+                Text(AppLocale.text(zhHans: "极度热爱", en: "Love it"))
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
             }

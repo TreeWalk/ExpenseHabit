@@ -89,13 +89,28 @@
       }
     },
     "%lld/7 天" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7 days"
+          }
+        }
+      }
     },
     "%lld%%" : {
 
     },
     "%lld天活跃" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld active days"
+          }
+        }
+      }
     },
     "↓%@" : {
 
@@ -124,7 +139,14 @@
       }
     },
     "⋯ 还有 %lld 项" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⋯ %lld more"
+          }
+        }
+      }
     },
     "⚡" : {
 
@@ -193,14 +215,34 @@
         }
       }
     },
+    "Cost" : {
+
+    },
+    "Cost ¥%@" : {
+
+    },
     "COST PER HOUR" : {
 
     },
     "CPH · 每小时成本" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CPH · Cost per hour"
+          }
+        }
+      }
     },
     "CPH 使用真实数据计算：总成本 / 有效时长。" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CPH uses real data: total cost / effective hours."
+          }
+        }
+      }
     },
     "CPH 最优的技能排名" : {
       "localizations" : {
@@ -213,7 +255,14 @@
       }
     },
     "CPH 计算规则" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How CPH works"
+          }
+        }
+      }
     },
     "CPH 过高警告 · 仍可录入，但请谨慎" : {
       "extractionState" : "stale",
@@ -235,7 +284,16 @@
     "Minutes" : {
 
     },
+    "Monthly Budget: ¥%@" : {
+
+    },
     "Noto Emoji Animation by Google" : {
+
+    },
+    "Remaining" : {
+
+    },
+    "Remaining ¥%@" : {
 
     },
     "SkillCost" : {
@@ -248,9 +306,6 @@
         }
       }
     },
-    "SkillCost Pro" : {
-
-    },
     "SkillCost v1.0" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -262,23 +317,44 @@
         }
       }
     },
-    "Unlock all features & analytics." : {
+    "This Month" : {
 
     },
-    "v1.0" : {
+    "Usage" : {
 
     },
     "一切就绪！" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are all set!"
+          }
+        }
+      }
     },
     "一键开始计时，记录每次练习时长，支持灵动岛实时显示，随时暂停和恢复" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a timer with one tap, track every practice session, see it live in Dynamic Island, and pause or resume anytime."
+          }
+        }
+      }
     },
     "一键快速记录费用" : {
 
     },
     "三大维度，全面掌控" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three dimensions, one clear view"
+          }
+        }
+      }
     },
     "下一等级待解锁：%out" : {
       "localizations" : {
@@ -286,16 +362,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next tier to unlock: %out"
-          }
-        }
-      }
-    },
-    "不使用预设先验（例如 80×5h）。冷启动阶段仅做分母保护：时长不足 %lldh 时，按 %lldh 计算。" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "不使用预设先验（例如 80×5h）。冷启动阶段仅做分母保护：时长不足 %1$lldh 时，按 %2$lldh 计算。"
           }
         }
       }
@@ -311,6 +377,7 @@
       }
     },
     "为什么发生了变化？" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -380,7 +447,14 @@
       }
     },
     "例如：吉他、摄影、滑雪" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: guitar, photography, skiing"
+          }
+        }
+      }
     },
     "例如：学习资料" : {
 
@@ -422,6 +496,7 @@
 
     },
     "关于" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -434,24 +509,57 @@
     "关闭" : {
 
     },
-    "关闭后，将不再显示在灵动岛和锁屏实时活动" : {
-
-    },
     "最近 7 天" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last 7 days"
+          }
+        }
+      }
     },
     "最近 7 天活动时长柱状图" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar chart of activity hours over the last 7 days"
+          }
+        }
+      }
     },
     "最近记录" : {
 
     },
     "冷启动平滑中 · 时长不足 %lldh 按 %lldh 计" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cold-start smoothing · Sessions under %1$lldh count as %2$lldh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "冷启动平滑中 · 时长不足 %1$lldh 按 %2$lldh 计"
+          }
+        }
+      }
+    },
+    "冷启动阶段仅做分母保护：时长不足 %lldh 时，按 %lldh 计算。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During cold start, we only protect the denominator: if time is under %1$lldh, it is calculated as %2$lldh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "冷启动阶段仅做分母保护：时长不足 %1$lldh 时，按 %2$lldh 计算。"
           }
         }
       }
@@ -497,12 +605,6 @@
         }
       }
     },
-    "删除" : {
-
-    },
-    "删除技能" : {
-
-    },
     "剩余" : {
       "localizations" : {
         "en" : {
@@ -533,15 +635,6 @@
           }
         }
       }
-    },
-    "加载动态图标…" : {
-
-    },
-    "动态图标" : {
-
-    },
-    "动态表情" : {
-
     },
     "午夜金辉" : {
       "localizations" : {
@@ -590,7 +683,6 @@
 
     },
     "器材名称" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -612,6 +704,7 @@
       }
     },
     "备注 (可选)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -641,10 +734,8 @@
         }
       }
     },
-    "完成练习" : {
-
-    },
     "完成练习 (Finish)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -665,7 +756,15 @@
       }
     },
     "将永久删除「%@」及其所有器材和时间记录，此操作不可撤销。" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This will permanently delete \"%@\" and all its gear and time records. This action cannot be undone."
+          }
+        }
+      }
     },
     "小" : {
       "localizations" : {
@@ -719,10 +818,24 @@
       }
     },
     "已抵消 %d 杯咖啡 ☕" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offset %d cups of coffee ☕"
+          }
+        }
+      }
     },
     "已抵消 %d%% 杯咖啡" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offset %d%% of a cup of coffee"
+          }
+        }
+      }
     },
     "已抵消 %lld 杯咖啡 ☕" : {
       "extractionState" : "stale",
@@ -750,6 +863,7 @@
 
     },
     "已花费" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -770,10 +884,14 @@
       }
     },
     "已进入真实 CPH 计算阶段" : {
-
-    },
-    "已选择" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now using real CPH calculations"
+          }
+        }
+      }
     },
     "平均 Cost Per Hour" : {
       "localizations" : {
@@ -789,12 +907,27 @@
 
     },
     "开始体验" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get started"
+          }
+        }
+      }
     },
     "开始使用 🚀" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start using it 🚀"
+          }
+        }
+      }
     },
     "开始热爱 (Start Session)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -836,9 +969,26 @@
       }
     },
     "开始计时练习，积累练习时长" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start timed sessions and build up practice hours"
+          }
+        }
+      }
     },
     "开始追踪你的热爱之旅" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start tracking the things you love"
+          }
+        }
+      }
+    },
+    "异常退出自动结束" : {
 
     },
     "当前正在计时的技能" : {
@@ -873,7 +1023,14 @@
       }
     },
     "当月花费与近7个月趋势" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month's spending and the last 7 months trend"
+          }
+        }
+      }
     },
     "快捷开始" : {
 
@@ -889,9 +1046,6 @@
       }
     },
     "快捷记录" : {
-
-    },
-    "快速提示" : {
 
     },
     "快速添加技能或开始计时" : {
@@ -974,6 +1128,7 @@
 
     },
     "技能" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1034,7 +1189,6 @@
       }
     },
     "持续时长" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1055,6 +1209,7 @@
       }
     },
     "无感" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1077,14 +1232,16 @@
     "时间记录" : {
 
     },
-    "显示进行中的技能" : {
-
-    },
-    "暂停" : {
-
-    },
     "暂停 (Pause)" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
     },
     "暂无器材" : {
 
@@ -1139,6 +1296,7 @@
       }
     },
     "更新" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1162,6 +1320,7 @@
 
     },
     "月度溢价额度" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1195,6 +1354,7 @@
       }
     },
     "月度额度: ¥%@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1235,14 +1395,18 @@
         }
       }
     },
-    "未选择" : {
-
-    },
     "本周" : {
 
     },
     "本周 7 天活动概览" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7-day activity overview"
+          }
+        }
+      }
     },
     "本周概览" : {
 
@@ -1251,6 +1415,7 @@
 
     },
     "本月统计" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1264,7 +1429,6 @@
 
     },
     "本次体验评分" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1275,6 +1439,7 @@
       }
     },
     "本次已降低" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1309,6 +1474,7 @@
       }
     },
     "极度热爱" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1349,7 +1515,14 @@
       }
     },
     "核心功能" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Core features"
+          }
+        }
+      }
     },
     "樱花物语" : {
       "localizations" : {
@@ -1362,10 +1535,14 @@
       }
     },
     "每月打算在爱好上投入多少？" : {
-
-    },
-    "没有可用的动态图标" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much do you plan to spend on your hobbies each month?"
+          }
+        }
+      }
     },
     "活动日历" : {
 
@@ -1434,7 +1611,14 @@
       }
     },
     "添加你的第一个爱好" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add your first hobby"
+          }
+        }
+      }
     },
     "添加后 CPH 预估" : {
       "localizations" : {
@@ -1498,7 +1682,14 @@
       }
     },
     "添加爱好" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add hobby"
+          }
+        }
+      }
     },
     "添加组件" : {
       "localizations" : {
@@ -1521,6 +1712,7 @@
       }
     },
     "添加至「%@」" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1560,15 +1752,6 @@
         }
       }
     },
-    "灵动岛显示" : {
-
-    },
-    "点击卡片可查看技能详情与记录，长按卡片可以进行删除。" : {
-
-    },
-    "点击右上角 + 添加你的第一个技能\n开始量化你的热爱" : {
-
-    },
     "点击右上角 + 添加你的第一个昂贵技能\n开始量化你的热爱" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1584,13 +1767,35 @@
 
     },
     "点击更换表情" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to change emoji"
+          }
+        }
+      }
     },
     "点击输入任意 emoji…" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to enter any emoji…"
+          }
+        }
+      }
     },
     "爱好名称" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hobby name"
+          }
+        }
+      }
     },
     "爽" : {
       "extractionState" : "stale",
@@ -1604,7 +1809,15 @@
       }
     },
     "爽 %lld/10" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoyment %lld/10"
+          }
+        }
+      }
     },
     "物品名称" : {
 
@@ -1619,14 +1832,15 @@
         }
       }
     },
-    "确定" : {
-
-    },
-    "确认删除" : {
-
-    },
     "确认预算" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm budget"
+          }
+        }
+      }
     },
     "秋日森林" : {
       "localizations" : {
@@ -1639,6 +1853,7 @@
       }
     },
     "算法 + 数据结构 = 热爱管理\n消除模糊，量化价值。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1649,10 +1864,16 @@
       }
     },
     "累计 %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total %@"
+          }
+        }
+      }
     },
     "练习内容" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1662,11 +1883,15 @@
         }
       }
     },
-    "练习总结" : {
-
-    },
     "练得越多，CPH 越低，越「划算」" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The more you practice, the lower your CPH and the better the value."
+          }
+        }
+      }
     },
     "组件画廊" : {
       "extractionState" : "stale",
@@ -1680,6 +1905,7 @@
       }
     },
     "组合" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1699,11 +1925,37 @@
         }
       }
     },
+    "统计" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stats"
+          }
+        }
+      }
+    },
     "继续" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
     },
     "继续 (Resume)" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume"
+          }
+        }
+      }
     },
     "自定义你的首页" : {
       "localizations" : {
@@ -1716,7 +1968,14 @@
       }
     },
     "花了多少钱 ÷ 玩了多少小时 = CPH，数值越低，说明这个爱好越「划算」" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money spent ÷ hours enjoyed = CPH. The lower it is, the better the value of this hobby."
+          }
+        }
+      }
     },
     "落日余晖" : {
       "localizations" : {
@@ -1786,15 +2045,27 @@
 
     },
     "记录器材花费，跟踪投入成本" : {
-
-    },
-    "记录心情" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record gear purchases and track what you invest"
+          }
+        }
+      }
     },
     "设定每月消费上限，红绿灯直观监控预算状态，帮你控制消费节奏" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a monthly spending limit and use the traffic-light status to keep your budget pace under control."
+          }
+        }
+      }
     },
     "设置" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1805,12 +2076,20 @@
       }
     },
     "设置月度预算" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a monthly budget"
+          }
+        }
+      }
     },
     "该技能还没有开始计时或上传过耗时" : {
 
     },
     "语言" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1842,7 +2121,6 @@
       }
     },
     "购买金额 (¥)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1866,6 +2144,7 @@
 
     },
     "费用额度" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1887,9 +2166,17 @@
       }
     },
     "超出额度后将显示红色警告，帮你理性消费" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A red warning appears when you go over budget, helping you spend more mindfully."
+          }
+        }
+      }
     },
     "超出额度后将显示红色警告，并在录入时提醒" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1900,9 +2187,17 @@
       }
     },
     "超过 %lldh 后，直接按真实时长计算真实 CPH。" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After %lldh, CPH is calculated directly from your actual hours."
+          }
+        }
+      }
     },
     "跟随系统" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1913,10 +2208,24 @@
       }
     },
     "跳过，稍后添加" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip for now"
+          }
+        }
+      }
     },
     "跳过，稍后设置" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip for now"
+          }
+        }
+      }
     },
     "软资产 · 时间经历" : {
       "localizations" : {
@@ -1927,9 +2236,6 @@
           }
         }
       }
-    },
-    "输入其他表情" : {
-
     },
     "还有 %lld 个..." : {
       "localizations" : {
@@ -1963,6 +2269,7 @@
       }
     },
     "还没有记录任何技能" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1982,14 +2289,25 @@
         }
       }
     },
-    "进入沉浸模式" : {
-
-    },
     "追踪你的爱好投入，用 CPH（每小时成本）衡量每一份热爱的价值" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track what you invest in your hobbies and use CPH (cost per hour) to measure their value."
+          }
+        }
+      }
     },
     "选个表情，给你的爱好起个名字" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick an emoji and give your hobby a name"
+          }
+        }
+      }
     },
     "选择技能" : {
       "localizations" : {
@@ -2011,11 +2329,15 @@
         }
       }
     },
-    "重发引导页 (测试)" : {
-
-    },
     "量化热爱，理性消费" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quantify what you love, spend with intention"
+          }
+        }
+      }
     },
     "金额" : {
 
@@ -2042,6 +2364,7 @@
       }
     },
     "额度 ¥%@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2062,6 +2385,7 @@
       }
     },
     "首页" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

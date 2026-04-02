@@ -157,10 +157,83 @@ struct AnimatedEmojiPicker: View {
     @State private var isLoadingAnimated: Bool = true
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 5)
+    private let categoryTitleMap = [
+        "运动 ⚡": "Sports ⚡",
+        "艺术 ⚡": "Arts ⚡",
+        "其他 ⚡": "Other ⚡",
+        "运动": "Sports",
+        "艺术": "Arts",
+        "生活": "Lifestyle"
+    ]
+    private let emojiLabelMap = [
+        "足球": "Soccer",
+        "棒球": "Baseball",
+        "垒球": "Softball",
+        "羽毛球": "Badminton",
+        "长曲棍球": "Lacrosse",
+        "板球": "Cricket",
+        "曲棍球": "Field hockey",
+        "冰球": "Hockey",
+        "轮滑": "Skating",
+        "高尔夫": "Golf",
+        "飞盘": "Disc",
+        "回旋镖": "Boomerang",
+        "风筝": "Kite",
+        "钓鱼": "Fishing",
+        "武道服": "Martial arts",
+        "台球": "Billiards",
+        "乒乓球": "Table tennis",
+        "网球": "Tennis",
+        "露营": "Camping",
+        "冲浪": "Surfing",
+        "萨克斯": "Sax",
+        "小号": "Trumpet",
+        "小提琴": "Violin",
+        "竖琴": "Harp",
+        "鼓": "Drums",
+        "沙锤": "Maracas",
+        "场记板": "Clapperboard",
+        "相机闪光": "Camera",
+        "目标": "Goal",
+        "热情": "Passion",
+        "成长": "Growth",
+        "能量": "Energy",
+        "闪耀": "Sparkle",
+        "保龄球": "Bowling",
+        "老虎机": "Slots",
+        "魔法棒": "Magic wand",
+        "篮球": "Basketball",
+        "拳击": "Boxing",
+        "射箭": "Archery",
+        "潜水": "Diving",
+        "画笔": "Brush",
+        "写作": "Writing",
+        "戏剧": "Drama",
+        "电影": "Film",
+        "唱歌": "Singing",
+        "编织": "Knitting",
+        "烹饪": "Cooking",
+        "咖啡": "Coffee",
+        "烘焙": "Baking",
+        "养宠": "Pets",
+        "旅行": "Travel",
+        "冥想": "Meditation",
+        "棋类": "Board games",
+        "天文": "Astronomy"
+    ]
 
     enum PickerTab: String, CaseIterable {
         case animated = "动态 ⚡"
         case all      = "全部"
+
+        var title: String {
+            switch self {
+            case .animated:
+                return AppLocale.text(zhHans: "动态 ⚡", en: "Animated ⚡")
+            case .all:
+                return AppLocale.text(zhHans: "全部", en: "All")
+            }
+        }
     }
 
     var body: some View {
@@ -172,7 +245,7 @@ struct AnimatedEmojiPicker: View {
                 // Tab selector
                 Picker("", selection: $activeTab) {
                     ForEach(PickerTab.allCases, id: \.self) {
-                        Text($0.rawValue).tag($0)
+                        Text($0.title).tag($0)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -191,11 +264,11 @@ struct AnimatedEmojiPicker: View {
             .background(Design.Colors.background.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
+                    Button(AppLocale.text(zhHans: "取消", en: "Cancel")) { dismiss() }
                         .foregroundStyle(Design.Colors.textSecondary)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("确定") {
+                    Button(AppLocale.text(zhHans: "确定", en: "Done")) {
                         dismiss()
                     }
                     .fontWeight(.semibold)
@@ -232,10 +305,10 @@ struct AnimatedEmojiPicker: View {
                 .id(selectedEmoji)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(selectedEmoji.isEmpty ? "未选择" : "已选择")
+                Text(selectedEmoji.isEmpty ? AppLocale.text(zhHans: "未选择", en: "Not selected") : AppLocale.text(zhHans: "已选择", en: "Selected"))
                     .font(Design.Fonts.label(size: 11))
                     .foregroundStyle(Design.Colors.textTertiary)
-                Text(selectedEmoji.isEmpty ? "请从下方选择" : selectedEmoji)
+                Text(selectedEmoji.isEmpty ? AppLocale.text(zhHans: "请从下方选择", en: "Choose one below") : selectedEmoji)
                     .font(Design.Fonts.cardTitle(size: 17))
                     .foregroundStyle(Design.Colors.textPrimary)
 
@@ -244,13 +317,13 @@ struct AnimatedEmojiPicker: View {
                     HStack(spacing: 3) {
                         Text("⚡")
                             .font(.system(size: 9))
-                        Text("动态图标")
+                        Text(AppLocale.text(zhHans: "动态图标", en: "Animated"))
                             .font(.system(size: 10, weight: .medium, design: .rounded))
                     }
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(Design.Colors.accent)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
-                    .background(Color.orange.opacity(0.12))
+                    .background(Design.Colors.accent.opacity(0.12))
                     .clipShape(Capsule())
                     .transition(.scale.combined(with: .opacity))
                 }
@@ -270,14 +343,14 @@ struct AnimatedEmojiPicker: View {
             if isLoadingAnimated {
                 VStack(spacing: Design.Spacing.md) {
                     ProgressView()
-                    Text("加载动态图标…")
+                    Text(AppLocale.text(zhHans: "加载动态图标…", en: "Loading animated emoji…"))
                         .font(Design.Fonts.label(size: 12))
                         .foregroundStyle(Design.Colors.textTertiary)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 60)
             } else if resolvedAnimatedCategories.isEmpty {
-                Text("没有可用的动态图标")
+                Text(AppLocale.text(zhHans: "没有可用的动态图标", en: "No animated emoji available"))
                     .font(Design.Fonts.label(size: 13))
                     .foregroundStyle(Design.Colors.textTertiary)
                     .frame(maxWidth: .infinity)
@@ -313,7 +386,7 @@ struct AnimatedEmojiPicker: View {
         items: [EmojiItem]
     ) -> some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-            Text(title)
+            Text(localizedCategoryTitle(title))
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)
                 .padding(.horizontal, 2)
@@ -328,13 +401,13 @@ struct AnimatedEmojiPicker: View {
 
     private var customInputSection: some View {
         VStack(alignment: .leading, spacing: Design.Spacing.sm) {
-            Text("输入其他表情")
+            Text(AppLocale.text(zhHans: "输入其他表情", en: "Enter another emoji"))
                 .font(Design.Fonts.label(size: 12))
                 .foregroundStyle(Design.Colors.textTertiary)
                 .padding(.horizontal, 2)
 
             HStack(spacing: Design.Spacing.sm) {
-                TextField("点击输入任意 emoji…", text: $customEmoji)
+                TextField(AppLocale.text(zhHans: "点击输入任意 emoji…", en: "Tap to enter any emoji…"), text: $customEmoji)
                     .font(.system(size: 28))
                     .multilineTextAlignment(.center)
                     .focused($isInputFocused)
@@ -386,7 +459,7 @@ struct AnimatedEmojiPicker: View {
                         .font(.system(size: 34))
                         .frame(width: 48, height: 48)
 
-                    Text(item.label)
+                    Text(localizedEmojiLabel(item.label))
                         .font(.system(size: 9, weight: .medium, design: .rounded))
                         .foregroundStyle(isSelected ? Design.Colors.accent : Design.Colors.textTertiary)
                         .lineLimit(1)
@@ -407,7 +480,7 @@ struct AnimatedEmojiPicker: View {
                     Text("⚡")
                         .font(.system(size: 8))
                         .padding(2)
-                        .background(Color.yellow.opacity(0.85))
+                        .background(Design.Colors.yellowWarning.opacity(0.85))
                         .clipShape(Circle())
                         .offset(x: 2, y: -2)
                 }
@@ -422,6 +495,16 @@ struct AnimatedEmojiPicker: View {
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
         let withoutVS16 = trimmed.replacingOccurrences(of: "\u{FE0F}", with: "")
         return withoutVS16.replacingOccurrences(of: "\u{FE0E}", with: "")
+    }
+
+    private func localizedCategoryTitle(_ title: String) -> String {
+        guard AppLocale.usesEnglish else { return title }
+        return categoryTitleMap[title] ?? title
+    }
+
+    private func localizedEmojiLabel(_ label: String) -> String {
+        guard AppLocale.usesEnglish else { return label }
+        return emojiLabelMap[label] ?? label
     }
 }
 

@@ -29,10 +29,6 @@ struct SkillListView: View {
     // 增加：空状态图标浮动动画
     @State private var isSparkleFloating = false
     
-    private var budget: BudgetSettings? {
-        budgetList.first
-    }
-    
     private var shouldTick: Bool {
         hobbies.contains(where: \.isSessionActive)
     }
@@ -47,18 +43,22 @@ struct SkillListView: View {
             Design.Colors.background
                 .ignoresSafeArea()
             
+            GeometryReader { proxy in
+                Image("skillicon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: min(proxy.size.width * 0.56, 290))
+                    .opacity(0.055)
+                    .position(x: proxy.size.width * 0.5, y: proxy.size.height * 0.48)
+                    .allowsHitTesting(false)
+            }
+            .ignoresSafeArea()
+            
             if hobbies.isEmpty {
                 emptyState
             } else {
                 ScrollView {
                     VStack(spacing: Design.Spacing.md) {
-                        // 预算精美卡片
-                        if let budget = budget {
-                            budgetCard(budget)
-                                .padding(.horizontal, Design.Spacing.md)
-                                .padding(.top, Design.Spacing.xs)
-                        }
-                        
                         // 增加：气泡提示词 (Tooltip/Prompt)
                         if !hasSeenTip {
                             tipBanner
@@ -76,7 +76,7 @@ struct SkillListView: View {
                                     Button(role: .destructive) {
                                         skillToDelete = skill
                                     } label: {
-                                        Label("删除技能", systemImage: "trash")
+                                        Label(AppLocale.text(zhHans: "删除技能", en: "Delete skill"), systemImage: "trash")
                                     }
                                 }
                                 // 添加滚动视差与缩放动效 (iOS 17+)
@@ -111,25 +111,30 @@ struct SkillListView: View {
         .sheet(isPresented: $showingAddSheet) {
             AddSkillView()
         }
-        .alert("确认删除", isPresented: Binding(
+        .alert(AppLocale.text(zhHans: "确认删除", en: "Confirm deletion"), isPresented: Binding(
             get: { skillToDelete != nil },
             set: { if !$0 { skillToDelete = nil } }
         )) {
-            Button("删除", role: .destructive) {
+            Button(AppLocale.text(zhHans: "删除", en: "Delete"), role: .destructive) {
                 if let skill = skillToDelete {
-                    withAnimation {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                         modelContext.delete(skill)
+                    }
+                    Task { @MainActor in
                         try? modelContext.save()
                     }
                 }
                 skillToDelete = nil
             }
-            Button("取消", role: .cancel) {
+            Button(AppLocale.text(zhHans: "取消", en: "Cancel"), role: .cancel) {
                 skillToDelete = nil
             }
         } message: {
             if let skill = skillToDelete {
-                Text("将永久删除「\(skill.title)」及其所有器材和时间记录，此操作不可撤销。")
+                Text(AppLocale.text(
+                    zhHans: "将永久删除「\(skill.title)」及其所有器材和时间记录，此操作不可撤销。",
+                    en: "This will permanently delete “\(skill.title)” and all its gear and time records. This action cannot be undone."
+                ))
             }
         }
         .onAppear {
@@ -142,96 +147,22 @@ struct SkillListView: View {
         .onDisappear { stopTimer() }
     }
     
-    // MARK: - Budget Card (Redesigned)
-    
-    private func budgetCard(_ budget: BudgetSettings) -> some View {
-        VStack(spacing: Design.Spacing.md) {
-            // 顶行：状态灯 + 状态文字 + 余额
-            HStack(spacing: Design.Spacing.sm) {
-                TrafficLightView(status: budget.trafficLight, size: 8)
-                
-                Text(budget.statusMessage)
-                    .font(Design.Fonts.label(size: 13))
-                    .foregroundStyle(budgetStatusColor(for: budget.trafficLight))
-                
-                Spacer()
-                
-                Text("¥\(String(format: "%.0f", budget.remaining))")
-                    .font(Design.Fonts.delta(size: 16))
-                    .foregroundStyle(budget.isHealthy ? Design.Colors.positive : Design.Colors.accent)
-                    .monospacedDigit()
-            }
-            
-            // 渐变进度条
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(Design.Colors.dotInactive.opacity(0.5))
-                        .frame(height: 6)
-                    
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: budgetGradientColors(for: budget.trafficLight),
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .frame(
-                            width: min(geo.size.width * budget.usageRatio, geo.size.width),
-                            height: 6
-                        )
-                        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: budget.usageRatio)
-                }
-            }
-            .frame(height: 6)
-            
-            // 底部统计
-            HStack {
-                Text("已花费 ¥\(String(format: "%.0f", budget.currentMonthSpent))")
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textTertiary)
-                Spacer()
-                Text("额度 ¥\(String(format: "%.0f", budget.monthlyBudget))")
-                    .font(Design.Fonts.label(size: 11))
-                    .foregroundStyle(Design.Colors.textTertiary)
-            }
-        }
-        .bentoCard()
-    }
-    
-    private func budgetStatusColor(for light: TrafficLight) -> Color {
-        switch light {
-        case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 180/255, green: 155/255, blue: 60/255)
-        case .red: return Design.Colors.accent
-        }
-    }
-    
-    private func budgetGradientColors(for light: TrafficLight) -> [Color] {
-        switch light {
-        case .green:
-            return [Design.Colors.positive.opacity(0.7), Design.Colors.positive]
-        case .yellow:
-            return [Design.Colors.positive.opacity(0.6), Color(red: 220/255, green: 180/255, blue: 60/255)]
-        case .red:
-            return [Color(red: 220/255, green: 180/255, blue: 60/255), Design.Colors.accent]
-        }
-    }
-    
     // MARK: - Prompts & Tooltips
     
     private var tipBanner: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "lightbulb.fill")
-                .foregroundStyle(.yellow)
+                .foregroundStyle(Design.Colors.yellowWarning)
                 .font(.system(size: 16))
             
             VStack(alignment: .leading, spacing: 4) {
-                Text("快速提示")
+                Text(AppLocale.text(zhHans: "快速提示", en: "Quick tip"))
                     .font(Design.Fonts.label(size: 14))
                     .foregroundStyle(Design.Colors.textPrimary)
-                Text("点击卡片可查看技能详情与记录，长按卡片可以进行删除。")
+                Text(AppLocale.text(
+                    zhHans: "点击卡片可查看技能详情与记录，长按卡片可以进行删除。",
+                    en: "Tap a card to view details and records. Long-press a card to delete it."
+                ))
                     .font(Design.Fonts.label(size: 12))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .multilineTextAlignment(.leading)
@@ -268,7 +199,7 @@ struct SkillListView: View {
             Image(systemName: "sparkles")
                 .font(.system(size: 72))
                 .foregroundStyle(
-                    LinearGradient(colors: [Design.Colors.accent, .yellow], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    LinearGradient(colors: [Design.Colors.accent, Design.Colors.yellowWarning], startPoint: .topLeading, endPoint: .bottomTrailing)
                 )
                 .scaleEffect(isSparkleFloating ? 1.05 : 0.95)
                 .offset(y: isSparkleFloating ? -8 : 8)
@@ -278,11 +209,14 @@ struct SkillListView: View {
                 }
             
             VStack(spacing: Design.Spacing.sm) {
-                Text("还没有记录任何技能")
+                Text(AppLocale.text(zhHans: "还没有记录任何技能", en: "No skills yet"))
                     .font(Design.Fonts.cardTitle(size: 20))
                     .foregroundStyle(Design.Colors.textPrimary)
                 
-                Text("点击右上角 + 添加你的第一个技能\n开始量化你的热爱")
+                Text(AppLocale.text(
+                    zhHans: "点击右上角 + 添加你的第一个技能\n开始量化你的热爱",
+                    en: "Tap + in the top-right to add your first skill\nand start quantifying what you love"
+                ))
                     .font(Design.Fonts.body())
                     .foregroundStyle(Design.Colors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -291,7 +225,7 @@ struct SkillListView: View {
             Button(action: { showingAddSheet = true }) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus")
-                    Text("添加技能")
+                    Text(AppLocale.text(zhHans: "添加技能", en: "Add skill"))
                 }
                 .font(Design.Fonts.cardTitle(size: 15))
                 .foregroundStyle(Design.Colors.card)
@@ -342,10 +276,6 @@ struct SkillCard: View {
     
     @Environment(\.suppressBackgroundAnimations) private var suppressAnimations
     
-    private var cph: Double {
-        skill.realtimeCPH(at: currentTime)
-    }
-    
     /// Theme color derived from skill title
     private var themeColor: Color {
         Design.Colors.morandiColor(for: skill.title)
@@ -357,6 +287,8 @@ struct SkillCard: View {
     }
     
     var body: some View {
+        let metrics = skill.cardMetrics(at: currentTime)
+        
         VStack(alignment: .leading, spacing: Design.Spacing.sm + 2) {
             // 标题行：emoji + 名称 + 在线指示
             HStack(spacing: 6) {
@@ -388,15 +320,13 @@ struct SkillCard: View {
                     .font(Design.Fonts.label(size: 14))
                     .foregroundStyle(Design.Colors.textSecondary)
                     .padding(.top, 6)
-                Text(cph.isInfinite ? "—" : String(format: "%.1f", cph))
+                Text(metrics.cph.isInfinite ? "—" : String(format: "%.1f", metrics.cph))
                     .font(Design.Fonts.delta(size: 28))
                     .foregroundStyle(Design.Colors.textPrimary)
                     .monospacedDigit()
-                    .contentTransition(.numericText(value: cph)) // 增加：数字滚动动画
-                    .animation(.spring(response: 0.3, dampingFraction: 0.6), value: cph)
                 Text("/h")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.textSecondary)
                     .baselineOffset(14)
                     .padding(.leading, 1)
             }
@@ -409,7 +339,7 @@ struct SkillCard: View {
                 // 等级 SF Symbol 胶囊（固定徽章）
                 Image(systemName: skill.achievementTier.systemIcon)
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(Design.Colors.textTertiary)
+                    .foregroundStyle(Design.Colors.textSecondary)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 3)
                     .background(themeColor.opacity(0.2))
@@ -422,23 +352,36 @@ struct SkillCard: View {
                     HStack(spacing: 3) {
                         Image(systemName: "cube.fill")
                             .font(.system(size: 9))
-                            .foregroundStyle(Design.Colors.textTertiary)
-                        Text("\(skill.hardAssets.count)")
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        Text("\(metrics.hardAssetCount)")
                             .font(Design.Fonts.label(size: 11))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textSecondary)
                     }
                     HStack(spacing: 3) {
                         Image(systemName: "clock.fill")
                             .font(.system(size: 9))
-                            .foregroundStyle(Design.Colors.textTertiary)
-                        Text("\(String(format: "%.1f", skill.totalHours))h")
+                            .foregroundStyle(Design.Colors.textSecondary)
+                        Text("\(String(format: "%.1f", metrics.totalHours))h")
                             .font(Design.Fonts.label(size: 11))
-                            .foregroundStyle(Design.Colors.textTertiary)
+                            .foregroundStyle(Design.Colors.textPrimary)
                     }
                 }
             }
         }
         .bentoCard(background: blendColor(cardTint, with: Design.Colors.card, by: 0.7))
+        .overlay(alignment: .topTrailing) {
+            Text(skill.persistedDaysText(at: currentTime))
+                .font(Design.Fonts.label(size: 8))
+                .foregroundStyle(Design.Colors.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Design.Colors.card.opacity(0.55))
+                .clipShape(Capsule())
+                .padding(.top, 8)
+                .padding(.trailing, 8)
+        }
     }
 }
 

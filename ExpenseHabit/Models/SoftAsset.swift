@@ -22,6 +22,9 @@ final class SoftAsset {
     var durationFormatted: String {
         let safeDuration = duration.isFinite ? max(0, duration) : 0
         let totalSeconds = Int(safeDuration.rounded(.down))
+        if totalSeconds < 60 {
+            return String(format: "%ds", totalSeconds)
+        }
         let h = totalSeconds / 3600
         let m = (totalSeconds % 3600) / 60
         if h > 0 {
