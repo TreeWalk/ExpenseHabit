@@ -156,7 +156,7 @@ struct PortfolioView: View {
     private func bannerColor(for light: TrafficLight) -> Color {
         switch light {
         case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 180/255, green: 140/255, blue: 30/255)
+        case .yellow: return Design.Colors.yellowWarning
         case .red: return Design.Colors.accent
         }
     }

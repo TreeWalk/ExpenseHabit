@@ -16,7 +16,16 @@ enum Design {
         
         /// Positive / healthy indicator
         static var positive: Color { theme.positive }
-        
+
+        /// Negative / danger indicator
+        static var negative: Color { theme.negative }
+
+        /// Yellow warning — traffic light middle state
+        static var yellowWarning: Color { theme.yellowWarning }
+
+        /// Orbit / decorative lines
+        static var orbitLine: Color { theme.orbitLine }
+
         /// Primary text
         static var textPrimary: Color { theme.textPrimary }
         

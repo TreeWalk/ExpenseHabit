@@ -320,10 +320,10 @@ struct AnimatedEmojiPicker: View {
                         Text(AppLocale.text(zhHans: "动态图标", en: "Animated"))
                             .font(.system(size: 10, weight: .medium, design: .rounded))
                     }
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(Design.Colors.accent)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
-                    .background(Color.orange.opacity(0.12))
+                    .background(Design.Colors.accent.opacity(0.12))
                     .clipShape(Capsule())
                     .transition(.scale.combined(with: .opacity))
                 }
@@ -480,7 +480,7 @@ struct AnimatedEmojiPicker: View {
                     Text("⚡")
                         .font(.system(size: 8))
                         .padding(2)
-                        .background(Color.yellow.opacity(0.85))
+                        .background(Design.Colors.yellowWarning.opacity(0.85))
                         .clipShape(Circle())
                         .offset(x: 2, y: -2)
                 }

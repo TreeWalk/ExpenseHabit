@@ -83,7 +83,7 @@ struct SettingsView: View {
         case .green:
             return Design.Colors.positive
         case .yellow:
-            return Color(red: 230 / 255, green: 180 / 255, blue: 60 / 255)
+            return Design.Colors.yellowWarning
         case .red:
             return Design.Colors.accent
         }
@@ -781,15 +781,15 @@ struct ProfileOrbitView: View {
     private var orbitBackground: some View {
         ZStack {
             Circle()
-                .stroke(.black.opacity(0.22), lineWidth: 1.7)
+                .stroke(Design.Colors.orbitLine.opacity(0.22), lineWidth: 1.7)
                 .frame(width: orbitDiameters[0], height: orbitDiameters[0])
 
             Circle()
-                .stroke(.black.opacity(0.16), style: StrokeStyle(lineWidth: 1.6, dash: [7, 8]))
+                .stroke(Design.Colors.orbitLine.opacity(0.16), style: StrokeStyle(lineWidth: 1.6, dash: [7, 8]))
                 .frame(width: orbitDiameters[1], height: orbitDiameters[1])
 
             Circle()
-                .stroke(.black.opacity(0.1), style: StrokeStyle(lineWidth: 1.4, dash: [5, 8]))
+                .stroke(Design.Colors.orbitLine.opacity(0.1), style: StrokeStyle(lineWidth: 1.4, dash: [5, 8]))
                 .frame(width: orbitDiameters[2], height: orbitDiameters[2])
         }
     }
@@ -801,9 +801,9 @@ struct ProfileOrbitView: View {
 
                 Image(systemName: "camera.fill")
                     .font(.system(size: contentSize * 0.032, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Design.Colors.card)
                     .frame(width: contentSize * 0.1, height: contentSize * 0.1)
-                    .background(.black.opacity(0.82))
+                    .background(Design.Colors.textPrimary.opacity(0.82))
                     .clipShape(Circle())
                     .offset(x: contentSize * 0.008, y: contentSize * 0.008)
             }
@@ -849,7 +849,7 @@ struct ProfileOrbitView: View {
             let angle = Double(index) / 6.0 * 360.0 + elapsed * orbitSpeeds[index % orbitSpeeds.count]
 
             Circle()
-                .fill(.black.opacity(0.42))
+                .fill(Design.Colors.orbitLine.opacity(0.42))
                 .frame(width: 8, height: 8)
                 .offset(
                     x: CGFloat(cos(angle * .pi / 180.0)) * radius,
@@ -897,32 +897,32 @@ private struct DefaultProfileAvatar: View {
         ZStack {
             LinearGradient(
                 colors: [
-                    Color(red: 0.98, green: 0.93, blue: 0.88),
-                    Color(red: 0.93, green: 0.84, blue: 0.76)
+                    Design.Colors.cardElevated,
+                    Design.Colors.accent.opacity(0.18)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
 
             Circle()
-                .fill(.white.opacity(0.38))
+                .fill(Design.Colors.card.opacity(0.38))
                 .frame(width: size * 0.92, height: size * 0.92)
                 .offset(y: size * 0.02)
 
             VStack(spacing: 0) {
                 Circle()
-                    .fill(Color(red: 0.45, green: 0.31, blue: 0.24))
+                    .fill(Design.Colors.textSecondary)
                     .frame(width: size * 0.27, height: size * 0.27)
                     .offset(y: size * 0.05)
 
                 RoundedRectangle(cornerRadius: size * 0.18, style: .continuous)
-                    .fill(Color(red: 0.45, green: 0.31, blue: 0.24))
+                    .fill(Design.Colors.textSecondary)
                     .frame(width: size * 0.45, height: size * 0.33)
                     .offset(y: -size * 0.01)
             }
 
             Circle()
-                .stroke(.white.opacity(0.45), lineWidth: size * 0.018)
+                .stroke(Design.Colors.card.opacity(0.45), lineWidth: size * 0.018)
         }
     }
 }
@@ -994,7 +994,7 @@ struct TrafficLightView: View {
                 .fill(status == .green ? Design.Colors.positive : Design.Colors.dotInactive)
                 .frame(width: size, height: size)
             Circle()
-                .fill(status == .yellow ? Color(red: 230 / 255, green: 180 / 255, blue: 60 / 255) : Design.Colors.dotInactive)
+                .fill(status == .yellow ? Design.Colors.yellowWarning : Design.Colors.dotInactive)
                 .frame(width: size, height: size)
             Circle()
                 .fill(status == .red ? Design.Colors.accent : Design.Colors.dotInactive)

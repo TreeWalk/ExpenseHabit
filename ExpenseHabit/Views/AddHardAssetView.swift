@@ -58,7 +58,7 @@ struct AddHardAssetView: View {
                                     zhHans: "剩余额度 ¥\(String(format: "%.0f", budget?.remaining ?? 0))，本次 ¥\(String(format: "%.0f", cost))",
                                     en: "Remaining ¥\(String(format: "%.0f", budget?.remaining ?? 0)), this entry ¥\(String(format: "%.0f", cost))"
                                 ),
-                                color: Color(red: 230/255, green: 180/255, blue: 60/255)
+                                color: Design.Colors.yellowWarning
                             )
                         }
                         

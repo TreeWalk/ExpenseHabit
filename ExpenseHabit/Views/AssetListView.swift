@@ -152,7 +152,7 @@ struct SkillListView: View {
     private var tipBanner: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "lightbulb.fill")
-                .foregroundStyle(.yellow)
+                .foregroundStyle(Design.Colors.yellowWarning)
                 .font(.system(size: 16))
             
             VStack(alignment: .leading, spacing: 4) {
@@ -199,7 +199,7 @@ struct SkillListView: View {
             Image(systemName: "sparkles")
                 .font(.system(size: 72))
                 .foregroundStyle(
-                    LinearGradient(colors: [Design.Colors.accent, .yellow], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    LinearGradient(colors: [Design.Colors.accent, Design.Colors.yellowWarning], startPoint: .topLeading, endPoint: .bottomTrailing)
                 )
                 .scaleEffect(isSparkleFloating ? 1.05 : 0.95)
                 .offset(y: isSparkleFloating ? -8 : 8)

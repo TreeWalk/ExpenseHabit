@@ -91,10 +91,10 @@ struct MonthlyExpenseWidget: View {
         let ratio = total / maxMonthlyTotal
         if ratio >= 0.8 {
             // 高消费 — 暖红
-            return Color(red: 230/255, green: 80/255, blue: 70/255)
+            return Design.Colors.negative
         } else if ratio >= 0.5 {
             // 中消费 — 橙黄
-            return Color(red: 230/255, green: 160/255, blue: 50/255)
+            return Design.Colors.yellowWarning
         } else if ratio >= 0.2 {
             // 低消费 — 蓝绿
             return Design.Colors.positive.opacity(0.85)
@@ -233,9 +233,9 @@ struct MonthlyExpenseWidget: View {
     /// 金额颜色：越高越暖
     private func amountColor(_ amount: Double) -> Color {
         if amount >= maxMonthlyTotal * 0.8 && maxMonthlyTotal > 1 {
-            return Color(red: 230/255, green: 80/255, blue: 70/255)
+            return Design.Colors.negative
         } else if amount >= maxMonthlyTotal * 0.5 && maxMonthlyTotal > 1 {
-            return Color(red: 230/255, green: 160/255, blue: 50/255)
+            return Design.Colors.yellowWarning
         }
         return Design.Colors.positive
     }

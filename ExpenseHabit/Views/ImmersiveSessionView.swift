@@ -258,11 +258,11 @@ struct ImmersiveSessionView: View {
             if skill.isPaused {
                 HStack(spacing: 6) {
                     Circle()
-                        .fill(.yellow.opacity(0.8))
+                        .fill(Design.Colors.yellowWarning.opacity(0.8))
                         .frame(width: 6, height: 6)
                     Text("已暂停")
                         .font(Design.Fonts.label(size: 13))
-                        .foregroundStyle(.yellow.opacity(0.8))
+                        .foregroundStyle(Design.Colors.yellowWarning.opacity(0.8))
                 }
                 .transition(.opacity.combined(with: .scale(scale: 0.8)))
             }

@@ -167,7 +167,7 @@ struct BudgetWidget: View {
     private func trafficColor(_ light: TrafficLight) -> Color {
         switch light {
         case .green: return Design.Colors.positive
-        case .yellow: return Color(red: 230/255, green: 180/255, blue: 60/255)
+        case .yellow: return Design.Colors.yellowWarning
         case .red: return Design.Colors.accent
         }
     }

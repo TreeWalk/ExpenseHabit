@@ -41,11 +41,11 @@ struct WidgetCardView: View {
                 Button(action: onRemove) {
                     ZStack {
                         Circle()
-                            .fill(Color.red)
+                            .fill(Design.Colors.negative)
                             .frame(width: 22, height: 22)
                         Image(systemName: "minus")
                             .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Design.Colors.card)
                     }
                 }
                 .offset(x: -6, y: -6)
